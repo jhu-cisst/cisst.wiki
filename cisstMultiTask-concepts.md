@@ -1,4 +1,3 @@
-[TOC]
 
 # 1 Introduction
 
@@ -6,13 +5,13 @@ This is an introduction to the features of cisstMultiTask, which provides the co
 
 ## 1.1 Component Model
 
-[[Image(mtsComponent.png, 600px)]]
+![cisstMultiTask component](cisstMultiTask-pictures/mtsComponent.png)
 
 A cisstMultiTask component can include "provided interfaces", "required interfaces", "input interfaces", and "output interfaces".    The base component class `mtsComponent` provides all the base implementation to add interfaces but doesn't manage any thread nor thread safety mechanism.  If a thread is needed for a given component, this component should be derived from one of `mtsTask` derived class (`mtsTaskContinuous`, `mtsTaskPeriodic`, `mtsTaskFromSignal`, `mtsTaskFromCallback`, ...).  Libraries based on cisstMultiTask can also define their own base component type (e.g. cisstStereovision filters are components derived from `svlFilterBase`).  Internally, a component may contain "state tables" to manage important component data.  The component may have a state associated with it (e.g., initialized, paused, started).  Note that every component contains at least one "provided interface" -- this is an internal interface that is connected to the "component manager".
 
 ## 1.2 Components In Use
 
-[[Image(ComponentsInUse.png)]]
+![cisstMultiTask components in use](cisstMultiTask-pictures/ComponentsInUse.png)
 
 The above figure shows a hypothetical deployment of components for visual servo control of a robot.  A video stream (bottom) captures stereo images; it includes a Find Target filter that locates the target for visual servoing.  The coordinates of this target are made available to the Visual Servo control component (a periodic task) via a provided interface.  The Visual Servo component also relies on (has a Required interface for) a lower-level Joint Servo controller.  The App component provides the overall application control (e.g., turning visual servo on/off) and can overlay information on the video output by invoking commands in the Provided interface of the Overlay filter.
 
@@ -20,7 +19,7 @@ An important point to consider is how to achieve "plug & play" capabilities with
 
 ## 1.3  Provided and Required Interfaces
 
-[[Image(mtsInterfaces.png, 600px)]]
+![cisstMultiTask interfaces](cisstMultiTask-pictures/mtsInterfaces.png)
 
 All components can have multiple ''provided interfaces'' (`mtsInterfaceProvided`) and ''required interfaces'' (`mtsInterfaceRequired`).  A component that contains only provided interfaces can be called a ''Server'', whereas a component that contains only required interfaces can be called a ''Client''.  Of course, the more typical case is that a component will have both provided and required interfaces.
 
