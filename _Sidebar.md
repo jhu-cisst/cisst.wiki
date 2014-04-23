@@ -1,8 +1,8 @@
-[Home](wiki/Home)
+[Home](Home)
 
-[Download](wiki/Download-cisst-and-SAW)
+[Download](Download-cisst-and-SAW)
 
-[Compile](wiki/Compiling-cisst-and-SAW-with-CMake)
+[Compile](Compiling-cisst-and-SAW-with-CMake)
 
 MultiTask
-* [Concepts](wiki/cisstMultiTask-concepts)
+* [Concepts](cisstMultiTask-concepts)
