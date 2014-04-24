@@ -7,4 +7,4 @@
  * [Concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)
 * Unit tests
  * [Writing, Running](/jhu-cisst/cisst/wiki/Unit-Tests)
- * [Setup nightly][/jhu-cisst/cisst/wiki/SettingUpTestSuite)
+ * [Setup nightly](/jhu-cisst/cisst/wiki/SettingUpTestSuite)
