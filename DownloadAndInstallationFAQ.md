@@ -1,32 +1,20 @@
-[[PageOutline]]
-''Note: Make sure you have cmake 2.6.2 or greater and a compiler installed (gcc, Visual Studio 2005/2008, ...)''
+** Note: Make sure you have cmake and a compiler installed (gcc, clang, Visual Studio 2005/2008/2010/2012, ...)**
 
-= CISST Libraries =
-== On Linux ==
+# CISST Libraries
 
-1) Prepare directories for ''cisst''
-{{{
-#!sh
-mkdir cisst
-cd cisst
+## On Linux (unix command line)
+
+1. Do the following commands to get the source from the *cisst* github repository
+```bash
+git clone https://github.com/jhu-cisst/cisst-saw.git --recursive 
+```
+2. Once you have downloaded the source, use CMake to configure *cisst* in a separate build directory
+```bash
 mkdir build
-mkdir source
-}}}
-
-2) Do the following commands in the ''source'' directory to get the source tree from the ''cisst'' SVN repository
-{{{
-#!sh
-svn co https://svn.lcsr.jhu.edu/cisst/trunk source
-}}}
-
-3) Once you have downloaded everything into ''source'', use CMake to configure ''cisst'' in the build directory
-{{{
-#!sh
 cd build
-ccmake ../source
-}}}
-
-4) After creating the project using the CMake GUI, make the ''cisst'' library
+ccmake ../cisst-saw
+```
+3. After creating your makefiles using CMake, build the ''cisst'' library
 {{{
 #!sh
 make
