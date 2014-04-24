@@ -59,7 +59,7 @@ make
 
 Reminder, you need a C++ compiler (Visual Studio) and CMake (http://www.cmake.org).
 
-1. Install a git client, see available clients from http://git-scm.com/downloads/guis (see also [cisst Download](cisst/wiki/Download-cisst-and-SAW)
+1. Install a git client, see available clients from http://git-scm.com/downloads/guis (see also [cisst Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW))
 
 1. Checkout cisst from https://github.com/jhu-cisst/cisst-saw.git, make sure you set your git client's flags to checkout recursively to get all the git submodules.
 
@@ -187,7 +187,6 @@ To use the Interactive Research Environment (IRE):
 
 ## XML
 
-
 To use XML within cisst, you must turn ON the `CISST_BUILD_cisstCommonXML` option in CMake. There are two options for XML support: LibXML2 or Qt.  CMake will attempt to find these packages on its own.  If both are present, the default is to use libXML2.  This can be changed in CMake by modifying the CISST_XML_LIB variable to be either LibXml2 or QtXML.
 Note, however, that to use the Qt XML, your code must have a `QApplication` (i.e., it is not enough to just link with the Qt libraries).  Also, if you are getting linker errors in external projects, be sure that `cisstCommonXML` is added to your `cisst_target_link_libraries`, i.e.:
 
@@ -252,16 +251,17 @@ After installing it, be sure to add the binary directory to your path.
 
 ### Linux
  * Download LINUX package from http://www.informatik.uni-bremen.de/uDrawGraph/en/download/download.html
- * Extract uDraw: tar xfz uDrawGraph-3.1.1-0-linux-i386.tar.gz
- * Copy to /usr/local/: sudo mv uDrawGraph-3.1 /usr/local/
- * Add the binary directory to path and $UDG_HOME (add the following block to .bashrc file)
- ```bash
-  # uDrawGraph                                                                                                                                                                                       
-  if [ -f /usr/local/uDrawGraph-3.1/README.txt ]; then   
-      export UDG_HOME=/usr/local/uDrawGraph-3.1   
-      export PATH=$PATH:/usr/local/uDrawGraph-3.1/bin  
-  fi  
-  ```
+ * Extract uDraw: `tar xfz uDrawGraph-3.1.1-0-linux-i386.tar.gz`
+ * Copy to /usr/local/: `sudo mv uDrawGraph-3.1 /usr/local/`
+ * Add the binary directory to path and `$UDG_HOME` (add the following block to .bashrc file)
+
+   ```bash
+    # uDrawGraph
+    if [ -f /usr/local/uDrawGraph-3.1/README.txt ]; then
+        export UDG_HOME=/usr/local/uDrawGraph-3.1
+        export PATH=$PATH:/usr/local/uDrawGraph-3.1/bin
+    fi
+    ```
 
 ## GLUT
 
