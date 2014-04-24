@@ -1,4 +1,4 @@
-** Note: Make sure you have cmake and a compiler installed (gcc, clang, Visual Studio 2005/2008/2010/2012, ...) **
+**Note: Make sure you have cmake and a compiler installed (gcc, clang, Visual Studio 2005/2008/2010/2012, ...)**
 
 # CISST Libraries
 
