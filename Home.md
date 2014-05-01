@@ -15,4 +15,3 @@ All software is available under an open source license, which can be found [here
 ## Acknowledgments
 
 The cisst software has been developed with the support of the National Science Foundation, EEC 9731748, EEC 0646678, and MRI 0722943, and by Johns Hopkins University internal funds.
-/jhu-cisst/cisst/wiki/cisst-libraries-and-SAW-components
