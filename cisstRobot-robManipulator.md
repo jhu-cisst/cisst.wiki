@@ -28,43 +28,43 @@ The first set of parameters represent the kinematics of each link. These paramet
 
 ### ["Standard" DH Parameters] (/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h)
 
-Following the DH standard^1^ you must provide 4 numbers that define the orientation of the ''i''th link with respect to the ''i-1''th link. "Standard" DH convention assumes that the ''i''th coordinate frame is at the ''i+1'' joint.
+Following the DH standard^1^ you must provide 4 numbers that define the orientation of the *i<sup>th</sup>* link with respect to the *i-1<sup>th</sup>* link. "Standard" DH convention assumes that the *i<sup>th</sup>* coordinate frame is at the *i+1* joint.
 
-1. The first number represents the angle (in radians) between ''z,,i-1,,'' and ''z,,i,,'' about ''x,,i,,''.
+1. The first number represents the angle (in radians) between *z<sub>i-1</sub>* and *z<sub>i</sub>* about *x<sub>i</sub>*.
 
-1. The second number represents the length (in meters) along ''x,,i,,'' of the common perpendicular between ''z,,i-1,,'' and ''z,,i,,''.
+1. The second number represents the length (in meters) along *x<sub>i</sub>* of the common perpendicular between *z<sub>i-1</sub>* and *z<sub>i</sub>*.
 
-1. The third number represents the angle (in radians) between ''x,,i-1,,'' and ''x,,i,,'' about ''z,,i-1,,''.
+1. The third number represents the angle (in radians) between *x<sub>i-1</sub>* and *x<sub>i</sub>* about *z<sub>i-1</sub>*.
 
-1. The fourth number represents the distance (in meters) along axis ''z,,i-1,,'' between the origin of the ''i-1''th coordinate frame and the point where the common perpendicular intersects axis ''z,,i-1,,''
+1. The fourth number represents the distance (in meters) along axis *z<sub>i-1</sub>* between the origin of the *i-1<sup>th</sup>* coordinate frame and the point where the common perpendicular intersects axis *z<sub>i-1</sub>*
 
 ### ["Modified" DH Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robModifiedDH.h)  (also called Craig's convention)
 
-Following the modified DH standard^2,3^, you must provide 4 numbers that define the orientation of the ''i''th link with respect to the ''i-1''th link. Unlike the "standard" DH convention, the "modified" DH convention assumes that the ''i''th coordinate frame is at the ''i'' joint.
+Following the modified DH standard^2,3^, you must provide 4 numbers that define the orientation of the *i<sup>th</sup>* link with respect to the *i-1<sup>th</sup>* link. Unlike the "standard" DH convention, the "modified" DH convention assumes that the *i<sup>th</sup>* coordinate frame is at the *i* joint.
 
-1. The first number represents the angle (in radians) between ''z,,i-1,,'' and ''z,,i,,'' about ''x,,i-1,,''.
+1. The first number represents the angle (in radians) between *z<sub>i-1</sub>* and *z<sub>i</sub>* about *x<sub>i-1</sub>*.
 
-1. The second number represents the length (in meters) along ''x,,i-1,,'' of the common perpendicular between ''z,,i-1,,'' and ''z,,i,,''.
+1. The second number represents the length (in meters) along *x<sub>i-1</sub>* of the common perpendicular between *z<sub>i-1</sub>* and *z<sub>i</sub>*.
 
-1. The third number represents the angle (in radians) between ''x,,i-1,,'' and ''x,,i,,'' about ''z,,i,,''.
+1. The third number represents the angle (in radians) between *x<sub>i-1</sub>* and *x<sub>i</sub>* about *z<sub>i</sub>*.
 
-1. The fourth number represents the distance (in meters) along axis ''z,,i,,'' between the origin of the ''i''th coordinate frame and the point where the common perpendicular intersects axis ''z,,i,,''
+1. The fourth number represents the distance (in meters) along axis *z<sub>i</sub>* between the origin of the *i<sup>th</sup>* coordinate frame and the point where the common perpendicular intersects axis *z<sub>i</sub>*
 
 ### [Hayati Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robHayati.h)
 
-Hayati parameters^4^ are beneficial when representing coordinate frames that have parallel, or near parallel, ''z'' axes. Like the DH convention, the Hayati convention assumes that the ''i''th coordinate frame is at the ''i+1'' joint. Furthermore, the nature of the parameters depends on whether the joint is revolute or prismatic. For a prismatic joint, the parameters are
+Hayati parameters^4^ are beneficial when representing coordinate frames that have parallel, or near parallel, *z* axes. Like the DH convention, the Hayati convention assumes that the *i<sup>th</sup>* coordinate frame is at the *i+1* joint. Furthermore, the nature of the parameters depends on whether the joint is revolute or prismatic. For a prismatic joint, the parameters are
 
-1. The first number represents the angle (in radians) between ''x,,i-1,,'' and ''x,,i,,''
+1. The first number represents the angle (in radians) between *x<sub>i-1</sub>* and *x<sub>i</sub>*
 
-1. The second number represents the angle (in radians) between ''y,,i-1,,'' and ''y,,i,,''
+1. The second number represents the angle (in radians) between *y<sub>i</sub>* and *y</sub>i</sub>*
 
-1. The third number represents the angle (in radians) between ''z,,i-1,,'' and ''z,,i,,''
+1. The third number represents the angle (in radians) between *z<sub>i-1</sub>* and *z<sub>i</sub>*
 
-1. The fourth number represents the distance (in meters) between the origin of the ''i''th coordinate frame and ''z,,i,,''
+1. The fourth number represents the distance (in meters) between the origin of the *i<sup>th</sup>* coordinate frame and *z<sub>i</sub>*
 
 ### Joint Type
 
-Following these four numbers, you must specify the properties of the joint. For now, only two types of joints are supported -- "prismatic" and "revolute" -- and you must specify one of these for each link. Thus, the first joint is always on the first link and is defined on the second line (the first line contains the number of links). All the kinematics conventions mentioned above assume that a revolute joint rotates about a ''z'' axis and that a prismatic joint translates along a ''z'' axis.
+Following these four numbers, you must specify the properties of the joint. For now, only two types of joints are supported -- "prismatic" and "revolute" -- and you must specify one of these for each link. Thus, the first joint is always on the first link and is defined on the second line (the first line contains the number of links). All the kinematics conventions mentioned above assume that a revolute joint rotates about a *z* axis and that a prismatic joint translates along a *z* axis.
 
 ### Joint Mode
 
@@ -88,15 +88,15 @@ Following the kinematics parameters you can specify dynamics parameters. These p
 
 ### Mass
 
-This is the mass (kg) of the ''i''th link. 
+This is the mass (kg) of the *i<sup>th</sup>* link. 
 
 ### Center of Mass
 
-The next three numbers represent the X-Y-Z coordinates of the center of mass of the ''i''th link with respect to the link's coordinate frame.
+The next three numbers represent the X-Y-Z coordinates of the center of mass of the *i<sup>th</sup>* link with respect to the link's coordinate frame.
 
 ### Mass Moment of Inertia
 
-The next 12 numbers represent the mass moment of inertia of the ''i''th link. These 12 numbers are divided into two groups. All the values represent the mass distribution of the ''i''th link with respect to the center of mass of the ''i''th link.
+The next 12 numbers represent the mass moment of inertia of the *i<sup>th</sup>* link. These 12 numbers are divided into two groups. All the values represent the mass distribution of the *i<sup>th</sup>* link with respect to the center of mass of the *i<sup>th</sup>* link.
 
 a. The first 3 numbers represent the principal axes of the X-Y-Z principal moments of inertia.
 
@@ -108,13 +108,13 @@ robManipulator provides the following methods
 
 ### Base Transformation
 
-You can set the transformation of the base frame of your robot (link 0) in the constructor. For example, if your robot is rotated with respect to your ''world'' coordinate frame, then you can capture this transformation in the base transformation.
+You can set the transformation of the base frame of your robot (link 0) in the constructor. For example, if your robot is rotated with respect to your *world* coordinate frame, then you can capture this transformation in the base transformation.
 
 ### Forward Kinematics
 
 Given a vector of joints, you can use the method `robManipulator::ForwardKinematics`. The methods uses a vector of joint positions as an input and an optional link number. The method returns a 4x4 homogeneous transformation representing the orientation and position of the end-effector with respect to the world frame. The forward kinematics will account for the [#basetransformation base transformation]. 
 
-By default, the forward kinematics will return the position and orientation of the end-effector, but if you need a the orientation and position of any link you can specify an optional parameter indicating a link number. The link number are ''zero indexed'' such that link number ''0'' refer to the base of the robot and will return the [#basetransformation base transformation]. Link number ''1'' will return the position and orientation of the first link and so on.
+By default, the forward kinematics will return the position and orientation of the end-effector, but if you need a the orientation and position of any link you can specify an optional parameter indicating a link number. The link number are *zero indexed* such that link number *0* refer to the base of the robot and will return the [#basetransformation base transformation]. Link number *1* will return the position and orientation of the first link and so on.
 
 ```c++
 vctDynamicVector<double> q( 7, 0.0 );                          // 7 joints with "zero" position
@@ -125,7 +125,7 @@ vctFrame4x4<double> Rtw7 = manipulator.ForwardKinematics( q ); // Compute the fo
 
 robManipulator provides the method `robManipulator::InverseKinematics` to solve inverse kinematics problems. The method is generic and applicable to any manipulator. !InverseKinematics computes the inverse kinematics by solving a damped least-squares problem by using Newton's method. As Newton's method iterates towards a solution, it is important to provide an initial guess that is as close as possible to the desired solution. The method returns `robManipulator::ESUCCESS` if the algorithm converged within the specified accuracy and iteration limits. Otherwise it returns `robManipulator::EFAILURE`. 
 
-The first argument is a vector of joint positions. As an input, this vector represents the initial guess to the inverse kinematics problem. As an output, the vector contains the solution of the problem (given that the algorithm was successful). The second argument is a 4x4 homogeneous transformation that represents the desired position and orientation of the end-effector. The third argument is optional and represent the accuracy tolerance. By default, this value is set to 1e^-12^. The fourth argument is also optional and represent the maximum number of iteration that the algorithm is given. By default this value is 1000 (which is very large). Thus InverseKinematics will return `robManipulator::EFAILURE` if the algorithm fails to converge within 1e^-12^ by using less than 1000 iterations. The last argument is the damping coefficient for tuning the solver.
+The first argument is a vector of joint positions. As an input, this vector represents the initial guess to the inverse kinematics problem. As an output, the vector contains the solution of the problem (given that the algorithm was successful). The second argument is a 4x4 homogeneous transformation that represents the desired position and orientation of the end-effector. The third argument is optional and represent the accuracy tolerance. By default, this value is set to 1e<sup>-12</sup>. The fourth argument is also optional and represent the maximum number of iteration that the algorithm is given. By default this value is 1000 (which is very large). Thus InverseKinematics will return `robManipulator::EFAILURE` if the algorithm fails to converge within 1e<sup>-12</sup> by using less than 1000 iterations. The last argument is the damping coefficient for tuning the solver.
 
 ```c++
 vctDynamicVector<double> q( 7, 0.0 );                          // 7 joints with "zero" position
@@ -140,7 +140,7 @@ The geometric spatial Jacobian is a linear transformation that maps joints veloc
 
 ### Body Manipulator Jacobian
 
-The geometric body Jacobian is a linear transformation that maps joints velocities to body velocities ''['''v''',,b,,,'''w''',,b,,] = J,,b,,('''q''')'''qd''' ''. The reader is referred to ^5^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the body Jacobian is `robManipulator::JacobianBody`. Its only argument is a vector of joint positions.
+The geometric body Jacobian is a linear transformation that maps joints velocities to body velocities *[v<sub>b</sub>, w<sub>b</sub>] = J<sub>b</sub>(q)qd*. The reader is referred to ^5^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the body Jacobian is `robManipulator::JacobianBody`. Its only argument is a vector of joint positions.
 
 ### Joint Space Inverse Dynamics
 
