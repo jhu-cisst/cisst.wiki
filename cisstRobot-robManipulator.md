@@ -136,7 +136,7 @@ manipulator.InverseKinematics( q, Rtw7 );                      // Compute the in
 
 ### Spatial Manipulator Jacobian
 
-The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities ''['''v''',,s,,,'''w''',,s,,] = J,,s,,('''q''')'''qd''' ''. The reader is referred to ^4^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is `robManipulator::JacobianSpatial`. Its only argument is a vector of joint positions.
+The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities *[v<sub>s</sub>, w<sub>s</sub>] = J<sub>s<sub>(q)qd*. The reader is referred to ^4^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is `robManipulator::JacobianSpatial`. Its only argument is a vector of joint positions.
 
 ### Body Manipulator Jacobian
 
@@ -153,7 +153,7 @@ vctDynamicVector<double> tau = manipulator.InverseDynamics( q, qd, qdd );
 
 ### Cartesian Space Inverse Dynamics
 
-If you have the dynamics parameters of your manipulator, you can compute the inverse dynamics of your robot in Cartesian space. Essentially, if you know the joints positions, velocities and the Cartesian accelerations of the end-effector, `robManipulator::InverseDynamics` will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and a ''6D'' vector of Cartesian accelerations ''[ v,,x,,d, v,,y,,d, v,,z,,d, w,,x,,d, w,,y,,d, w,,z,,d]''. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
+If you have the dynamics parameters of your manipulator, you can compute the inverse dynamics of your robot in Cartesian space. Essentially, if you know the joints positions, velocities and the Cartesian accelerations of the end-effector, `robManipulator::InverseDynamics` will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and a *6D* vector of Cartesian accelerations *[ v<sub>x</sub>d, v<sub>y</sub>d, v<sub>z</sub>d, w<sub>x</sub>d, w<sub>y</sub>d, w<sub>z</sub>d]*. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
 
 ```c++
 vctDynamicVector<double> q(7, 0.0), qd(7, 0.2);   // joint positions, velocities
@@ -163,7 +163,7 @@ vctDynamicVector<double> tau = manipulator.InverseDynamics( q, qd, ft );
 
 ### Coriolis, Centrifugal and Gravity Forces/Torques
 
-If you have the dynamics parameters of your manipulator, you can compute the coriolis, centrifugal and gravity forces and torques exerted at each joint. The algorithm to evaluate these values is based on the recursive Newton-Euler. The method `robManipulator::CCG` takes two argument. The first one is a vector of joint position '' '''q''' '' and the second one is a vector of joint velocities '' '''qd''' ''. Note that the joint velocities only affect the coriolis and centrifugal terms, such that if you only want the gravity load on your joint you can use zero velocities. The method returns a vector of joint torques/forces that represent the coriolis, centrifugal and gravity forces/torques.
+If you have the dynamics parameters of your manipulator, you can compute the coriolis, centrifugal and gravity forces and torques exerted at each joint. The algorithm to evaluate these values is based on the recursive Newton-Euler. The method `robManipulator::CCG` takes two argument. The first one is a vector of joint position *q* and the second one is a vector of joint velocities *qd*. Note that the joint velocities only affect the coriolis and centrifugal terms, such that if you only want the gravity load on your joint you can use zero velocities. The method returns a vector of joint torques/forces that represent the coriolis, centrifugal and gravity forces/torques.
 
 ```c++
 vctDynamicVector<double> q( 7, 0.0 ), qd( 7, 1.0 );       // vectors of positions and velocities
@@ -172,7 +172,7 @@ vctDynamicVector<double> tau = manipulator.CCG( q, qd );  // vectors of forces/t
 
 ### Joint Space Manipulator Inertia Matrix
 
-If you have the dynamic parameters of your manipulator, you can compute the manipulator inertia matrix. This matrix is used to map joint accelerations to joint forces/torques. The method `robManipulator::JSInertia` only argument is a vector of joint angles and it returns a ''NxN'' matrix (positive definite).
+If you have the dynamic parameters of your manipulator, you can compute the manipulator inertia matrix. This matrix is used to map joint accelerations to joint forces/torques. The method `robManipulator::JSInertia` only argument is a vector of joint angles and it returns a *NxN* matrix (positive definite).
 
 ```c++
 vctDynamicVector<double> q(7, 0.0);                       // vector of joint positions
@@ -181,7 +181,7 @@ vctDynamicMatrix<double> M = manipulator.JSInertia( q );  // manipulator inertia
 
 ### Operation Space Manipulator Inertia Matrix
 
-If you have the dynamic parameters of your manipulator, you can compute the operation space manipulator inertia matrix. This matrix is used to map Cartesian accelerations to Cartesian forces/torques. The method `robManipulator::OSInertia` only argument is a vector of joint angles and it returns a ''6x6'' matrix (positive definite).
+If you have the dynamic parameters of your manipulator, you can compute the operation space manipulator inertia matrix. This matrix is used to map Cartesian accelerations to Cartesian forces/torques. The method `robManipulator::OSInertia` only argument is a vector of joint angles and it returns a *6x6* matrix (positive definite).
 
 ```c++
 vctDynamicVector<double> q(7, 0.0);                             // vector of joint positions
