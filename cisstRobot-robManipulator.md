@@ -2,31 +2,31 @@
 
 cisstRobot is a library that provides computational tools and algorithms for robotics. Among others, the cisstRobot library provides tools for evaluating kinematics and dynamics and for interpolating and blending trajectories. It is somewhat analogous to the Robotics Toolbox for Matlab.
 
-cisstRobot is developed around the class [source:trunk/cisst/cisstRobot/robManipulator.h robManipulator] that implements several algorithms for a kinematic chain. [source:trunk/cisst/cisstRobot/robManipulator.h robManipulator] does not naturally extend to parallel or closed-loop manipulators. Each robot must have a configuration file that contains the parameters that are used by the various algorithms.
+cisstRobot is developed around the class [robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h) that implements several algorithms for a kinematic chain. [robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h) does not naturally extend to parallel or closed-loop manipulators. Each robot must have a configuration file that contains the parameters that are used by the various algorithms.
 
 This tutorial will explain how you can define your robot and use it with cisstRobot.
 
-## [source:trunk/cisst/cisstRobot/robManipulator.h robManipulator]
+## [robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h)
 
-[source:trunk/cisst/cisstRobot/robManipulator.h robManipulator] is the main class of cisstRobot. It provides the tools for computing forward/inverse kinematics, inverse dynamics and tools that can be useful for control such as joint/Cartesian space inertia matrices, spatial/body Jacobians, gravity loads, etc. 
+[robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h) is the main class of cisstRobot. It provides the tools for computing forward/inverse kinematics, inverse dynamics and tools that can be useful for control such as joint/Cartesian space inertia matrices, spatial/body Jacobians, gravity loads, etc. 
 
-Before looking at [source:trunk/cisst/cisstRobot/robManipulator.h robManipulator], we will look at how the kinematics/dynamics of a robot is defined. For your robot you need to create a text file that contains the kinematics and, optionally, the dynamics parameters of each link. By convention, these files have the .rob suffix. The CISST library provides .rob files of a few robots in the `share/models` sub-directory: ([source:trunk/share/models/WAM/wam7.rob 7DOF WAM], [source:trunk/share/models/PUMA560/puma560.rob PUMA 560], [source:trunk/share/models/IRB6600/irb6600.rob IRB 6600], IRB 2400, CRS 260, FANUC and m16ib). All the robots have the mandatory kinematics parameters and only the 7DOF WAM has dynamics parameters. Note that you must provide the kinematics parameters of your robot. The dynamics parameters are optional and you cannot use "dynamics" methods unless you provide these parameters.
+Before looking at [robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h), we will look at how the kinematics/dynamics of a robot is defined. For your robot you need to create a text file that contains the kinematics and, optionally, the dynamics parameters of each link. By convention, these files have the .rob suffix. The CISST library provides .rob files of a few robots in the `share/models` sub-directory: ([source:trunk/share/models/WAM/wam7.rob 7DOF WAM], [source:trunk/share/models/PUMA560/puma560.rob PUMA 560], [source:trunk/share/models/IRB6600/irb6600.rob IRB 6600], IRB 2400, CRS 260, FANUC and m16ib). All the robots have the mandatory kinematics parameters and only the 7DOF WAM has dynamics parameters. Note that you must provide the kinematics parameters of your robot. The dynamics parameters are optional and you cannot use "dynamics" methods unless you provide these parameters.
 
 First, let's look at an example of the configuration file for a [source:trunk/share/models/WAM/wam7.rob@head 7DOF WAM]. The [source:trunk/share/models/WAM/wam7.rob@head:1-1 first line] is straightforward -- it says how many links the robot has. Since the 7DOF WAM has 7 links, the first line contains the number "7". A PUMA 560 has 6 links and, therefore, its [source:trunk/share/models/PUMA560/puma560.rob@head:1-1 first line] has the number "6".
 
-Then, on each of the subsequent lines, you enter the parameters of each link. Each parameter is separated by one or more spaces. The first parameter describes the kind of kinematics parameters. The word "standard" refers to standard Denavit-Hartenberg (DH) parameters. CISST robot supports the following kinematics conventions: [source:trunk/cisst/cisstRobot/robDH.h "standard" DH parameters], [source:trunk/cisst/cisstRobot/robModifiedDH.h "modified" DH parameters] and [source:trunk/cisst/cisstRobot/robHayati.h Hayati parameters]. Each of these conventions requires 4 numbers that represent the position and orientation of a distal coordinate frame with respect to the previous one. Reviewing these conventions is beyond the scope of this tutorial, as we will only describe the nature of each parameter.  
+Then, on each of the subsequent lines, you enter the parameters of each link. Each parameter is separated by one or more spaces. The first parameter describes the kind of kinematics parameters. The word "standard" refers to standard Denavit-Hartenberg (DH) parameters. CISST robot supports the following kinematics conventions: ["standard" DH parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h), ["modified" DH parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robModifiedDH.h) and [Hayati parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robHayati.h). Each of these conventions requires 4 numbers that represent the position and orientation of a distal coordinate frame with respect to the previous one. Reviewing these conventions is beyond the scope of this tutorial, as we will only describe the nature of each parameter.  
 
-Once the configuration file is completed, you can create a [source:trunk/cisst/cisstRobot/robManipulator.h robManipulator] object and [source:trunk/cisst/cisstRobot/robManipulator.h@head:161-162 load the file]. Likewise, you can derive a new class from robManipulator to implement control and trajectory algorithms.
+Once the configuration file is completed, you can create a [robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h) object and load the file. Likewise, you can derive a new class from robManipulator to implement control and trajectory algorithms.
 
-Note: the rob file format is likely to change. It may be better to have a more structured format, such as "keyword=value" (as in an `ini file) or "keyword value" (as parsed by `cmnStreamRawParser`) or XML format.  There should be a field for the file format version number.
+Note: the rob file format is likely to change. It may be better to have a more structured format, such as "keyword=value" (as in an `.ini` file) or "keyword value" (as parsed by `cmnStreamRawParser`) or XML format.  There should be a field for the file format version number.
 
 
-## [source:trunk/cisst/cisstRobot/robKinematics.h Kinematics Parameters]
+## [Kinematics Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robKinematics.h)
 
 The first set of parameters represent the kinematics of each link. These parameters are mandatory and the order in which you specify them does matter.
 
 
-### [source:trunk/cisst/cisstRobot/robDH.h "Standard" DH Parameters] 
+### ["Standard" DH Parameters] (/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h)
 
 Following the DH standard^1^ you must provide 4 numbers that define the orientation of the ''i''th link with respect to the ''i-1''th link. "Standard" DH convention assumes that the ''i''th coordinate frame is at the ''i+1'' joint.
 
@@ -38,7 +38,7 @@ Following the DH standard^1^ you must provide 4 numbers that define the orientat
 
 1. The fourth number represents the distance (in meters) along axis ''z,,i-1,,'' between the origin of the ''i-1''th coordinate frame and the point where the common perpendicular intersects axis ''z,,i-1,,''
 
-### [source:trunk/cisst/cisstRobot/robModifiedDH.h "Modified" DH Parameters (also called Craig's convention)]
+### ["Modified" DH Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robModifiedDH.h)  (also called Craig's convention)
 
 Following the modified DH standard^2,3^, you must provide 4 numbers that define the orientation of the ''i''th link with respect to the ''i-1''th link. Unlike the "standard" DH convention, the "modified" DH convention assumes that the ''i''th coordinate frame is at the ''i'' joint.
 
@@ -50,7 +50,7 @@ Following the modified DH standard^2,3^, you must provide 4 numbers that define 
 
 1. The fourth number represents the distance (in meters) along axis ''z,,i,,'' between the origin of the ''i''th coordinate frame and the point where the common perpendicular intersects axis ''z,,i,,''
 
-### [source:trunk/cisst/cisstRobot/robHayati.h Hayati Parameters]
+### [Hayati Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robHayati.h)
 
 Hayati parameters^4^ are beneficial when representing coordinate frames that have parallel, or near parallel, ''z'' axes. Like the DH convention, the Hayati convention assumes that the ''i''th coordinate frame is at the ''i+1'' joint. Furthermore, the nature of the parameters depends on whether the joint is revolute or prismatic. For a prismatic joint, the parameters are
 
@@ -82,7 +82,7 @@ The next two numbers represent the limits. These limits are as specified by the 
 
 The next parameter (`tm`) specifies the maximum force (for prismatic joints) or torque (for revolute joints) that can be applied by the joint.
 
-## [source:trunk/cisst/cisstRobot/robMass.h Dynamics Parameters]
+## [Dynamics Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robMass.h)
 
 Following the kinematics parameters you can specify dynamics parameters. These parameters are optional; that is you do not have to specify them or you can enter your grocery list if you do not intend to use dynamics of your robot.
 
@@ -108,11 +108,11 @@ robManipulator provides the following methods
 
 ### Base Transformation
 
-You can set the transformation of the base frame of your robot (link 0) in the [source:trunk/cisst/cisstRobot/robManipulator.h@head:L161 constructor]. For example, if your robot is rotated with respect to your ''world'' coordinate frame, then you can capture this transformation in the base transformation.
+You can set the transformation of the base frame of your robot (link 0) in the constructor. For example, if your robot is rotated with respect to your ''world'' coordinate frame, then you can capture this transformation in the base transformation.
 
 ### Forward Kinematics
 
-Given a vector of joints, you can use the method [source:trunk/cisst/cisstRobot/robManipulator.h@head:L170 ForwardKinematics]. The methods uses a vector of joint positions as an input and an optional link number. The method returns a 4x4 homogeneous transformation representing the orientation and position of the end-effector with respect to the world frame. The forward kinematics will account for the [#basetransformation base transformation]. 
+Given a vector of joints, you can use the method `robManipulator::ForwardKinematics`. The methods uses a vector of joint positions as an input and an optional link number. The method returns a 4x4 homogeneous transformation representing the orientation and position of the end-effector with respect to the world frame. The forward kinematics will account for the [#basetransformation base transformation]. 
 
 By default, the forward kinematics will return the position and orientation of the end-effector, but if you need a the orientation and position of any link you can specify an optional parameter indicating a link number. The link number are ''zero indexed'' such that link number ''0'' refer to the base of the robot and will return the [#basetransformation base transformation]. Link number ''1'' will return the position and orientation of the first link and so on.
 
@@ -123,7 +123,7 @@ vctFrame4x4<double> Rtw7 = manipulator.ForwardKinematics( q ); // Compute the fo
 
 ### Inverse Kinematics
 
-robManipulator provides the method [source:trunk/cisst/cisstRobot/robManipulator.h@head:L186 InverseKinematics] to solve inverse kinematics problems. The method is generic and applicable to any manipulator. !InverseKinematics computes the inverse kinematics by solving a damped least-squares problem by using Newton's method. As Newton's method iterates towards a solution, it is important to provide an initial guess that is as close as possible to the desired solution. The method returns robManipulator::ESUCCESS if the algorithm converged within the specified accuracy and iteration limits. Otherwise it returns robManipulator::EFAILURE. 
+robManipulator provides the method `robManipulator::InverseKinematics` to solve inverse kinematics problems. The method is generic and applicable to any manipulator. !InverseKinematics computes the inverse kinematics by solving a damped least-squares problem by using Newton's method. As Newton's method iterates towards a solution, it is important to provide an initial guess that is as close as possible to the desired solution. The method returns `robManipulator::ESUCCESS` if the algorithm converged within the specified accuracy and iteration limits. Otherwise it returns `robManipulator::EFAILURE`. 
 
 The first argument is a vector of joint positions. As an input, this vector represents the initial guess to the inverse kinematics problem. As an output, the vector contains the solution of the problem (given that the algorithm was successful). The second argument is a 4x4 homogeneous transformation that represents the desired position and orientation of the end-effector. The third argument is optional and represent the accuracy tolerance. By default, this value is set to 1e^-12^. The fourth argument is also optional and represent the maximum number of iteration that the algorithm is given. By default this value is 1000 (which is very large). Thus InverseKinematics will return `robManipulator::EFAILURE` if the algorithm fails to converge within 1e^-12^ by using less than 1000 iterations. The last argument is the damping coefficient for tuning the solver.
 
@@ -136,15 +136,15 @@ manipulator.InverseKinematics( q, Rtw7 );                      // Compute the in
 
 ### Spatial Manipulator Jacobian
 
-The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities ''['''v''',,s,,,'''w''',,s,,] = J,,s,,('''q''')'''qd''' ''. The reader is referred to ^4^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is [source:trunk/cisst/cisstRobot/robManipulator.h@head:L78 JacobianSpatial]. Its only argument is a vector of joint positions.
+The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities ''['''v''',,s,,,'''w''',,s,,] = J,,s,,('''q''')'''qd''' ''. The reader is referred to ^4^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is `robManipulator::JacobianSpatial`. Its only argument is a vector of joint positions.
 
 ### Body Manipulator Jacobian
 
-The geometric body Jacobian is a linear transformation that maps joints velocities to body velocities ''['''v''',,b,,,'''w''',,b,,] = J,,b,,('''q''')'''qd''' ''. The reader is referred to ^5^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the body Jacobian is [source:trunk/cisst/cisstRobot/robManipulator.h@head:L70 JacobianBody]. Its only argument is a vector of joint positions.
+The geometric body Jacobian is a linear transformation that maps joints velocities to body velocities ''['''v''',,b,,,'''w''',,b,,] = J,,b,,('''q''')'''qd''' ''. The reader is referred to ^5^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the body Jacobian is `robManipulator::JacobianBody`. Its only argument is a vector of joint positions.
 
 ### Joint Space Inverse Dynamics
 
-If you have the dynamics parameters of your manipulator, you can compute the [source:trunk/lcisst/cisstRobot/robManipulator.h@head:L203 inverse dynamics] of your robot in joint space. Essentially, if you know the joints positions, velocities and accelerations, !InverseDynamics will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and accelerations. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
+If you have the dynamics parameters of your manipulator, you can compute the inverse dynamics of your robot in joint space. Essentially, if you know the joints positions, velocities and accelerations, `robManipulator::InverseDynamics` will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and accelerations. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
 
 ```c++
 vctDynamicVector<double> q(7, 0.0), qd(7, 0.2), qdd(7, 0.5); // joint positions, velocities and accelerations
@@ -153,7 +153,7 @@ vctDynamicVector<double> tau = manipulator.InverseDynamics( q, qd, qdd );
 
 ### Cartesian Space Inverse Dynamics
 
-If you have the dynamics parameters of your manipulator, you can compute the [source:trunk/cisst/cisstRobot/robManipulator.h@head:L203 inverse dynamics] of your robot in Cartesian space. Essentially, if you know the joints positions, velocities and the Cartesian accelerations of the end-effector, !InverseDynamics will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and a ''6D'' vector of Cartesian accelerations ''[ v,,x,,d, v,,y,,d, v,,z,,d, w,,x,,d, w,,y,,d, w,,z,,d]''. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
+If you have the dynamics parameters of your manipulator, you can compute the inverse dynamics of your robot in Cartesian space. Essentially, if you know the joints positions, velocities and the Cartesian accelerations of the end-effector, `robManipulator::InverseDynamics` will compute and return the corresponding joint torques/forces. The method requires a vector for the joint positions, velocities and a ''6D'' vector of Cartesian accelerations ''[ v,,x,,d, v,,y,,d, v,,z,,d, w,,x,,d, w,,y,,d, w,,z,,d]''. If the accelerations is zero, then only the coriolis, centrifugal and gravity load is computed.
 
 ```c++
 vctDynamicVector<double> q(7, 0.0), qd(7, 0.2);   // joint positions, velocities
@@ -163,7 +163,7 @@ vctDynamicVector<double> tau = manipulator.InverseDynamics( q, qd, ft );
 
 ### Coriolis, Centrifugal and Gravity Forces/Torques
 
-If you have the dynamics parameters of your manipulator, you can compute the [source:trunk/cisst/cisstRobot/robManipulator.h@head:L106 coriolis, centrifugal and gravity forces and torques] exerted at each joint. The algorithm to evaluate these values is based on the recursive Newton-Euler. The method takes two argument. The first one is a vector of joint position '' '''q''' '' and the second one is a vector of joint velocities '' '''qd''' ''. Note that the joint velocities only affect the coriolis and centrifugal terms, such that if you only want the gravity load on your joint you can use zero velocities. The method returns a vector of joint torques/forces that represent the coriolis, centrifugal and gravity forces/torques.
+If you have the dynamics parameters of your manipulator, you can compute the coriolis, centrifugal and gravity forces and torques exerted at each joint. The algorithm to evaluate these values is based on the recursive Newton-Euler. The method `robManipulator::CCG` takes two argument. The first one is a vector of joint position '' '''q''' '' and the second one is a vector of joint velocities '' '''qd''' ''. Note that the joint velocities only affect the coriolis and centrifugal terms, such that if you only want the gravity load on your joint you can use zero velocities. The method returns a vector of joint torques/forces that represent the coriolis, centrifugal and gravity forces/torques.
 
 ```c++
 vctDynamicVector<double> q( 7, 0.0 ), qd( 7, 1.0 );       // vectors of positions and velocities
@@ -172,7 +172,7 @@ vctDynamicVector<double> tau = manipulator.CCG( q, qd );  // vectors of forces/t
 
 ### Joint Space Manipulator Inertia Matrix
 
-If you have the dynamic parameters of your manipulator, you can compute the [source:trunk/cisst/cisstRobot/robManipulator.h@head:L138 manipulator inertia matrix]. This matrix is used to map joint accelerations to joint forces/torques. The method only argument is a vector of joint angles and it returns a ''NxN'' matrix (positive definite).
+If you have the dynamic parameters of your manipulator, you can compute the manipulator inertia matrix. This matrix is used to map joint accelerations to joint forces/torques. The method `robManipulator::JSInertia` only argument is a vector of joint angles and it returns a ''NxN'' matrix (positive definite).
 
 ```c++
 vctDynamicVector<double> q(7, 0.0);                       // vector of joint positions
@@ -181,7 +181,7 @@ vctDynamicMatrix<double> M = manipulator.JSInertia( q );  // manipulator inertia
 
 ### Operation Space Manipulator Inertia Matrix
 
-If you have the dynamic parameters of your manipulator, you can compute the [source:trunk/cisst/cisstRobot/robManipulator.h@head:L146 operation space manipulator inertia matrix]. This matrix is used to map Cartesian accelerations to Cartesian forces/torques. The method only argument is a vector of joint angles and it returns a ''6x6'' matrix (positive definite).
+If you have the dynamic parameters of your manipulator, you can compute the operation space manipulator inertia matrix. This matrix is used to map Cartesian accelerations to Cartesian forces/torques. The method `robManipulator::OSInertia` only argument is a vector of joint angles and it returns a ''6x6'' matrix (positive definite).
 
 ```c++
 vctDynamicVector<double> q(7, 0.0);                             // vector of joint positions
@@ -191,15 +191,15 @@ vctFixedSizeMatrix<double,6,6> M = manipulator.OSInertia( q );  // manipulator i
 
 ## Robot Components (SAW)
 
-Robot components are a set of "blocks" that implement specific tasks in a robot system. Available components are: manipulators (e.g., [source:trunk/saw/components/sawBarrett Barrett WAM]), [source:trunk/saw/components/sawControllers controllers] and [source:trunk/saw/components/sawTrajectories trajectories]. There are also two simulators available. The first one is based on [source:trunk/saw/components/sawOpenSceneGraph OpenSceneGraph] and can only simulate the kinematics of a robot. The second one is based on [source:trunk/saw/components/sawOpenDynamicsEngine Open Dynamics Engine] (and !OpenSceneGraph) and can simulate kinematics and dynamics. Note that both robot simulators are derived from robManipulator and thus they use the same configuration file.
+Robot components are a set of "blocks" that implement specific tasks in a robot system. Available components are: manipulators (e.g., [Barrett WAM](/jhu-saw/sawBarrett)), [controllers](/jhu-saw/sawControllers) and [trajectories](/jhu-saw/sawTrajectories). There are also two simulators available. The first one is based on [OpenSceneGraph](/jhu-saw/sawOpenSceneGraph) and can only simulate the kinematics of a robot. The second one is based on [Open Dynamics Engine](/jhu-saw/sawOpenDynamicsEngine) (and OpenSceneGraph) and can simulate kinematics and dynamics. Note that both robot simulators are derived from robManipulator and thus they use the same configuration file.
 
 Each component runs in its own thread at a specified period and messages are passed between them in the form of input and output in either joint space or Cartesian space.
 
-### Example: [source:trunk/saw/components/sawBarrett Barrett WAM]
+### Example: [Barrett WAM](/jhu-saw/sawBarrett)
 
-The Barrett WAM robot interface component consists of two classes:  [source:trunk/saw/components/sawBarrett/osaWAM.h osaWAM] and [source:trunk/saw/components/sawBarrett/mtsWAM.h mtsWAM].  As with other SAW components, the "osa" class is a lower-level interface, whereas the "mts" class is a component (based on cisstMultiTask).
+The Barrett WAM robot interface component consists of two classes: osaWAM and mtsWAM.  As with other SAW components, the "osa" class is a lower-level interface, whereas the "mts" class is a component (based on cisstMultiTask).
 
-''Note: The Barrett WAM component currently has two provided interfaces: (1) an `Output` interface that provides a `GetPositionJoint` command, and (2) an `Input` interface that contains a `SetTorqueJoint` command.  This should be updated to be a single provided interface that uses standard robot commands.'' 
+Note: The Barrett WAM component currently has two provided interfaces: (1) an `Output` interface that provides a `GetPositionJoint` command, and (2) an `Input` interface that contains a `SetTorqueJoint` command.  This should be updated to be a single provided interface that uses standard robot commands.
 
 ## References
 
