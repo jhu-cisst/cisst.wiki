@@ -19,37 +19,36 @@
 
 # Windows specific pre-requisites
 
- * ''Microsoft'' [http://www.microsoft.com/visualstudio/en-us/ Visual Studio]
-  * Integrated Development Environment (IDE) ([http://en.wikipedia.org/wiki/Integrated_development_environment see on Wikipedia]) for Microsoft Windows
-  * Contains C++ compiler and building tools
-  * Versions `VS2008` (9.0) and `VS2010` (10.0) are fully supported (`VS2005` ''(8.0) might also work'')
-  * Get a legal copy from your lab administrator
- * ''Tools and external dependencies''
-  * Download the '''CMake''' binary package from [http://cmake.org/cmake/resources/software.html cmake.org] and install it
-  * '''ZLIB''', '''JPEG''' and '''PNG''' dependencies (optional)
-   * Download the [http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/ ZLIB, JPEG and PNG support libraries (zip)]
-   * Decompress the ''zip'' file into a folder called `gnuwin32` inside your code dependencies folder (if you have one)
-   * Add your `[dependencies]\gnuwin32\bin` folder into the ''$PATH'' (''Control Panel > System > Advanced > Environment variables'') as the '''first entry'''
-   * You will need to restart the computer for the ''$PATH'' changes to take effect
-  * '''OpenCV''' (optional)
-   * '''Important''': Before installing ''OpenCV'', always make sure that any previous versions of the library have been properly removed from your system. If at any time ''CISST'' fails to find ''OpenCV'' on your system then try removing all previous ''OpenCV'' installations first, then reinstall the latest version from the website, finally re-generate the ''CISST'' project using ''CMake''.
-   * Download the [http://sourceforge.net/projects/opencvlibrary/files/opencv-win/2.2/ binary package for win32-vs20xx] and install it to the ''default'' location
-   * You will need to restart the computer for the ''environment variable'' changes to take effect
+* Microsoft [Visual Studio](http://www.microsoft.com/visualstudio/en-us/)
+ * Integrated Development Environment (IDE)([see on Wikipedia](http://en.wikipedia.org/wiki/Integrated_development_environment) for Microsoft Windows
+ * Contains C++ compiler and building tools
+ * Versions `VS2008` (9.0) and `VS2010` (10.0) are fully supported (`VS2005` ''(8.0) might also work'')
+ * Get a legal copy from your lab administrator
+
+* Tools and external dependencies
+ * Download the CMake binary package from [cmake.org](http://cmake.org/cmake/resources/software.html]) and install it
+ * ZLIB, JPEG and PNG dependencies (optional)
+  * Download the [ZLIB, JPEG and PNG support libraries (zip)](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/) 
+  * Decompress the zip file into a folder called `gnuwin32` inside your code dependencies folder (if you have one)
+  * Add your `[dependencies]\gnuwin32\bin` folder into the `$PATH` (*Control Panel > System > Advanced > Environment variables*) as the **first entry**
+  * You will need to restart the computer for the `$PATH` changes to take effect
+ * OpenCV (optional)
+  * Download the [binary installer](http://opencv.org/downloads.html) and install it to the default location
 
 ----
 
-= Linux specific pre-requisites =
+# Linux specific pre-requisites
 
- * The following instructions apply to [http://www.ubuntu.com/ Ubuntu 9.04 or newer] distributions; it is recommended that you keep your OS version up-to-date
- * ''Tools and external dependencies''
-  * Make sure that the latest version of the following software packages (and all of their dependencies) are installed using [http://en.wikipedia.org/wiki/Synaptic_(software) Synaptic Package Manager (Wikipedia)] (''System > Administration > Synaptic Package Manager''):
+* The following instructions apply to [Ubuntu 9.04 or newer](http://www.ubuntu.com/) distributions; it is recommended that you keep your OS version up-to-date
+* Tools and external dependencies
+ * Make sure that the latest version of the following software packages (and all of their dependencies) are installed using [Synaptic Package Manager (Wikipedia)](http://en.wikipedia.org/wiki/Synaptic_(software)) (*System > Administration > Synaptic Package Manager*):
 
-  ||subversion||libcv +dev||zlib +dev||gcc||
-  ||cmake||libhighgui +dev||libjpeg +dev||g++||
-  ||libx11 +dev||libcvaux +dev||libpng +dev|| ||
-  ||libxv +dev||libdc1394 +dev|| || ||
+  |subversion|libcv +dev|zlib +dev|gcc|
+  |cmake|libhighgui +dev|libjpeg +dev|g++|
+  |libx11 +dev|libcvaux +dev|libpng +dev| |
+  |libxv +dev|libdc1394 +dev| | |
 
- * ''Qt-Creator'' (optional)
+ * Qt-Creator (optional)
   * Get the following packages (and all of their dependencies) using ''Synaptic'' if you are planning on using [http://qt.nokia.com/products/developer-tools/ Qt Creator] as your [http://en.wikipedia.org/wiki/Integrated_development_environment IDE (Wikipedia)]
 
   ||libqt4 +dev||qt-creator||
