@@ -18,22 +18,21 @@
 ----
 
 # Windows specific pre-requisites
-
 * Microsoft [Visual Studio](http://www.microsoft.com/visualstudio/en-us/)
- * Integrated Development Environment (IDE)([see on Wikipedia](http://en.wikipedia.org/wiki/Integrated_development_environment) for Microsoft Windows
+ * Integrated Development Environment ([Wikipedia IDE](http://en.wikipedia.org/wiki/Integrated_development_environment)) for Microsoft Windows
  * Contains C++ compiler and building tools
  * Versions `VS2008` (9.0) and `VS2010` (10.0) are fully supported (`VS2005` ''(8.0) might also work'')
  * Get a legal copy from your lab administrator
-
 * Tools and external dependencies
- * Download the CMake binary package from [cmake.org](http://cmake.org/cmake/resources/software.html]) and install it
+ * Download the CMake binary package from [cmake.org](http://cmake.org/cmake/resources/software.html) and install it
  * ZLIB, JPEG and PNG dependencies (optional)
-  * Download the [ZLIB, JPEG and PNG support libraries (zip)](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/) 
-  * Decompress the zip file into a folder called `gnuwin32` inside your code dependencies folder (if you have one)
-  * Add your `[dependencies]\gnuwin32\bin` folder into the `$PATH` (*Control Panel > System > Advanced > Environment variables*) as the **first entry**
-  * You will need to restart the computer for the `$PATH` changes to take effect
+   * Download the [ZLIB, JPEG and PNG support libraries (zip)](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/)
+   * Decompress the zip file into a folder called `gnuwin32` inside your code dependencies folder (if you have one)
+   * Add your `[dependencies]\gnuwin32\bin` folder into the `$PATH` (*Control Panel > System > Advanced > Environment variables*) as the **first entry**
+   * You will need to restart the computer for the `$PATH` changes to take effect
  * OpenCV (optional)
-  * Download the [binary installer](http://opencv.org/downloads.html) and install it to the default location
+   * Download the [binary installer](http://opencv.org/downloads.html) and install it to the default location
+   * In CMake, point to the folder containing the file `OpenCVConfig.cmake`
 
 ----
 
@@ -41,41 +40,42 @@
 
 * The following instructions apply to [Ubuntu 9.04 or newer](http://www.ubuntu.com/) distributions; it is recommended that you keep your OS version up-to-date
 * Tools and external dependencies
- * Make sure that the latest version of the following software packages (and all of their dependencies) are installed using [Synaptic Package Manager (Wikipedia)](http://en.wikipedia.org/wiki/Synaptic_(software)) (*System > Administration > Synaptic Package Manager*):
+ * Make sure that the latest version of the following software packages (and all of their dependencies) are installed using [Synaptic Package Manager (Wikipedia)](http://en.wikipedia.org/wiki/Synaptic_(software)) (*System > Administration > Synaptic Package Manager*)
+ * If you don't have synaptic installed, `sudo apt-get install synaptic`.
 
-  |subversion|libcv +dev|zlib +dev|gcc|
-  |cmake|libhighgui +dev|libjpeg +dev|g++|
-  |libx11 +dev|libcvaux +dev|libpng +dev| |
-  |libxv +dev|libdc1394 +dev| | |
+    |packages| . | . | . |
+    |--------|---|---|---|
+    |subversion|libcv +dev|zlib +dev|gcc|
+    |cmake|libhighgui +dev|libjpeg +dev|g++|
+    |libx11 +dev|libcvaux +dev|libpng +dev| |
+    |libxv +dev|libdc1394 +dev| | |
+    |libqt4 +dev|qt-creator|
 
  * Qt-Creator (optional)
-  * Get the following packages (and all of their dependencies) using ''Synaptic'' if you are planning on using [http://qt.nokia.com/products/developer-tools/ Qt Creator] as your [http://en.wikipedia.org/wiki/Integrated_development_environment IDE (Wikipedia)]
-
-  ||libqt4 +dev||qt-creator||
+  * Get the following packages (and all of their dependencies) using *Synaptic* if you are planning on using [Qt Creator](http://qt.nokia.com/products/developer-tools/) as your [IDE (Wikipedia)](http://en.wikipedia.org/wiki/Integrated_development_environment)
 
 ----
 
-= Mac OS X specific pre-requisites =
+# Mac OS X specific pre-requisites
 
- * ''Apple'' [http://developer.apple.com/technologies/tools/xcode.html XCode]
-  * Integrated Development Environment (IDE) ([http://en.wikipedia.org/wiki/Integrated_development_environment see on Wikipedia]) for Apple platforms
-  * Contains C++ compiler and building tools
-  * How to install
-   * ''XCode'' ships with every Mac purchase as an optional package; find it on one of the supplied DVDs
-   * Also available as free download after signing in with your ''Apple ID'' or ''iTunes Account''
- * ''Tools and external dependencies''
-  * In the followings we will assume that '''Mac OS X''' users have [http://www.macports.org/ MacPorts] installed
-  * Once installed, enter the following commands in the terminal:
-{{{
+* Apple [Xcode](http://developer.apple.com/technologies/tools/xcode.html)
+ * Integrated Development Environment (IDE) ([see on Wikipedia](http://en.wikipedia.org/wiki/Integrated_development_environment)) for Apple platforms
+ * Contains C++ compiler and building tools
+ * Xcode is available from the Apple AppStore
+* ''Tools and external dependencies''
+ * In the followings we will assume that **Mac OS X** users have [MacPorts](http://www.macports.org/) installed
+ * Once installed, enter the following commands in the terminal:
+    ```bash
 sudo port selfupdate
 sudo port upgrade outdated
 sudo port install opencv
 sudo port install subversion
 sudo port install libpng
 sudo port install jpeg
-}}}
-  * '''Please note''': This installation process may take several hours to complete. If you need to interrupt the process, you may do that any time by pressing `CTRL+C`. In order to resume, just enter the last command that you previously terminated.
-  * After all the above commands finish successfully, you will have all the external dependencies available on your computer that are required for the `cisstStereoVision` tutorial. However, you might need additional ''ports'' in the future to use with other CISST libraries.
+sudo port cleanup all
+```
+ * **Please note**: This installation process may take several hours to complete. If you need to interrupt the process, you may do that any time by pressing `CTRL+C`. In order to resume, just enter the last command that you previously terminated.
+ * After all the above commands finish successfully, you will have all the external dependencies available on your computer that are required for the `cisstStereoVision` tutorial. However, you might need additional ''ports'' in the future to use with other CISST libraries.
 
 ----
 
