@@ -11,7 +11,15 @@ All software is available under an open source license, which can be found [here
 * [cisst libraries and SAW components](/jhu-cisst/cisst/wiki/cisst-libraries-and-SAW-components)
 * [Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW)
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake)
- 
+
+## Contact
+
+We have a mailing list for any question related to the *cisst* package. You need to subscribe before you can actually post a message.
+The mailing list is:
+  erc-cisst-devel@lists.johnshopkins.edu
+
+For Johns Hopkins users, see how to subscribe in the [Mailing lists help](https://lists.johnshopkins.edu/sympa/help) at Johns Hopkins .  All other users can subscribe by sending an email to sympa@lists.johnshopkins.edu containing the command `SUBSCRIBE erc-cisst-devel <your-first-name> <your-last-name>` (you can also send the command `HELP` to get more information).
+
 ## Acknowledgments
 
 The cisst software has been developed with the support of the National Science Foundation, EEC 9731748, EEC 0646678, and MRI 0722943, and by Johns Hopkins University internal funds.
