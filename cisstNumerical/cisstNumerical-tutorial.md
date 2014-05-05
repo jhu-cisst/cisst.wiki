@@ -26,174 +26,105 @@ Finally, since cisstVector supports both fixed size and dynamic vectors and matr
 
 2.1 Using nmrSVD with user allocated containers
 
-This example shows how to use the function nmrSVD with a dynamic matrix.
+This example shows how to use the function `nmrSVD` with a dynamic matrix.
 
+```c++
+void ExampleSVDUserOutputWorkspace(void) {
+    const unsigned int size = 6;
+    // fill a matrix with random numbers
+    vctDynamicMatrix<double> A(size, size);
+    vctRandom(A, -10.0, 10.0);
+    // create matrices (U, Vt) and vector (S) for the result
+    vctDynamicMatrix<double> U(size, size);
+    vctDynamicMatrix<double> Vt(size, size);
+    vctDynamicVector<double> S(size);
+    // now, create a workspace of the right size
+    // we will explain later why this is needed
+    vctDynamicVector<double> workspace(size * 10);
+    // and we can finally call the nmrSVD function
+    // using a copy of A because nmrSVD modifies the input
+    vctDynamicMatrix<double> Acopy = A;
+    try {
+        nmrSVD(Acopy, U, S, Vt, workspace);
+    } catch(...) {
+        std::cout << "An exception occured, check cisstLog.txt." << std::endl;
+    }
+    // display the result
+    std::cout << "U:\n" << U << "\nS:\n" << S << "\nV:\n"
+              << Vt.TransposeRef() << std::endl;
+}
+```
 
-   1 void ExampleSVDUserOutputWorkspace(void) {
-   2     const unsigned int size = 6;
-   3     // fill a matrix with random numbers
-   4     vctDynamicMatrix<double> A(size, size);
-   5     vctRandom(A, -10.0, 10.0);
-   6     // create matrices (U, Vt) and vector (S) for the result
-   7     vctDynamicMatrix<double> U(size, size);
-   8     vctDynamicMatrix<double> Vt(size, size);
-   9     vctDynamicVector<double> S(size);
-  10     // now, create a workspace of the right size
-  11     // we will explain later why this is needed
-  12     vctDynamicVector<double> workspace(size * 10);
-  13     // and we can finally call the nmrSVD function
-  14     // using a copy of A because nmrSVD modifies the input
-  15     vctDynamicMatrix<double> Acopy = A;
-  16     try {
-  17         nmrSVD(Acopy, U, S, Vt, workspace);
-  18     } catch(...) {
-  19         std::cout << "An exception occured, check cisstLog.txt." << std::endl;
-  20     }
-  21     // display the result
-  22     std::cout << "U:\n" << U << "\nS:\n" << S << "\nV:\n"
-  23               << Vt.TransposeRef() << std::endl;
-  24 }
-  25 
-  26 void ExampleSVDEconomyUserOutputWorkspace(void) {
-  27     const unsigned int sizerows = 20;
-  28     const unsigned int sizecols = 3;
-  29     // fill a matrix with random numbers
-  30     vctDynamicMatrix<double> A(sizerows, sizecols, VCT_COL_MAJOR);
-  31     vctRandom(A, -10.0, 10.0);
-  32     // create matrices (U, Vt) and vector (S) for the result
-  33     vctDynamicMatrix<double> U(sizerows, sizecols, VCT_COL_MAJOR);
-  34     vctDynamicMatrix<double> Vt(sizecols, sizecols, VCT_COL_MAJOR);
-  35     vctDynamicVector<double> S(sizecols);
-  36     // now, create a workspace of the right size
-  37     // we will explain later why this is needed
-  38     vctDynamicVector<double> workspace(sizerows * 10);
-  39     // and we can finally call the nmrSVD function
-  40     // using a copy of A because nmrSVD modifies the input
-  41     vctDynamicMatrix<double> Acopy = A;
-  42     try {
-  43         nmrSVDEconomy(Acopy, U, S, Vt, workspace);
-  44     } catch(...) {
-  45         std::cout << "An exception occured, check cisstLog.txt." << std::endl;
-  46     }
-  47     // display the result
-  48     std::cout << "A:\n" << A
-  49               << "\nUeconomy:\n" << U << "\nS:\n" << S << "\nV:\n"
-  50               << Vt.TransposeRef() << std::endl;
-  51 }
-In this example, we have used a workspace 10 times bigger than the initial matrix which is large enough. Since the size of the workspace can be determined automatically, cisstNumerical also provides an overloaded version of nmrSVD which doesn't require a workspace.
+In this example, we have used a workspace 10 times bigger than the initial matrix which is large enough. Since the size of the workspace can be determined automatically, cisstNumerical also provides an overloaded version of `nmrSVD` which doesn't require a workspace.
 
+## Using nmrSVD without specifying a workspace
 
-2.2 Using nmrSVD without specifying a workspace
+```c++
+void ExampleSVDImplicitWorkspace(void) {
+    const unsigned int size = 6;
+    // fill a matrix with random numbers
+    vctDynamicMatrix<double> A(size, size);
+    vctRandom(A, -10.0, 10.0);
+    // create matrices (U, Vt) and vector (S) for the result
+    vctDynamicMatrix<double> U(size, size);
+    vctDynamicMatrix<double> Vt(size, size);
+    vctDynamicVector<double> S(size);
+    // and we can finally call the nmrSVD function
+    // using a copy of A because nmrSVD modifies the input
+    vctDynamicMatrix<double> Acopy = A;
+    try {
+        nmrSVD(Acopy, U, S, Vt);
+    } catch(...) {
+        std::cout << "An exception occured, check cisstLog.txt." << std::endl;
+    }
+}
+```
 
+This is easier to use, but one has to remember that a workspace is created dynamically by `nmrSVD`, i.e. every time the function is called some memory is allocated and released.
 
-   1 void ExampleSVDImplicitWorkspace(void) {
-   2     const unsigned int size = 6;
-   3     // fill a matrix with random numbers
-   4     vctDynamicMatrix<double> A(size, size);
-   5     vctRandom(A, -10.0, 10.0);
-   6     // create matrices (U, Vt) and vector (S) for the result
-   7     vctDynamicMatrix<double> U(size, size);
-   8     vctDynamicMatrix<double> Vt(size, size);
-   9     vctDynamicVector<double> S(size);
-  10     // and we can finally call the nmrSVD function
-  11     // using a copy of A because nmrSVD modifies the input
-  12     vctDynamicMatrix<double> Acopy = A;
-  13     try {
-  14         nmrSVD(Acopy, U, S, Vt);
-  15     } catch(...) {
-  16         std::cout << "An exception occured, check cisstLog.txt." << std::endl;
-  17     }
-  18 }
-  19 
-  20 void ExampleSVDEconomyImplicitWorkspace(void) {
-  21     const unsigned int sizerows = 20;
-  22     const unsigned int sizecols = 3;
-  23     // fill a matrix with random numbers
-  24     vctDynamicMatrix<double> A(sizerows, sizecols, VCT_COL_MAJOR);
-  25     vctRandom(A, -10.0, 10.0);
-  26     // create matrices (U, Vt) and vector (S) for the result
-  27     vctDynamicMatrix<double> U(sizerows, sizecols, VCT_COL_MAJOR);
-  28     vctDynamicMatrix<double> Vt(sizecols, sizecols, VCT_COL_MAJOR);
-  29     vctDynamicVector<double> S(sizecols);
-  30     // and we can finally call the nmrSVD function
-  31     // using a copy of A because nmrSVD modifies the input
-  32     vctDynamicMatrix<double> Acopy = A;
-  33     try {
-  34         nmrSVDEconomy(Acopy, U, S, Vt);
-  35     } catch(...) {
-  36         std::cout << "An exception occured, check cisstLog.txt." << std::endl;
-  37     }
-  38 }
-This is easier to use, but one has to remember that a workspace is created dynamically by nmrSVD, i.e. every time the function is called some memory is allocated and released.
+This behavior might not suit everyone, therefore cisstNumerical provides a couple of methods to ease the allocation of the workspace and the output matrices and vectors. All these methods are declared within the scope of a class called "data". For SVD, we have two different classes available, `nmrSVDDynamicData` and `nmrSVDFixedSizeData`.
 
-This behavior might not suit everyone, therefore cisstNumerical provides a couple of methods to ease the allocation of the workspace and the output matrices and vectors. All these methods are declared within the scope of a class called ``data''. For SVD, we have two different classes available, nmrSVDDynamicData and nmrSVDFixedSizeData.
+## Using `nmrSVDDynamicData::WorkspaceSize`
 
+```c++
+void ExampleSVDWorkspaceSize(void) {
+    const unsigned int size = 6;
+    // create the input matrix with the correct size
+    vctDynamicMatrix<double> A(size, size);
+    // now, create a workspace of the right size
+    vctDynamicVector<double> workspace;
+    workspace.SetSize(nmrSVDDynamicData::WorkspaceSize(A));
+    // Allocate U, Vt, S and use the workspace for nmrSVD ...
+}
+```
 
-2.3 Using nmrSVDDynamicData::WorkspaceSize
+This method simplifies the allocation of the workspace but doesn't solve another problem that we have ignored so far: If the input matrix is not square, the size of the different output containers are a bit trickier to determine, i.e. if the input matrix is m x n then U should be m x m, Vt n x n and the vector S should be `min(m, n)` long. This is not awfully difficult but still requires some extra attention from the caller. To facilitate the user's work, it is possible the use the class `nmrSVDDynamicData` to allocate not only the workspace but the output as well.
 
+## Using `nmrSVDDynamicData` to allocate everything
 
-   1 void ExampleSVDWorkspaceSize(void) {
-   2     const unsigned int size = 6;
-   3     // create the input matrix with the correct size
-   4     vctDynamicMatrix<double> A(size, size);
-   5     // now, create a workspace of the right size
-   6     vctDynamicVector<double> workspace;
-   7     workspace.SetSize(nmrSVDDynamicData::WorkspaceSize(A));
-   8     // Allocate U, Vt, S and use the workspace for nmrSVD ...
-   9 }
-  10 
-  11 void ExampleSVDEconomyWorkspaceSize(void) {
-  12     const unsigned int sizerows = 20;
-  13     const unsigned int sizecols = 6;
-  14     // create the input matrix with the correct size
-  15     vctDynamicMatrix<double> A(sizerows, sizecols);
-  16     // now, create a workspace of the right size
-  17     vctDynamicVector<double> workspace;
-  18     workspace.SetSize(nmrSVDEconomyDynamicData::WorkspaceSize(A));
-  19     // Allocate U, Vt, S and use the workspace for nmrSVD ...
-  20 }
-This method simplifies the allocation of the workspace but doesn't solve another problem that we have ignored so far: If the input matrix is not square, the size of the different output containers are a bit trickier to determine, i.e. if the input matrix is $m \times n$ then U should be $m \times m$, Vt $n \times n$ and the vector S should be $min(m, n)$ long. This is not awfully difficult but still requires some extra attention from the caller. To facilitate the user's work, it is possible the use the class nmrSVDDynamicData to allocate not only the workspace but the output as well.
+```c++
+void ExampleSVDDynamicData(void) {
+    // fill a matrix with random numbers
+    vctDynamicMatrix<double> A(10, 3, VCT_COL_MAJOR);
+    vctRandom(A, -10.0, 10.0);
+    // create a data object
+    nmrSVDDynamicData svdData(A);
+    // and we can finally call the nmrSVD function
+    vctDynamicMatrix<double> Acopy = A;
+    nmrSVD(Acopy, svdData);
+    // display the result
+    std::cout << "A:\n" << A
+              << "\nU:\n" << svdData.U()
+              << "\nS:\n" << svdData.S()
+              << "\nV:\n" << svdData.Vt().TransposeRef() << std::endl;
+}
+```
 
-
-2.4 Using nmrSVDDynamicData to allocate everything
-
-
-   1 void ExampleSVDDynamicData(void) {
-   2     // fill a matrix with random numbers
-   3     vctDynamicMatrix<double> A(10, 3, VCT_COL_MAJOR);
-   4     vctRandom(A, -10.0, 10.0);
-   5     // create a data object
-   6     nmrSVDDynamicData svdData(A);
-   7     // and we can finally call the nmrSVD function
-   8     vctDynamicMatrix<double> Acopy = A;
-   9     nmrSVD(Acopy, svdData);
-  10     // display the result
-  11     std::cout << "A:\n" << A
-  12               << "\nU:\n" << svdData.U()
-  13               << "\nS:\n" << svdData.S()
-  14               << "\nV:\n" << svdData.Vt().TransposeRef() << std::endl;
-  15 }
-  16 
-  17 void ExampleSVDEconomyDynamicData(void) {
-  18     // fill a matrix with random numbers
-  19     vctDynamicMatrix<double> A(10, 3, VCT_COL_MAJOR);
-  20     vctRandom(A, -10.0, 10.0);
-  21     // create a data object
-  22     nmrSVDEconomyDynamicData svdData(A);
-  23     // and we can finally call the nmrSVD function
-  24     vctDynamicMatrix<double> Acopy = A;
-  25     nmrSVDEconomy(Acopy, svdData);
-  26     // display the result
-  27     std::cout << "A:\n" << A
-  28               << "\nU:\n" << svdData.U()
-  29               << "\nS:\n" << svdData.S()
-  30               << "\nV:\n" << svdData.Vt().TransposeRef() << std::endl;
-  31 }
-In this example we have declared a data object based on the input matrix A. The constructor of nmrSVDDynamicData allocates the required memory for all the output containers (U, Vt and S) as well as the workspace. Another overloaded version nmrSVD takes the matrix A and the object svdData to perform the singular value decomposition.
+In this example we have declared a data object based on the input matrix A. The constructor of `nmrSVDDynamicData` allocates the required memory for all the output containers (U, Vt and S) as well as the workspace. Another overloaded version `nmrSVD` takes the matrix A and the object `svdData` to perform the singular value decomposition.
 
 This data object performs a one time memory allocation and can be used multiple times (in a loop for example) without performing any new memory allocation.
 
-2.5 Using nmrSVDDynamicData::UpdateMatrixS
+## Using `nmrSVDDynamicData::UpdateMatrixS`
 
 Once the decomposition has been performed, nmrSVD stores all the singular values in decreasing order in a vector. This might be convenient for some but one might need a diagonal matrix instead. To update this matrix, the class nmrSVDDynamicData provides the method UpdateMatrixS.
 
