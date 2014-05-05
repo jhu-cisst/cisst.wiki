@@ -1,6 +1,6 @@
 # Introduction
 
-These examples provide a quick introduction to the features of cisstVector. The code is part of the CVS module cisst/examples/vectorTutorial. To compile your own code, remember to include cisstVector.h.
+These examples provide a quick introduction to the features of cisstVector. The code can be found in the git repository under `cisstVector/examples/tutorial`. To compile your own code, remember to include `cisstVector.h`.
 
 # Manipulating fixed size vectors and frames
 
