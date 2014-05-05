@@ -18,7 +18,7 @@
 * Microsoft [Visual Studio](http://www.microsoft.com/visualstudio/en-us/)
    * Integrated Development Environment ([Wikipedia IDE](http://en.wikipedia.org/wiki/Integrated_development_environment)) for Microsoft Windows
    * Contains C++ compiler and building tools
-   * Versions `VS2008` (9.0) and `VS2010` (10.0) are fully supported (`VS2005` ''(8.0) might also work'')
+   * Versions `VS2008` (9.0) and `VS2010` (10.0) are fully supported (`VS2005` *(8.0) might also work*)
    * Get a legal copy from your lab administrator
 * Tools and external dependencies
    * Download the CMake binary package from [cmake.org](http://cmake.org/cmake/resources/software.html) and install it
