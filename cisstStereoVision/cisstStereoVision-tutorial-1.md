@@ -1,5 +1,3 @@
-[wiki:cisstStereoVisionTutorial Back to cisstStereoVision Tutorials]
-
 # Introduction to the *cisst* libraries
 
 * A collection of libraries to perform functions like
