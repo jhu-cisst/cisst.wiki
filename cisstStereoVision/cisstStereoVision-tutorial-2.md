@@ -6,7 +6,7 @@
 * Inputs and Outputs
 * Connections
 
-# Example 1 - A Simple Stream =
+# Example 1 - A Simple Stream
 
 Code under git repository: `cisstStereoVision/tutorial1/CMakeLists.txt`
 
