@@ -140,7 +140,7 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
           ```
  JPEG_INCLUDE_DIR = [dependencies]\gnuwin32\include
  JPEG_LIBRARY     = [dependencies]\gnuwin32\lib\jpeg.lib
-```
+          ```
 
         a. Click *Configure*, and wait until done
         a. CMake should automatically be able to find all your *ZLIB+JPEG+PNG* dependencies; the newly found locations will show up on top of the list in red
@@ -153,9 +153,9 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
      1. Change to the `build` directory
      1. Enter the following command:
 
-     ```bash
+       ```bash
 ccmake ../source
-```
+       ```
 
      1. Press `c` to *Configure*
      1. Set `CISST_BUILD_cisstStereoVision` to `ON`
@@ -183,7 +183,7 @@ ccmake ../source
 
         ```bash
 ccmake -G Xcode ../source
-```
+        ```
 
      1. Press `c` to *Configure*
      1. Set `CISST_BUILD_cisstStereoVision` to `ON`
@@ -195,44 +195,37 @@ ccmake -G Xcode ../source
      1. You're all set: press `g` to *Generate* the Xcode project, then press `q` to quit CMake.
   * makefile (no IDE) - same as for Xcode, except launch with the command line:
 
-    ```bash
+      ```bash
 ccmake ../source
-```
+      ```
 
 # Building CISST
 
-* '''Windows'''
-  * '''Visual Studio'''
-     1. Open ''Visual Studio'' application in the ''Start Menu''
-     1. In ''Visual Studio'': select ''File > Open > Project`/`Solution...''
-     1. Select the file `[build]\cisst.sln` to open
-     1. Select ''Build > Build Solution'' from the menu bar to start compilation
-* '''Linux'''
-  * '''makefile'''
+* **Windows**
+  * Visual Studio
+     1. Open Visual Studio application in the *Start Menu*
+     1. In Visual Studio: select *File > Open > Project`/`Solution...*
+     1. Select the file `[build]\cisst.sln` to open (or `cisst-saw.sln` if you decided to have cisst and SAW)
+     1. Select *Build > Build Solution* from the menu bar to start compilation
+
+* **Linux**
+  * makefile
      1. Open a terminal
      1. Change to your `build` directory
      1. Compilation
         * For single-thread compilation, enter the command: `make`
         * For multi-thread compilation, enter the command (where `x` is the number of threads: `2`, `4`, `8`, etc.): `make -jx`
-  * '''Qt Creator'''
-     1. Make sure that the project was created by following the instructions in paragraph ''Creating compiler specific projects using CMake''
-     1. Open ''Qt Creator'' application (''Applications > Programming > Qt Creator'')
-     1. In ''QT Creator'': select ''File > Open File or Project...''
+  * Qt Creator
+     1. Make sure that the project was created by following the instructions in paragraph *Creating compiler specific projects using CMake*
+     1. Open Qt Creator application (*Applications > Programming > Qt Creator*)
+     1. In Qt Creator: select *File > Open File or Project...*
      1. Navigate to your `source` directory and select the `CMakeLists.txt` file to open
-     1. Select ''Build > Build All'' from the menu bar to start compilation
-* '''Mac OS X'''
-  * '''Xcode'''
-     1. Open ''XCode'' application
-     1. In ''XCode'': select ''File > Open...''
-     1. Select the file `[build]\cisst.xcodeproj` to open
-     1. Select ''Build > Build'' from the menu bar to start compilation
-  * '''makefile''' - same as '''Linux-makefile'''
+     1. Select *Build > Build All* from the menu bar to start compilation
 
-----
-
-# Introduction to cisstStereoVision Filters and Streams =
-[wiki:cisstStereoVisionTutorial See the main tutorial page]
-
-----
-
-[wiki:cisstStereoVisionTutorial Back to cisstStereoVision Tutorials]
+* **Mac OS X**
+  * Xcode
+     1. Open Xcode application
+     1. In Xcode: select *File > Open...*
+     1. Select the file `[build]\cisst.xcodeproj` to open (or `cisst-saw.xcodeproj`)
+     1. Select *Build > Build* from the menu bar to start compilation
+  * makefile - same as Linux makefile
