@@ -1,12 +1,12 @@
 # Tutorial
 
-* [wiki:SVLTutorial02222011 02/22/2011 Session 1] - Intro to CISST, Subversion, CMake; Creating CISST projects; Intro to Filters and Streams
-* [wiki:SVLTutorial03012011 03/01/2011 Session 2] - Filters, streams, samples, input/outputs, connections, a couple simple examples
-* [wiki:SVLTutorial03082011 03/08/2011 Session 3] - Threading recap, available filters, image window event handling, examples
-* [wiki:SVLTutorial04192011 04/19/2011 Session 4] - Image window event handling, creating custom filters, examples
-* [wiki:SVLTutorial05032011 05/03/2011 Session 5] - Creating custom filters, multithreading, splitter filter, examples
-* [wiki:SVLTutorial05172011 05/17/2011 Session 6] - Image overlays, examples
-----
+* [Part 1](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-1) - Intro to CISST, Subversion, CMake; Creating CISST projects; Intro to Filters and Streams
+* [Part 2](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-2) - Filters, streams, samples, input/outputs, connections, a couple simple examples
+* [Part 3](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-3) - Threading recap, available filters, image window event handling, examples
+* [Part 4](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-4) - Image window event handling, creating custom filters, examples
+* [Part 5](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-5) - Creating custom filters, multithreading, splitter filter, examples
+* [Part 6](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-6) - Image overlays, examples
+
 
 # Introduction
 * cisstStereoVision (SVL) is part of the *cisst* libraries
@@ -22,8 +22,6 @@
 * Compatible with OpenCV
 * In development: iOS platform support, GPU processing
 
-
-----
 
 # Processing Architecture
 
@@ -60,8 +58,6 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
  * Threads need to be synchronized after each **filter**
 
 
-----
-
 ## Data Samples
 * Sample is the unit of data that is passed along in the stream
 * Implemented as C++ classes derived from `svlSample` base class
@@ -69,8 +65,6 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 * Each and every sample is time stamped
 * They have built in serialization & deserialization for easy I/O
 
-
-----
 
 ## Filter Inputs and Outputs
 * Filters have input and output **ports**
@@ -90,8 +84,6 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 
 [[Image(SVLTutorial_fig_streams1.png)]]
 
-
-----
 
 ## Multi-threading
 * Each stream has one or more **thread pools**
@@ -115,8 +107,6 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 [[Image(SVLTutorial_fig_threads.png)]]
 
 
-----
-
 ## Connection Types
 
 | Output | Input | Thread Control | Sample Transfer | Efficiency |
@@ -126,7 +116,6 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 |Sync|Async|Receiving filter already has to have it's own thread pool that is associated to its **Sync-input**|Sample deposited into the sample buffer of the **Async-input**|Sample is copied into the buffer; Sample will get processed next time the receiver filter's `Process()` method is called|
 |Async|Async|Both filters already have their thread pools associated to their **Sync** connections|Sample deposited into the sample buffer of the **Async-input**|Sample is copied into the buffer; Sample will get processed next time the receiver filter's `Process()` method is called|
 
-----
 
 # Filters
 * Filters are C++ classes derived from `svlFilterBase` class
@@ -189,20 +178,17 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 |svlFilterToolTracker|Detects and tracks the tool-tip and shaft of surgical instrument in the image stream| |
 |svlFilterVideoExposureManager|Used to control the exposure settings of video capture sources [IEEE1394 (Firewire) cameras]| |
 
-----
 
 # Displaying Images and Handling User Inputs
 
 The cisstStereoVision library has a built in filter called [wiki:SVLTutorialFilterImageWindow svlFilterImageWindow] to display image data at any given stage of the stream. The image window filter provides a transparent, platform independent abstraction of window management. In order to handle keyboard and mouse inputs inside the image window, the user may register a event handler object to the filter that will receive callbacks upon user events. For more information on the image window filter and user input handling, see the page [wiki:SVLTutorialFilterImageWindow svlFilterImageWindow]. For code samples, see [wiki:SVLTutorial03082011 Tutorial Session 3].
 
-----
 
 # Implementing Filters
 * Every filter of the cisstStereoVision library is derived from the baseclass [wiki:SVLTutorialFilterBase svlFilterBase].
 * See examples [wiki:SVLTutorial04192011 #3] and [wiki:SVLTutorial05032011 #4] for sample code.
 * For information on thread synchronization in filters, see [wiki:SVLTutorialThreadSyncMacros Thread Synchronization Macros]
 
-----
 
 # Stream Branches
 * The *cisstStereoVision* library supports multiple parallel-running stream branches within one stream
@@ -215,10 +201,7 @@ The cisstStereoVision library has a built in filter called [wiki:SVLTutorialFilt
  * Synchronized to the parent branch only when it finishes processing a sample and requests a new sample from the branch root
 * Built in *stream splitter* filter is called [wiki:SVLTutorialFilterSplitter svlFilterSplitter] that can be used to divide any stream into multiple asynchronous streams
 
-----
 
 # Obsolete Tutorial
 
 [wiki:SVLTutorialObsoleteDocumentation Obsolete cisstStereoVision documentation]
-
-----
