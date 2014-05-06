@@ -185,7 +185,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 |svlFilterImageErosion|Performs morphological erosion| |
 |svlFilterImageExposureCorrection|Gamma, Brightness, and Contrast adjustments| |
 |svlFilterImageFlipRotate|Flips or rotates images| |
-|[wiki:SVLTutorialFilterOverlay svlFilterImageOverlay]|Draws user-specified overlays on top of the image| |
+|[svlFilterImageOverlay](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageOverlay)|Draws user-specified overlays on top of the image| |
 |svlFilterImageRectifier|Rectifies calibrated image data| |
 |svlFilterImageResizer|Performs image resizing| |
 |svlFilterImageSampler|The application may use this filter to get access to intermediate image data directly from the stream| |
