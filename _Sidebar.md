@@ -4,9 +4,9 @@
 * cisstCommon
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
 * cisstVector
- * [quick start](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
+ * [Quick start](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
 * cisstNumerical
- * [quick start](/jhu-cisst/cisst/wiki/cisstNumerical-tutorial)
+ * [Quick start](/jhu-cisst/cisst/wiki/cisstNumerical-tutorial)
 * cisstMultiTask
  * [Concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)
 * cisstRobot
