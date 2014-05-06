@@ -18,6 +18,6 @@
  * Tutorial [1](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-1), [2](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-2), [3](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-3), [4](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-4), [5](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-5), [6](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-6)
 * Developers
  * [Development guidelines](/jhu-cisst/cisst/wiki/Development-Guidelines)
- * [CMake for cisst](jhu-cisst/cisst/wiki/CMake-for-developer)
+ * [CMake for cisst](jhu-cisst/cisst/wiki/CMake-cisst)
  * [Writing, running test](/jhu-cisst/cisst/wiki/Unit-Tests)
  * [Setup nightly tests](/jhu-cisst/cisst/wiki/SettingUpTestSuite)
