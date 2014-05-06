@@ -95,7 +95,6 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
    * Already existing projects are managed in the textual GUI similar to the *Windows* version
    * **Note**: Command name is `ccmake` (not `cake`) for the text/curse based interface, `cmake-gui` for a GUI.
 
-----
 
 # Separating the `source` and `build` trees
 
@@ -103,13 +102,12 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
 
 * In the following example the directory `cisst` was created inside some main `code` directory, and inside `cisst` there is a single `source` directory for storing the source code and three different `build-xxx` directories for storing the compiler/platform specific projects for the single source code:
 
- [[Image(SVLTutorial_fig_folders.png)]]
+ ![](/jhu-cisst/cisst/wiki/cisstStereoVision/SVLTutorial_fig_folders.png)
 
 * However, for most users who use only one development platform, a single `build` directory will suffice:
 
- [[Image(SVLTutorial_fig_folders_simple.png)]]
+ ![](/jhu-cisst/cisst/wiki/cisstStereoVision/SVLTutorial_fig_folders_simple.png)
 
-----
 
 # Creating compiler specific projects using CMake
 
