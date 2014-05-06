@@ -1,7 +1,7 @@
 # cisstStereoVision Architecture
 
  * Multithreaded processing, see [Thread Synchronization Macros](/jhu-cisst/cisst/wiki/cisstStereoVision-Thread-Synchronization)
- * [wiki:SVLTutorialFilterSplitter svlFilterSplitter]
+ * [svlFilterSplitter](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterSplitter)
 
 # Example 5 - Filters with multithreaded processing
 
