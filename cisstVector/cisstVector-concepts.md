@@ -107,27 +107,30 @@ One of the key design trait of the cisstVector containers is the ability to own 
 
 To reference an existing block of memory, one first needs to get a base pointer, i.e. a pointer on the first element.  The second parameter is the offset between elements, also known as '''stride'''.  For a compact block of memory, this stride is set to one, i.e. one just has to increment the element pointer by 1 to move from one element to the next.  Now, if we consider the matrix example and assuming the elements of the matrix are stored contiguously and row-by-row, a column can be represented using reference with a stride equal to the number of columns.  Considering a 3x3 matrix:
 
-| m(0,0) @ `p[0]` | m(0,1) @ `p[1]` | m(0,2) @ `p[2]` |
-| m(1,0) @ `p[3]` | m(1,1) @ `p[4]` | m(1,2) @ `p[5]` |
-| m(2,0) @ `p[6]` | m(2,1) @ `p[7]` | m(2,2) @ `p[8]` |
-| m(3,0) @ `p[9]` | m(3,1) @ `p[10]` | m(3,2) @ `p[11]` |
+  | m(0,0) @ `p[0]` | m(0,1) @ `p[1]` | m(0,2) @ `p[2]` |
+  | m(1,0) @ `p[3]` | m(1,1) @ `p[4]` | m(1,2) @ `p[5]` |
+  | m(2,0) @ `p[6]` | m(2,1) @ `p[7]` | m(2,2) @ `p[8]` |
+  | m(3,0) @ `p[9]` | m(3,1) @ `p[10]` | m(3,2) @ `p[11]` |
 
 Using a reference one can now create multiple "views" of the data:
 * The first column is represented by a vector reference; pointer is `p[0]`, stride to next element is 3 (i.e. `p[0]`, `p[3]`, `p[6]`, ...) and size is 4:
+
     | m(0,0) @ `p[0]` | m(1,0) @ `p[3]` | m(2,0) @ `p[6]` | m(3,0) @ `p[9]` |
+
   * For other columns, just change the pointer.
   * For rows, the stride is 1.
   * For the diagonal, one can use a reference vector; pointer is `p[0]`, stride is 4 (i.e. `p[0]`, `p[4]`, `p[8]`) and size is 3 (minimum of number of rows and columns)
+
     | m(0,0) @ `p[0]` | m(1,1) @ `p[4]` | m(2,2) @ `p[8]` |
 
 What applies to vectors also applies to matrices and N-arrays.  For a matrix, one needs two strides, a row stride which represents the memory offset to go from one element to the next in a column and the column stride which represents the offset to go from one element to the next in a row.  For a multi-dimensional array, the number of strides is equal to the array dimension.
 
 For example, the above matrix is stored in a contiguous block of memory and row-by-row so it's row stride is 3 (i.e. number of columns) and it's column stride is 1.  Considering the row stride `rs = 3`, the previous matrix elements can be seen as follow (in the example the column stride is implicitly 1):
 
-| m(0,0) @ `p[0 * rs + 0]` | m(0,1) @ `p[0 * rs + 1]` | m(0,2) @ `p[0 * rs + 2]` |
-| m(1,0) @ `p[1 * rs + 0]` | m(1,1) @ `p[1 * rs + 1]` | m(1,2) @ `p[1 * rs + 2]` |
-| m(2,0) @ `p[2 * rs + 0]` | m(2,1) @ `p[2 * rs + 1]` | m(2,2) @ `p[2 * rs + 2]` |
-| m(3,0) @ `p[3 * rs + 0]` | m(3,1) @ `p[3 * rs + 1]` | m(3,2) @ `p[3 * rs + 2]` |
+  | m(0,0) @ `p[0 * rs + 0]` | m(0,1) @ `p[0 * rs + 1]` | m(0,2) @ `p[0 * rs + 2]` |
+  | m(1,0) @ `p[1 * rs + 0]` | m(1,1) @ `p[1 * rs + 1]` | m(1,2) @ `p[1 * rs + 2]` |
+  | m(2,0) @ `p[2 * rs + 0]` | m(2,1) @ `p[2 * rs + 1]` | m(2,2) @ `p[2 * rs + 2]` |
+  | m(3,0) @ `p[3 * rs + 0]` | m(3,1) @ `p[3 * rs + 1]` | m(3,2) @ `p[3 * rs + 2]` |
 
 Storing the matrix elements row-by-row is often the default in C/C++ while in Fortran it is common to store matrix elements column-by-column.  This is called the '''storage order''', and it can either be '''row major''' or '''column major'''.  The cisst matrices can use either but the default storage order is row major.
 
@@ -149,7 +152,7 @@ Using matrix strides also allows to create different views of the data:
 
 ## Examples
 
-# Generic containers =
+# Generic containers
 
 For all examples, we are using the following naming convention: `s` stands for scalar, either integer, float, ... `v` stands for vector, `m` for matrix, `a` for N-array and `c` can be any cisstVector container (vector, matrix or N-array).
   
@@ -201,7 +204,7 @@ Failure to provide the right number of arguments and/or provide arguments of the
 
 ### Setting size
 
-This section only applies to dynamic containers which own their memory, i.e. `vctDynamicVector`, vctDynamicMatrix` and `vctDynamicNArray`.  The following two methods are available to resize a container after it has been instantiated:
+This section only applies to dynamic containers which own their memory, i.e. `vctDynamicVector`, `vctDynamicMatrix` and `vctDynamicNArray`.  The following two methods are available to resize a container after it has been instantiated:
 * `SetSize`: this methods doesn't guarantee that data is preserved.
 * `resize`: this methods attempts to preserve the data, i.e. if the new size if smaller that the previous size, part of the data is copied.  If the new size if larger than the previous size, all the data is copied.  Newly added elements are uninitialized!
 
