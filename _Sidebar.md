@@ -5,6 +5,7 @@
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
 * cisstVector
  * [Quick start](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
+ * [Quick sheet (pdf)](/jhu-cisst/cisst/wiki/cisstVector/vector-quicksheet.pdf)
 * cisstNumerical
  * [Quick start](/jhu-cisst/cisst/wiki/cisstNumerical-tutorial)
 * cisstMultiTask
