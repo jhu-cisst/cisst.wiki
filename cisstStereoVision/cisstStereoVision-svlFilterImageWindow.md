@@ -41,37 +41,34 @@ The method `GetMousePos` may be used to get the position of the mouse cursor. Th
 |------|-------------|
 |`void GetMousePos(int & x, int & y)` |Use this method to retrieve the current position of the mouse cursor on the screen.|
 
-=== User event codes ===
+## User event codes
 
-||'''Event code'''||'''Description'''||
-||`winInput_KEY_F1`||`F1` key pressed||
-||`winInput_KEY_F2`||`F2` key pressed||
-||`winInput_KEY_F3`||`F3` key pressed||
-||`winInput_KEY_F4`||`F4` key pressed||
-||`winInput_KEY_F5`||`F5` key pressed||
-||`winInput_KEY_F6`||`F6` key pressed||
-||`winInput_KEY_F7`||`F7` key pressed||
-||`winInput_KEY_F8`||`F8` key pressed||
-||`winInput_KEY_F9`||`F9` key pressed||
-||`winInput_KEY_F10`||`F10` key pressed||
-||`winInput_KEY_F11`||`F11` key pressed||
-||`winInput_KEY_F12`||`F12` key pressed||
-||`winInput_KEY_PAGEUP`||`Page Up` key pressed||
-||`winInput_KEY_PAGEDOWN`||`Page Down` key pressed||
-||`winInput_KEY_HOME`||`Home` key pressed||
-||`winInput_KEY_END`||`End` key pressed||
-||`winInput_KEY_INSERT`||`Insert` key pressed||
-||`winInput_KEY_DELETE`||`Delete` key pressed||
-||`winInput_KEY_LEFT`||Left arrow key pressed||
-||`winInput_KEY_RIGHT`||Right arrow key pressed||
-||`winInput_KEY_UP`||Up arrow key pressed||
-||`winInput_KEY_DOWN`||Down arrow key pressed||
-||`winInput_MOUSEMOVE`||Mouse moved over of the window's client area||
-||`winInput_LBUTTONDOWN`||Left mouse button pressed||
-||`winInput_LBUTTONUP`||Left mouse button released||
-||`winInput_RBUTTONDOWN`||Right mouse button pressed||
-||`winInput_RBUTTONUP`||Right mouse button released||
-
-== Code samples ==
-
-See [wiki:SVLTutorial03082011 Tutorial Session 3]
+| Event code | Description |
+|------------|-------------|
+|`winInput_KEY_F1`|`F1` key pressed|
+|`winInput_KEY_F2`|`F2` key pressed|
+|`winInput_KEY_F3`|`F3` key pressed|
+|`winInput_KEY_F4`|`F4` key pressed|
+|`winInput_KEY_F5`|`F5` key pressed|
+|`winInput_KEY_F6`|`F6` key pressed|
+|`winInput_KEY_F7`|`F7` key pressed|
+|`winInput_KEY_F8`|`F8` key pressed|
+|`winInput_KEY_F9`|`F9` key pressed|
+|`winInput_KEY_F10`|`F10` key pressed|
+|`winInput_KEY_F11`|`F11` key pressed|
+|`winInput_KEY_F12`|`F12` key pressed|
+|`winInput_KEY_PAGEUP`|`Page Up` key pressed|
+|`winInput_KEY_PAGEDOWN`|`Page Down` key pressed|
+|`winInput_KEY_HOME`|`Home` key pressed|
+|`winInput_KEY_END`|`End` key pressed|
+|`winInput_KEY_INSERT`|`Insert` key pressed|
+|`winInput_KEY_DELETE`|`Delete` key pressed|
+|`winInput_KEY_LEFT`|Left arrow key pressed|
+|`winInput_KEY_RIGHT`|Right arrow key pressed|
+|`winInput_KEY_UP`|Up arrow key pressed|
+|`winInput_KEY_DOWN`|Down arrow key pressed|
+|`winInput_MOUSEMOVE`|Mouse moved over of the window's client area|
+|`winInput_LBUTTONDOWN`|Left mouse button pressed|
+|`winInput_LBUTTONUP`|Left mouse button released|
+|`winInput_RBUTTONDOWN`|Right mouse button pressed|
+|`winInput_RBUTTONUP`|Right mouse button released|
