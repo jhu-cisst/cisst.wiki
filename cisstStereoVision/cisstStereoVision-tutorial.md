@@ -50,7 +50,7 @@
 * Processing elements are called **filters**
 * Build algorithms by creating a directed graph of **filters**
 
-[[Image(Svl_simplegraph.png)]]
+![](/jhu-cisst/cisst/wiki/cisstStereoVision/Svl_simplegraph.png)
 
 
 ## SVL **streams** vs. **pipelines**: How to achieve low latency?
@@ -69,7 +69,8 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
  * In a graph of parallelized  X **filters**, both the **pipeline** and the SVL **stream** perform the same amount of computation in a given amount of time.
  * However the **pipeline** needs X times more time to process a single sample than the SVL **stream**, because it processes X samples simultaneously.
 
-[[Image(Svl_pipelinetable.png)]] [[Image(Svl_streamtable.png)]]
+![](/jhu-cisst/cisst/wiki/Svl_pipelinetable.png)
+![](/jhu-cisst/cisst/wiki/Svl_streamtable.png)
 
 ## Pros and Cons of SVL **stream** 
 * Pros:
@@ -104,7 +105,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
  * Asynchronous
   * Can push and pull samples on the user's convenience in the `Process` method
 
-[[Image(SVLTutorial_fig_streams1.png)]]
+![](/jhu-cisst/cisst/wiki/SVLTutorial_fig_streams1.png)
 
 
 ## Multi-threading
@@ -126,7 +127,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
  * Threads in different thread pools are not synchronized to each other, therefore stream branches run on their own thread pools independently from other branches
 
 
-[[Image(SVLTutorial_fig_threads.png)]]
+![](/jhu-cisst/cisst/wiki/SVLTutorial_fig_threads.png)
 
 
 ## Connection Types
