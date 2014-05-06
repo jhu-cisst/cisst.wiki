@@ -223,8 +223,3 @@ The cisstStereoVision library has a built in filter called [svlFilterImageWindow
  * It has its own thread pool
  * Synchronized to the parent branch only when it finishes processing a sample and requests a new sample from the branch root
 * Built in *stream splitter* filter is called [svlFilterSplitter](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterSplitter) that can be used to divide any stream into multiple asynchronous streams
-
-
-# Obsolete Tutorial
-
-[wiki:SVLTutorialObsoleteDocumentation Obsolete cisstStereoVision documentation]
