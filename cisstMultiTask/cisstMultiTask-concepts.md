@@ -1,3 +1,43 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [1 Introduction](#1-introduction)
+  - [1.1 Component Model](#11-component-model)
+  - [1.2 Components In Use](#12-components-in-use)
+  - [1.3  Provided and Required Interfaces](#13--provided-and-required-interfaces)
+  - [1.4  Output and Input Interfaces](#14--output-and-input-interfaces)
+  - [1.5  Technical concepts](#15--technical-concepts)
+- [2  Components and tasks](#2--components-and-tasks)
+- [3  Interfaces](#3--interfaces)
+  - [3.1  Provided interfaces](#31--provided-interfaces)
+  - [3.2  Required interfaces](#32--required-interfaces)
+- [4  Commands and functions](#4--commands-and-functions)
+  - [4.1  Types available](#41--types-available)
+  - [4.2  Declaration](#42--declaration)
+    - [4.2.1 Commands](#421-commands)
+    - [4.2.2 Functions](#422-functions)
+  - [4.3  Runtime](#43--runtime)
+    - [4.3.1 Execution result](#431-execution-result)
+    - [4.3.2  Single process](#432--single-process)
+    - [4.3.3  Inter-process](#433--inter-process)
+- [5  Events and event handlers](#5--events-and-event-handlers)
+  - [5.1 Types available](#51-types-available)
+  - [5.2  Declaration](#52--declaration)
+    - [5.2.1 Events](#521-events)
+    - [5.2.2 Event handlers](#522-event-handlers)
+- [6  State data and table](#6--state-data-and-table)
+- [7  Connecting component interfaces](#7--connecting-component-interfaces)
+- [8  Using Custom Data Types in cisstMultiTask](#8--using-custom-data-types-in-cisstmultitask)
+  - [8.1 Hand written code](#81-hand-written-code)
+    - [8.1.1 Inheriting from `mtsGenericObject`](#811-inheriting-from-mtsgenericobject)
+    - [8.1.2 Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)](#812-not-inheriting-from-mtsgenericobject-ie-using-proxy-wrapper)
+  - [8.2 Data generator](#82-data-generator)
+    - [8.2.1 File format](#821-file-format)
+    - [8.2.2 CMake](#822-cmake)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # 1 Introduction
 
 This is an introduction to the features of cisstMultiTask, which provides the component-based framework for the cisst package. It replaces the outdated [cisstMultiTask Quick Start](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/current/doc/latex/multiTask-quickstart.pdf).  The code and examples are available as part of the cisst SVN repository https://svn.lcsr.jhu.edu/cisst/trunk.   The library headers are in `cisst/cisstMultiTask` and the code can be found in `cisst/cisstMultiTask/code`.   Examples can be found on `cisst/cisstMultiTask/examples` and unit tests are in `cisst/cisstMultiTask/tests`.  To compile your own code, remember to include `cisstMultiTask.h` (which includes all public header files) or the required set of individual files (e.g., `cisstMultiTask/mtsXXXX.h`). Per convention, all the symbols starting with `mts` are defined in cisstMultiTask. Symbols prefixed with `cmn`, `osa` and `vct` come from cisstCommon, cisstOSAbstraction and cisstVector, respectively.
