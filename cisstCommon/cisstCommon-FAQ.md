@@ -3,9 +3,6 @@
 **Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
 - [What does `CMN_DECLARE_SERVICES` do? And `CMN_IMPLEMENT_SERVICES`?](#what-does-cmn_declare_services-do-and-cmn_implement_services)
-- [include <cisstCommon/cmnGenericObject.h>](#include-cisstcommoncmngenericobjecth)
-- [include <cisstCommon/cmnClassServices.h>](#include-cisstcommoncmnclassservicesh)
-- [include <cisstCommon/cmnClassRegisterMacros.h>](#include-cisstcommoncmnclassregistermacrosh)
 - [How does `cmnLogger` work?](#how-does-cmnlogger-work)
   - [Level of details associated to messages](#level-of-details-associated-to-messages)
   - [Log masks](#log-masks)
@@ -58,11 +55,11 @@ CMN_IMPLEMENT_SERVICES(aDerivedClass);
   * `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG` (which is actually defined in cisstMultiTask) takes the constructor argument type as its third parameter.
 
 To use these macros, you will need the following includes:
-```c++
-#include <cisstCommon/cmnGenericObject.h>
-#include <cisstCommon/cmnClassServices.h>
-#include <cisstCommon/cmnClassRegisterMacros.h>
-```
+  ```c++
+  #include <cisstCommon/cmnGenericObject.h>
+  #include <cisstCommon/cmnClassServices.h>
+  #include <cisstCommon/cmnClassRegisterMacros.h>
+  ```
 
 # What is `CISST_EXPORT`?
 
