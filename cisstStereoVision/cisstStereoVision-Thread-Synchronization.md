@@ -11,3 +11,8 @@ Sample processing inside cisstStereoVision filters is multithreaded. During filt
 | `_GetParallelSubRange(svlProcInfo * _info, unsigned int _count, unsigned int & _from, unsigned int & _to)` | |
 | `_SynchronizeThreads(svlProcInfo * _info)` | |
 | `_CriticalSection(svlProcInfo * _info) { }` | |
+
+## Code samples
+
+* [Tutorial part 4](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-4)
+* [Tutorial part 5](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-5)
