@@ -30,6 +30,6 @@
 |`svlOverlayTimestamp`||
 |`svlOverlayAsyncOutputProperties`||
 
-## Code samples ==
+## Code samples
 
 * [Tutorial part 6](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-6)
