@@ -166,7 +166,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 |svlFilterSourceVideoFile|Reads video files (or streaming video from the network)| |
 |svlFilterImageFileWriter|Writes image file sequences| |
 |svlFilterVideoFileWriter|Writes video files (or streams video across the network)| |
-|[wiki:SVLTutorialFilterImageWindow svlFilterImageWindow|Creates image windows to display incoming image samples| |
+|[svlFilterImageWindow](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageWindow)|Creates image windows to display incoming image samples| |
 |svlFilterImageWindowTargetSelect|Provides an image window where users can select points using the mouse| |
 |[wiki:SVLTutorialFilterSplitter svlFilterSplitter|Splits the stream into multiple branches| |
 |svlFilterStreamTypeConverter|Converts between different sample types (if possible)| |
@@ -204,7 +204,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 
 # Displaying Images and Handling User Inputs
 
-The cisstStereoVision library has a built in filter called [wiki:SVLTutorialFilterImageWindow svlFilterImageWindow] to display image data at any given stage of the stream. The image window filter provides a transparent, platform independent abstraction of window management. In order to handle keyboard and mouse inputs inside the image window, the user may register a event handler object to the filter that will receive callbacks upon user events. For more information on the image window filter and user input handling, see the page [wiki:SVLTutorialFilterImageWindow svlFilterImageWindow]. For code samples, see [wiki:SVLTutorial03082011 Tutorial Session 3].
+The cisstStereoVision library has a built in filter called [svlFilterImageWindow](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageWindow) to display image data at any given stage of the stream. The image window filter provides a transparent, platform independent abstraction of window management. In order to handle keyboard and mouse inputs inside the image window, the user may register a event handler object to the filter that will receive callbacks upon user events. For more information on the image window filter and user input handling, see the page [svlFilterImageWindow](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageWindow).
 
 
 # Implementing Filters
