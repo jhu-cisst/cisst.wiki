@@ -1,3 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+  - [Main types and "shortcuts" (typedefs)](#main-types-and-shortcuts-typedefs)
+    - [Vectors, matrices and multi-dimensional arrays](#vectors-matrices-and-multi-dimensional-arrays)
+    - [Transformations](#transformations)
+  - [Memory layout](#memory-layout)
+  - [Examples](#examples)
+- [Generic containers](#generic-containers)
+  - [Constructors](#constructors)
+  - [Memory management](#memory-management)
+    - [Setting size](#setting-size)
+    - [Storage order](#storage-order)
+    - [Memory layout queries](#memory-layout-queries)
+    - [Assigning data](#assigning-data)
+  - [Accessing elements](#accessing-elements)
+  - [Operations](#operations)
+  - [Using references](#using-references)
+  - [Writing functions using cisstVector types](#writing-functions-using-cisstvector-types)
+  - [Optimization](#optimization)
+- [Transformations](#transformations-1)
+  - [Common methods](#common-methods)
+    - [Conversion methods](#conversion-methods)
+    - [Applying transformations](#applying-transformations)
+    - [Other methods](#other-methods)
+  - [Rotations](#rotations)
+  - [Frames](#frames)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #  Introduction
 
 This document is not complete yet.  It should ultimately include most of the information found in our previous documentation:
