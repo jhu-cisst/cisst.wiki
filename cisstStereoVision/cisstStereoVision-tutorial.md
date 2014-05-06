@@ -209,8 +209,8 @@ The cisstStereoVision library has a built in filter called [svlFilterImageWindow
 
 # Implementing Filters
 * Every filter of the cisstStereoVision library is derived from the base class [svlFilterBase](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterBase).
-* See examples [wiki:SVLTutorial04192011 #3] and [wiki:SVLTutorial05032011 #4] for sample code.
-* For information on thread synchronization in filters, see [wiki:SVLTutorialThreadSyncMacros Thread Synchronization Macros]
+* See examples [3](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-3) and [4](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-4) for sample code.
+* For information on thread synchronization in filters, see [Thread Synchronization Macros](/jhu-cisst/cisst/wiki/cisstStereoVision-Thread-Synchronization)
 
 
 # Stream Branches
