@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [What does `CMN_DECLARE_SERVICES` do? And `CMN_IMPLEMENT_SERVICES`?](#what-does-cmn_declare_services-do-and-cmn_implement_services)
+- [include <cisstCommon/cmnGenericObject.h>](#include-cisstcommoncmngenericobjecth)
+- [include <cisstCommon/cmnClassServices.h>](#include-cisstcommoncmnclassservicesh)
+- [include <cisstCommon/cmnClassRegisterMacros.h>](#include-cisstcommoncmnclassregistermacrosh)
+- [How does `cmnLogger` work?](#how-does-cmnlogger-work)
+  - [Level of details associated to messages](#level-of-details-associated-to-messages)
+  - [Log masks](#log-masks)
+  - [Example](#example)
+- [What is the cmnClassRegister?](#what-is-the-cmnclassregister)
+    - [What is the cmnObjectRegister?](#what-is-the-cmnobjectregister)
+- [cmnLogLoD related compilation error (can not convert `int` to `cmnLogLoD`)](#cmnloglod-related-compilation-error-can-not-convert-int-to-cmnloglod)
+- [What is cmnPrintf() and how can it be used?](#what-is-cmnprintf-and-how-can-it-be-used)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # What does `CMN_DECLARE_SERVICES` do? And `CMN_IMPLEMENT_SERVICES`?
 
 All objects derived from `cmnGenericObject` can (and probably should) use these macros.  The base class `cmnGenericObject` defines a few virtual methods, some of them being *pure* virtual.  Without any declaration and definition of these virtual methods in the derived classes it would not be possible to instantiate any object.  As these methods are  always declared and defined the same way, one can use macros to perform these tasks.  When and where to use the macros:
