@@ -1,6 +1,6 @@
 # cisstStereoVision Architecture
 
- * Multithreaded processing (see [wiki:SVLTutorialThreadSyncMacros Thread Synchronization Macros])
+ * Multithreaded processing, see [Thread Synchronization Macros](/jhu-cisst/cisst/wiki/cisstStereoVision-Thread-Synchronization)
  * [wiki:SVLTutorialFilterSplitter svlFilterSplitter]
 
 # Example 5 - Filters with multithreaded processing
@@ -8,10 +8,10 @@
 ## List of files
 
 * `CMakeLists.txt`: CMake script for creating compiler dependent projects
-* `CMyFilter2.h`: Custom filter !#2 class declaration
-* `CMyFilter2.cpp`: Custom filter !#2 class definition
-* `CMyFilter3.h`: Custom filter !#3 class declaration
-* `CMyFilter3.cpp`: Custom filter !#3 class definition
+* `CMyFilter2.h`: Custom filter 2 class declaration
+* `CMyFilter2.cpp`: Custom filter 2 class definition
+* `CMyFilter3.h`: Custom filter 3 class declaration
+* `CMyFilter3.cpp`: Custom filter 3 class definition
 * `main.cpp`: Application entry point (`main()` function)
 
 All files can be found under `cisstStereoVision/examples/tutorial2`.
