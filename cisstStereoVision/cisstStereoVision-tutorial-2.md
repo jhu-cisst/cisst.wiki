@@ -36,7 +36,7 @@ ENDIF(cisst_FOUND)
 
 Code under git repository: `cisstStereoVision/examples/tutorial1/main.cpp`
 
-[[Image(wiki:cisstStereoVisionTutorial:SVLTutorial_fig_ex1.png)]]
+![](/jhu-cisst/cisst/wiki/cisstStereoVision/SVLTutorial_fig_ex1.png)
 
 ```c++
 #include <cisstStereoVision.h>
@@ -113,7 +113,7 @@ If the argument is specified, then the methods look up the input or output that 
 
 Code under git repository: `cisstStereoVision/examples/tutorial1/main.cpp`
 
-[[Image(wiki:cisstStereoVisionTutorial:SVLTutorial_fig_ex2.png)]]
+![](/jhu-cisst/cisst/wiki/cisstStereoVision/SVLTutorial_fig_ex2.png)
 
 ```c++
 #include <cisstStereoVision.h>
