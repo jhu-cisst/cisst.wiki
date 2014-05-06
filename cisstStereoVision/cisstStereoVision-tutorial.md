@@ -96,7 +96,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 * Each input and output need to support one or more sample types
 * An output can be connected to an input only if there is a match between their supported sample types
 * Filters are allowed to have any number of inputs and outputs
-* A special filter, called `svlFilterSplitter` can be used to split any stream to multiple streams
+* A special filter, called `[svlFilterSplitter](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterSplitter)` can be used to split any stream to multiple streams
 * There are two mayor type of ports:
  * Synchronous:
   * Can be only one sync input and one sync output on a filter
@@ -168,7 +168,7 @@ Processing in SVL is performed in **streams** instead of **pipelines**.
 |svlFilterVideoFileWriter|Writes video files (or streams video across the network)| |
 |[svlFilterImageWindow](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageWindow)|Creates image windows to display incoming image samples| |
 |svlFilterImageWindowTargetSelect|Provides an image window where users can select points using the mouse| |
-|[wiki:SVLTutorialFilterSplitter svlFilterSplitter|Splits the stream into multiple branches| |
+|[svlFilterSplitter](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterSplitter)|Splits the stream into multiple branches| |
 |svlFilterStreamTypeConverter|Converts between different sample types (if possible)| |
 |svlFilterComputationalStereo|Calculates disparity map from calibrated stereo image stream| |
 |svlFilterDisparityMapToSurface|Calculates 3D surface mesh from calibrated disparity map| |
@@ -222,7 +222,7 @@ The cisstStereoVision library has a built in filter called [svlFilterImageWindow
 * As the name of the asynchronous output implies, the branch will run in parallel with the parent branch without much synchronization:
  * It has its own thread pool
  * Synchronized to the parent branch only when it finishes processing a sample and requests a new sample from the branch root
-* Built in *stream splitter* filter is called [wiki:SVLTutorialFilterSplitter svlFilterSplitter] that can be used to divide any stream into multiple asynchronous streams
+* Built in *stream splitter* filter is called [svlFilterSplitter](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterSplitter) that can be used to divide any stream into multiple asynchronous streams
 
 
 # Obsolete Tutorial
