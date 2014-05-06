@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Naming conventions](#naming-conventions)
+- [Header files](#header-files)
+- [Formatting](#formatting)
+- [C++ guidelines](#c-guidelines)
+  - [cisst guidelines](#cisst-guidelines)
+  - [General guidelines](#general-guidelines)
+- [Licensing issues](#licensing-issues)
+  - [Standard header for the cisst Libraries](#standard-header-for-the-cisst-libraries)
+  - [Can I use GPL Source Code in CISST Development?](#can-i-use-gpl-source-code-in-cisst-development)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Naming conventions
 
 * All libraries names start with the `cisst` prefix.
