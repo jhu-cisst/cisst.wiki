@@ -1,4 +1,4 @@
-# cisstStereoVision Architecture =
+# cisstStereoVision Architecture
 
  * Multithreaded processing (see [wiki:SVLTutorialThreadSyncMacros Thread Synchronization Macros])
  * [wiki:SVLTutorialFilterSplitter svlFilterSplitter]
