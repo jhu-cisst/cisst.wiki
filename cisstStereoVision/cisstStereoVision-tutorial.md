@@ -208,7 +208,7 @@ The cisstStereoVision library has a built in filter called [wiki:SVLTutorialFilt
 
 
 # Implementing Filters
-* Every filter of the cisstStereoVision library is derived from the baseclass [wiki:SVLTutorialFilterBase svlFilterBase].
+* Every filter of the cisstStereoVision library is derived from the base class [svlFilterBase](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterBase).
 * See examples [wiki:SVLTutorial04192011 #3] and [wiki:SVLTutorial05032011 #4] for sample code.
 * For information on thread synchronization in filters, see [wiki:SVLTutorialThreadSyncMacros Thread Synchronization Macros]
 
