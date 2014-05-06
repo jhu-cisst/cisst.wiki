@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [1. Compiling cisst and SAW](#1-compiling-cisst-and-saw)
+  - [1.1. External packages](#11-external-packages)
+  - [1.2. *cisst* Options](#12-cisst-options)
+  - [](#)
+- [2. Using cisst and saw](#2-using-cisst-and-saw)
+  - [2.1. Compiling against the cisst libraries](#21-compiling-against-the-cisst-libraries)
+  - [2.2. CMakeLists.txt examples](#22-cmakeliststxt-examples)
+    - [Simple example](#simple-example)
+    - [Using `REQUIRED/COMPONENTS`](#using-requiredcomponents)
+    - [More examples](#more-examples)
+  - [2.3. Compiling against the saw components](#23-compiling-against-the-saw-components)
+  - [2.4. Edit CMakeLists.txt with Emacs](#24-edit-cmakeliststxt-with-emacs)
+  - [](#-1)
+- [3. Running *cisst* and *SAW* programs](#3-running-cisst-and-saw-programs)
+  - [3.1. Environment variables](#31-environment-variables)
+  - [3.2. Available tools](#32-available-tools)
+    - [Unix](#unix)
+    - [Windows](#windows)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # 1. Compiling cisst and SAW
 
 The *cisst* libraries and *SAW* components use CMake for their build process, please check www.cmake.org.  CMake is already available on most Linux distributions and can be installed using !MacPort on Mac OS.  A binary installer for Windows is available on CMake’s web site.

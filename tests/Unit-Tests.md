@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Existing tests](#existing-tests)
+  - [Compiling the tests](#compiling-the-tests)
+  - [Running the test programs](#running-the-test-programs)
+- [Writing your own tests](#writing-your-own-tests)
+  - [Test drivers](#test-drivers)
+  - [Test suites and cases](#test-suites-and-cases)
+    - [Organizing the test cases](#organizing-the-test-cases)
+    - [Writing the test cases](#writing-the-test-cases)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 The *cisst* libraries come with a fair amount of unit testing, aka test cases.  The test programs are fairly easy to compile and run.  It is also strongly suggested to add new tests whenever you add features to the libraries.  If you want to setup a test site, follow these [instructions](/jhu-cisst/cisst/wiki/SettingUpTestSuite).

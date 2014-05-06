@@ -1,3 +1,39 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [cisstRobot](#cisstrobot)
+  - [[robManipulator](/jhu-cisst/cisst/blob/master/cisstRobot/robManipulator.h)](#robmanipulatorjhu-cisstcisstblobmastercisstrobotrobmanipulatorh)
+  - [[Kinematics Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robKinematics.h)](#kinematics-parametersjhu-cisstcisstblobmastercisstrobotrobkinematicsh)
+    - [["Standard" DH Parameters] (/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h)](#standard-dh-parameters-jhu-cisstcisstblobmastercisstrobotrobdhh)
+    - [["Modified" DH Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robModifiedDH.h)  (also called Craig's convention)](#modified-dh-parametersjhu-cisstcisstblobmastercisstrobotrobmodifieddhh--also-called-craigs-convention)
+    - [[Hayati Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robHayati.h)](#hayati-parametersjhu-cisstcisstblobmastercisstrobotrobhayatih)
+    - [Joint Type](#joint-type)
+    - [Joint Mode](#joint-mode)
+    - [Joint Offset](#joint-offset)
+    - [Joint Limits](#joint-limits)
+    - [Maximum Force/Torque](#maximum-forcetorque)
+  - [[Dynamics Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robMass.h)](#dynamics-parametersjhu-cisstcisstblobmastercisstrobotrobmassh)
+    - [Mass](#mass)
+    - [Center of Mass](#center-of-mass)
+    - [Mass Moment of Inertia](#mass-moment-of-inertia)
+  - [Using robManipulator](#using-robmanipulator)
+    - [Base Transformation](#base-transformation)
+    - [Forward Kinematics](#forward-kinematics)
+    - [Inverse Kinematics](#inverse-kinematics)
+    - [Spatial Manipulator Jacobian](#spatial-manipulator-jacobian)
+    - [Body Manipulator Jacobian](#body-manipulator-jacobian)
+    - [Joint Space Inverse Dynamics](#joint-space-inverse-dynamics)
+    - [Cartesian Space Inverse Dynamics](#cartesian-space-inverse-dynamics)
+    - [Coriolis, Centrifugal and Gravity Forces/Torques](#coriolis-centrifugal-and-gravity-forcestorques)
+    - [Joint Space Manipulator Inertia Matrix](#joint-space-manipulator-inertia-matrix)
+    - [Operation Space Manipulator Inertia Matrix](#operation-space-manipulator-inertia-matrix)
+  - [Robot Components (SAW)](#robot-components-saw)
+    - [Example: [Barrett WAM](/jhu-saw/sawBarrett)](#example-barrett-wamjhu-sawsawbarrett)
+  - [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # cisstRobot
 
 cisstRobot is a library that provides computational tools and algorithms for robotics. Among others, the cisstRobot library provides tools for evaluating kinematics and dynamics and for interpolating and blending trajectories. It is somewhat analogous to the Robotics Toolbox for Matlab.

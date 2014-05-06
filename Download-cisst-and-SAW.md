@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [1. Repositories](#1-repositories)
+- [2. Getting the latest version](#2-getting-the-latest-version)
+  - [2.1. Command line (Linux, Mac OS X, ...)](#21-command-line-linux-mac-os-x-)
+  - [2.2. Windows GUI](#22-windows-gui)
+- [3. cisst/SAW developers](#3-cisstsaw-developers)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # 1. Repositories
 
 The cisst/SAW code is modular by nature.  There is a main repository for the cisst libraries and then a repository per SAW component.  To facilitate the code deployment, we also maintain some "meta" projects, each of them consisting of git submodules and a main CMakeLists.  These "meta" projects allow to pull a subset of git repositories and provide a CMake configuration that can be tailored for a specific application.

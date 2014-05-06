@@ -1,3 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Tutorial](#tutorial)
+- [Introduction](#introduction)
+- [Processing Architecture](#processing-architecture)
+  - [SVL **streams** vs. **pipelines**: How to achieve low latency?](#svl-streams-vs-pipelines-how-to-achieve-low-latency)
+  - [Pros and Cons of SVL **stream**](#pros-and-cons-of-svl-stream)
+  - [Data Samples](#data-samples)
+  - [Filter Inputs and Outputs](#filter-inputs-and-outputs)
+  - [Multi-threading](#multi-threading)
+  - [Connection Types](#connection-types)
+- [Filters](#filters)
+  - [Available Filters (as of 04-18-2011)](#available-filters-as-of-04-18-2011)
+- [Displaying Images and Handling User Inputs](#displaying-images-and-handling-user-inputs)
+- [Implementing Filters](#implementing-filters)
+- [Stream Branches](#stream-branches)
+- [Obsolete Tutorial](#obsolete-tutorial)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Tutorial
 
 * [Part 1](/jhu-cisst/cisst/wiki/cisstStereoVision-tutorial-1) - Intro to CISST, Subversion, CMake; Creating CISST projects; Intro to Filters and Streams

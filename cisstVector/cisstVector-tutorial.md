@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Manipulating fixed size vectors and frames](#manipulating-fixed-size-vectors-and-frames)
+- [Manipulating dynamic vectors and matrices](#manipulating-dynamic-vectors-and-matrices)
+- [Container slices and vector references](#container-slices-and-vector-references)
+- [Manipulating multidimensional arrays](#manipulating-multidimensional-arrays)
+- [Using the C++ Standard Template Library](#using-the-c-standard-template-library)
+- [Using cisstCommon](#using-cisstcommon)
+- [Writing your own functions](#writing-your-own-functions)
+  - [Using dynamic containers](#using-dynamic-containers)
+  - [Using fixed size containers](#using-fixed-size-containers)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 These examples provide a quick introduction to the features of cisstVector. The code can be found in the git repository under `cisstVector/examples/tutorial`. To compile your own code, remember to include `cisstVector.h`.

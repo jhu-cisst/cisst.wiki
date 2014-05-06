@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Configuring a test site](#configuring-a-test-site)
+- [Running the tests nightly](#running-the-tests-nightly)
+  - [Linux](#linux)
+  - [Mac OS](#mac-os)
+  - [Windows](#windows)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 The *cisst* package uses CMake (http://www.cmake.org) for the build configuration.  CMake comes with a nice utility called CTest which can be used to run our test programs in a portable way and optionally submit the results to a CDash Dashboard.

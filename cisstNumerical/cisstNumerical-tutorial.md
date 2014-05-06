@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [An illustrative example: SVD](#an-illustrative-example-svd)
+  - [Using nmrSVD without specifying a workspace](#using-nmrsvd-without-specifying-a-workspace)
+  - [Using `nmrSVDDynamicData::WorkspaceSize`](#using-nmrsvddynamicdataworkspacesize)
+  - [Using `nmrSVDDynamicData` to allocate everything](#using-nmrsvddynamicdata-to-allocate-everything)
+  - [Using `nmrSVDDynamicData::UpdateMatrixS`](#using-nmrsvddynamicdataupdatematrixs)
+  - [Using fixed size matrices without a data object](#using-fixed-size-matrices-without-a-data-object)
+  - [Using fixed size matrices with `nmrSVDFixedSizeData`](#using-fixed-size-matrices-with-nmrsvdfixedsizedata)
+- [Functions with data object](#functions-with-data-object)
+  - [FORTRAN based functions](#fortran-based-functions)
+    - [`nmrInverse`](#nmrinverse)
+    - [`nmrLU`](#nmrlu)
+    - [`nmrPInverse`](#nmrpinverse)
+  - [Native cisst functions](#native-cisst-functions)
+    - [`nmrIsOrthonormal`](#nmrisorthonormal)
+- [Others](#others)
+  - [`nmrGaussJordanInverse`](#nmrgaussjordaninverse)
+- [FORTRAN specifics](#fortran-specifics)
+  - [Compilation](#compilation)
+  - [Common properties](#common-properties)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 These examples provide a quick introduction to the features of cisstNumerical. The code can be found in the git repository under cisstNumerical/examples/tutorial. To compile your own code, remember to include `cisstNumerical.h`.

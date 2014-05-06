@@ -1,3 +1,46 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [CISST Libraries](#cisst-libraries)
+  - [On Linux (unix command line)](#on-linux-unix-command-line)
+  - [On MAC](#on-mac)
+    - [Using XCode on Mac OS X Leopard](#using-xcode-on-mac-os-x-leopard)
+  - [On Windows](#on-windows)
+- [Optional External Dependencies](#optional-external-dependencies)
+  - [cisstNetLib](#cisstnetlib)
+  - [ICE](#ice)
+    - [Supported Platforms](#supported-platforms)
+    - [Installation](#installation)
+      - [General Guideline](#general-guideline)
+      - [Windows](#windows)
+      - [Linux](#linux)
+      - [Mac OS X](#mac-os-x)
+    - [IDE Setup](#ide-setup)
+      - [Visual Studio 2008/2010 IDE](#visual-studio-20082010-ide)
+      - [Visual C++ Express](#visual-c-express)
+    - [Run-time Environment Setup](#run-time-environment-setup)
+  - [Python](#python)
+  - [XML](#xml)
+    - [Windows](#windows-1)
+  - [FLTK](#fltk)
+    - [Window](#window)
+  - [Qt](#qt)
+  - [uDrawGraph](#udrawgraph)
+    - [Linux](#linux-1)
+  - [GLUT](#glut)
+    - [Windows](#windows-2)
+    - [Linux](#linux-2)
+  - [Hardware Drivers](#hardware-drivers)
+    - [Galil Motion Controller](#galil-motion-controller)
+    - [National Instruments Data Acquisition (DAQ) Hardware](#national-instruments-data-acquisition-daq-hardware)
+    - [3Dconnexion SpaceNavigator 3D Mouse](#3dconnexion-spacenavigator-3d-mouse)
+  - [CppUnit](#cppunit)
+    - [The new way (automatic)](#the-new-way-automatic)
+    - [The old way (manual)](#the-old-way-manual)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note: Make sure you have cmake and a compiler installed (gcc, clang, Visual Studio 2005/2008/2010/2012, ...)**
 
 # CISST Libraries
