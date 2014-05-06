@@ -1,6 +1,6 @@
 # cisstStereoVision Architecture
 
- * [wiki:SVLTutorialFilterImageOverlay Handling image overlays]
+ * [Handling image overlays](/jhu-cisst/cisst/wiki/cisstStereoVision-svlFilterImageOverlay)
 
 # Example 6 - Image Overlays
 
