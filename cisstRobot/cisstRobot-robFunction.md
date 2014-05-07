@@ -25,7 +25,7 @@ The question here given two positions (start, stop), how do you interpolate poin
     Linear.Evaluate(t, q, qd, qdd);
 ```
 
-### Compare robLinear and robQuintic
+## Compare robLinear and robQuintic
 So you know how to use robLinear now, then what is the difference between different robFunctionRn? Good question, short answer is they apply different algorithm for interpolation. Let's use robLinearRn and robQuintic as an example. See [mainQuinticRn.cpp](https://github.com/zchen24/cisst_example/blob/master/cisstRobot/mainQuinticRn.cpp)
 
 In this example, we use robLinearRn and robQuintic to interpolate between q0 and q1. And later in the while loop log the output of these two to two seperate log files. 
@@ -48,11 +48,11 @@ In this example, we use robLinearRn and robQuintic to interpolate between q0 and
 
 Once, we get the data, then a Matlab script [QuinticRn.m](https://github.com/zchen24/cisst_example/blob/master/cisstRobot/matlab/QuinticRn.m) takes the two log file and plot them. 
 
-![robLinear vs robQuintic](https://raw.githubusercontent.com/zchen24/cisst_example/master/cisstRobot/matlab/LinearVSQuintic.png)
+![robLinear vs robQuintic](/jhu-cisst/cisst/wiki/cisstRobot/LinearVSQuintic.png)
 
 As we can see in this figure, robLinearRn really just linearly interpolate each joint. There is no guarantee of continuity of velocity and acceleration. However, robQuintic uses a fifth order polynomial to interpolate and thus velocity can be continuous. 
 
-### Use robFuntion result as robot trajectory
+## Use robFuntion result as robot trajectory
 If this visual comparison is not enough for you, let's make use of Peter Corke's Matlab Robotics Toolbox to visually see the trajectory. 
 
 ``` matlab
@@ -69,9 +69,10 @@ twolink.plot(qLinear, 'fps', 60);
 twolink.plot(qQuintic, 'fps', 60);
 ```
 
-![Quintic Trajectory with Twolink Robot ](https://raw.githubusercontent.com/zchen24/cisst_example/master/cisstRobot/matlab/Trajectory.gif)
+![Quintic Trajectory with Twolink Robot ](/jhu-cisst/cisst/wiki/cisstRobot/Trajectory.gif)
 
 ## Class Hierarchy
+
 * robFunction
   * robFunctionRn
     * robLinearRn
