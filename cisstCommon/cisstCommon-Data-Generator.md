@@ -8,6 +8,7 @@
   - [Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)](#not-inheriting-from-mtsgenericobject-ie-using-proxy-wrapper)
 - [Data generator](#data-generator)
   - [File format](#file-format)
+  - [Examples](#examples)
   - [CMake](#cmake)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -133,12 +134,13 @@ To avoid these issues, many libraries rely on a high level description (see for 
 * use any C/C++ class within your data structures, i.e. message.  The only requirement is that a few global functions need to be overloaded to handle non standard data types (e.g. a VTK mesh).
 
 ## File format
-r
+
 The syntax is fairly simple and light:
 * the file contains a list of scopes, a scope is defined by a keyword followed by `{`, the scope's content and a closing `}`; 
 * each scope can contain other scopes or fields
 * each field is defined by a keyword followed by `=`, the field's content and a closing `;`
 * one can use C++ style line comments, i.e. `//`
+
 The file format (supported scopes and fields) can be retrieved using the command line option `-s` or `--syntax-only`:
 
 ```
@@ -182,6 +184,8 @@ File syntax:
 ```
 
 It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.
+
+## Examples
 
 See examples with inlined comments:
  * Classes not used with cisstMultiTask: https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg
