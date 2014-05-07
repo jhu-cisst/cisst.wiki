@@ -28,13 +28,6 @@
     - [5.2.2 Event handlers](#522-event-handlers)
 - [6  State data and table](#6--state-data-and-table)
 - [7  Connecting component interfaces](#7--connecting-component-interfaces)
-- [8  Using Custom Data Types in cisstMultiTask](#8--using-custom-data-types-in-cisstmultitask)
-  - [8.1 Hand written code](#81-hand-written-code)
-    - [8.1.1 Inheriting from `mtsGenericObject`](#811-inheriting-from-mtsgenericobject)
-    - [8.1.2 Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)](#812-not-inheriting-from-mtsgenericobject-ie-using-proxy-wrapper)
-  - [8.2 Data generator](#82-data-generator)
-    - [8.2.1 File format](#821-file-format)
-    - [8.2.2 CMake](#822-cmake)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

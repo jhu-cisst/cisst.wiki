@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Hand written code](#hand-written-code)
+  - [Inheriting from `mtsGenericObject`](#inheriting-from-mtsgenericobject)
+  - [Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)](#not-inheriting-from-mtsgenericobject-ie-using-proxy-wrapper)
+- [Data generator](#data-generator)
+  - [File format](#file-format)
+  - [CMake](#cmake)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 
 # Introduction
 
