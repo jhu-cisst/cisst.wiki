@@ -16,7 +16,6 @@
 - [Displaying Images and Handling User Inputs](#displaying-images-and-handling-user-inputs)
 - [Implementing Filters](#implementing-filters)
 - [Stream Branches](#stream-branches)
-- [Obsolete Tutorial](#obsolete-tutorial)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
