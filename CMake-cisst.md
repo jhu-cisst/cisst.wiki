@@ -14,7 +14,7 @@ For the cisst libraries developers, we have a few important macros that should b
 
 * `cisst_unset_all_package_settings`: this macro is used to remove all settings.  For example `cisst_unset_all_package_settings (cisstMultiTask ZeroCIce)` tells that `cisstMultiTask` doesn't use ZeroC Ice anymore.  For all external dependencies, the CMake configuration should have an `if else endif` to make sure settings are removed when an external dependency is either not found or turned off by the user.
 
-* cisst_add_library: this macro is used to add a new library.  For example, the `cisstVectorQt CMakeLists.txt CMake configuration file] contains:
+* `cisst_add_library`: this macro is used to add a new library.  For example, the `cisstVectorQt CMakeLists.txt CMake configuration file] contains:
 
   ```cmake
   cisst_add_library (
