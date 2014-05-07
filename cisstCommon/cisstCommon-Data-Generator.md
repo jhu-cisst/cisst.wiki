@@ -17,9 +17,11 @@
 
 If you want to use custom data types in a generic interface, there currently are two strategies:  (1) Inherit from a generic base type (`cmnGenericObject` for *cisstCommon* and `mtsGenericObject` for *cisstMultiTask*) and invoke a few macros in the header and implementation files, or (2) Define some "helper" functions to enable cisstMultiTask to use a "wrapper" object (`mtsGenericObjectProxy`) for your type.  The data generator (`cisstDataGenerator`) can be used to generate code for both cases.
 
-# Hand written code
+The data generator was initially developed for the *cisstMultiTask* library but since it can be used for any data type it is part of the *cisstCommon* package.  The documentation itself uses many examples for the *cisstMultiTask* framework. 
 
-The cisstMultiTask library itself uses both methods.  For example, there is a class `mtsDouble3` that inherits from `mtsGenericObject` and `vctFixedSizeVector<double,3>` (this is one of the few places in the cisst libraries where multiple inheritance is used).  But, you can also directly use `vctDouble3` (and its typedef `vct3`) because cisstMultiTask defines all the "helper" functions that are needed by the wrapper object, `mtsGenericObjectProxy<vct3>` (which is not the same as `mtsDouble3`).
+The *cisstMultiTask* library itself uses both methods.  For example, there is a class `mtsDouble3` that inherits from `mtsGenericObject` and `vctFixedSizeVector<double,3>` (this is one of the few places in the cisst libraries where multiple inheritance is used).  But, you can also directly use `vctDouble3` (and its typedef `vct3`) because cisstMultiTask defines all the "helper" functions that are needed by the wrapper object, `mtsGenericObjectProxy<vct3>` (which is not the same as `mtsDouble3`).
+
+# Hand written code
 
 ## Inheriting from `mtsGenericObject`
 
@@ -131,7 +133,7 @@ To avoid these issues, many libraries rely on a high level description (see for 
 * use any C/C++ class within your data structures, i.e. message.  The only requirement is that a few global functions need to be overloaded to handle non standard data types (e.g. a VTK mesh).
 
 ## File format
-
+r
 The syntax is fairly simple and light:
 * the file contains a list of scopes, a scope is defined by a keyword followed by `{`, the scope's content and a closing `}`; 
 * each scope can contain other scopes or fields
@@ -182,10 +184,11 @@ File syntax:
 It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.
 
 See examples with inlined comments:
- * Classes not used with cisstMultiTask: source:/trunk/cisst/cisstCommon/examples/dataGenerator/demoData.txt
+ * Classes not used with cisstMultiTask: https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg
  * Classes used with cisstMultiTask:
-  * source:/trunk/cisst/cisstParameterTypes/prmPositionCartesianGet.ccc
-  * source:/trunk/cisst/cisstParameterTypes/prmPositionJointGet.ccc
+  * https://github.com/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg
+  * https://github.com/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg
+  * https://github.com/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg
 
 ## CMake
 
