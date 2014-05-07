@@ -3,6 +3,7 @@
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake) ([FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ))
 * cisstCommon
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
+ * [Data generator](/jhu-cisst/cisst/wiki/cisstCommon-Data-Generator)
 * cisstVector
  * [Quick start](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
  * [Quick sheet (pdf)](/jhu-cisst/cisst/wiki/cisstVector/vector-quicksheet.pdf)
