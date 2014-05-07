@@ -15,9 +15,9 @@
 
 # Introduction
 
-# Hand written code
+If you want to use custom data types in a generic interface, there currently are two strategies:  (1) Inherit from a generic base type (`cmnGenericObject` for *cisstCommon* and `mtsGenericObject` for *cisstMultiTask*) and invoke a few macros in the header and implementation files, or (2) Define some "helper" functions to enable cisstMultiTask to use a "wrapper" object (`mtsGenericObjectProxy`) for your type.  The data generator (`cisstDataGenerator`) can be used to generate code for both cases.
 
-If you want to use custom data types in cisstMultiTask interfaces, there currently are two strategies:  (1) Inherit from `mtsGenericObject` and invoke a few macros in the header and implementation files, or (2) Define some "helper" functions to enable cisstMultiTask to use a "wrapper" object (`mtsGenericObjectProxy`) for your type.
+# Hand written code
 
 The cisstMultiTask library itself uses both methods.  For example, there is a class `mtsDouble3` that inherits from `mtsGenericObject` and `vctFixedSizeVector<double,3>` (this is one of the few places in the cisst libraries where multiple inheritance is used).  But, you can also directly use `vctDouble3` (and its typedef `vct3`) because cisstMultiTask defines all the "helper" functions that are needed by the wrapper object, `mtsGenericObjectProxy<vct3>` (which is not the same as `mtsDouble3`).
 
