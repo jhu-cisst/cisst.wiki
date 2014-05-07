@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction to the *cisst* libraries](#introduction-to-the-cisst-libraries)
+- [Windows specific pre-requisites](#windows-specific-pre-requisites)
+- [Linux specific pre-requisites](#linux-specific-pre-requisites)
+- [Mac OS X specific pre-requisites](#mac-os-x-specific-pre-requisites)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction to the *cisst* libraries
 
 * A collection of libraries to perform functions like
