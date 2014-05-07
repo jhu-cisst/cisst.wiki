@@ -188,11 +188,11 @@ It is important to note that the cisst data generator doesn't force any specific
 ## Examples
 
 See examples with inlined comments:
- * Classes not used with cisstMultiTask: https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg
+ * Classes not used with cisstMultiTask: [demoData.cdg](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg)
  * Classes used with cisstMultiTask:
-  * https://github.com/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg
-  * https://github.com/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg
-  * https://github.com/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg
+  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp)
+  * [prmPositionCartesianGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg)
+  * [prmPositionJointGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg)
 
 ## CMake
 
