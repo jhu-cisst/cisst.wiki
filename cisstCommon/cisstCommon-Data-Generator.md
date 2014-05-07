@@ -203,7 +203,7 @@ We provide a CMake macro that simplifies the build process.  This macro manages 
   cisst_data_generator (cmnExDataGenerator    # prefix for the CMake variables that will contain the lists of headers/sources
                         ${CMAKE_CURRENT_BINARY_DIR}    # destination directory where do you want the generated files to go
                         ""    # subdirectory for the header file, see next example.  This will be appended to the destination directory.
-                        demoData.txt)    # one or more cisst data description files
+                        demoData.cdg)    # one or more cisst data description files
 
   # to compile cisst generated code, need to find header file
   include_directories (${CMAKE_CURRENT_BINARY_DIR})
@@ -221,8 +221,8 @@ cisst_data_generator (cisstParameterTypes
                       "${cisst_BINARY_DIR}/include" # where to save the files
                       "cisstParameterTypes/"           # sub directory for include, header files will in "include/cisstParameterTypes"
                                                                     # and can be included using #include <cisstParameterTypes/prmPositionCartesianGet.h>
-                      prmPositionCartesianGet.ccc  # using multiple data description files
-                      prmPositionJointGet.ccc)
+                      prmPositionCartesianGet.cdg  # using multiple data description files
+                      prmPositionJointGet.cdg)
 
 # to compile cisst generated code, need to find header file
 include_directories (${CMAKE_CURRENT_BINARY_DIR})
