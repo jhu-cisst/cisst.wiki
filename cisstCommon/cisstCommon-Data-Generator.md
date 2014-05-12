@@ -62,6 +62,24 @@ The later is preferred because it doesn't leave any room for interpretation or i
 
 ## **`cmnData`**
 
+For all generic operations, *cisst* uses the templated class `cmnData<>`.  For operations requiring external dependencies a separate class should be created.  For example methods to read and write in [JSON](http://en.wikipedia.org/wiki/JSON) format are defined within `cmnDataJSON`.
+
+The main methods are define in `cisstCommon/cmnDataFunctions`:
+* `std::string HumanReadable(const DataType & data)`: human readable for user interfaces
+* `void Copy(DataType & data, const DataType & source)`: efficient copy, can rely on copy constructor or user implementation to reduce memory allocations
+* `std::string SerializeDescription(const DataType & data, const char delimiter, const std::string & userDescription = "")`: string used to create a description of data being serialized, the output can be processed
+* `void SerializeText(const DataType & data, std::ostream & outputStream, const char delimiter = ',') throw (std::runtime_error)`: text serialization to a C++ stream
+* `void DeSerializeText(DataType & data, std::istream & inputStream, const char delimiter = ',') throw (std::runtime_error)`: text de-serialization from a C++ stream
+* `void SerializeBinary(const DataType & data, std::ostream & outputStream) throw (std::runtime_error)`: binary serialization to a C++ stream
+* `void DeSerializeBinary(DataType & data, std::istream & inputStream, const cmnDataFormat & localFormat, const cmnDataFormat & remoteFormat) throw (std::runtime_error)`: binary de-serialization from a C++ stream.  The application needs to know what the remote format was (32 vs 64 bits, little vs big endian, long integers treated as 32 vs 64 bits) as well as the local format to handle conversions
+* `size_t SerializeBinaryByteSize(const DataType & data)`: size in bytes required to store a binary version of the object.  Serialization to stream doesn't use the size, serialization to buffer requires it
+* `size_t SerializeBinary(const DataType & data, char * buffer, size_t bufferSize)`: binary serialization to a buffer
+* `size_t DeSerializeBinary(DataType & data, const char * buffer, size_t bufferSize, const cmnDataFormat & localFormat, const cmnDataFormat & remoteFormat)`: binary de-serialization from a buffer
+* `std::string ScalarDescription(const DataType & data, const size_t index, const std::string & userDescription = "") throw (std::out_of_range)`: assuming the data object contains number(s), i.e.  scalar(s), human readable description of one of the scalars (e.g. "Translation[0]").  Can be used for user interfaces
+* `double Scalar(const DataType & data, const size_t index) throw (std::out_of_range)`: assuming the data object contains scalar(s), value of one of the scalar(s)
+* `size_t ScalarNumber(const DataType & data)`: number of scalars contain in the data object (e.g. 3 for a `vct3`)
+* `bool ScalarNumberIsFixed(const DataType & data)`: helper function to optimize search of i<sup>th</sup> scalar in a compound data object
+
 
 ## *cisst* implementation 
 
