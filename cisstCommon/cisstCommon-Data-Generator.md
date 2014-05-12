@@ -33,20 +33,23 @@ Class inheritance is one possible solution.  Amongst its advantages:
 Amongst the drawbacks:
 * All objects must be derived from a *cisst* base type (let's call it `cmnGenericObject`).  If one wants to use an object from another library (of type `X`) within the *cisst* "framework" one can either:
    * Create a new class derived from `cmnGenericObject` and `X`.  Multiple inheritance can be tricky and can lead to strange problems.  For example, Qt `QObject` need to be derived from `QObject` first as Qt tend to cast (`reinterpret_cast` objects to `QObject` and this only works if the "vtable" for the `QObject` comes first).  Keep in mind that constructors and assignment operators have to be redefined for all derived classes.
-   * Create a new object derived from `cmnGenericObject` that has a data member of type `X`.  To access the object `data` the user will now have to write `object.data`.
+   * Create a new object derived from `cmnGenericObject` that has a data member of type `X`.  To access the object `data` the user will now have to write `object.data`.  Keep in mind that all constructors of class `X` still need to be duplicated.
 * Run-time type checks are fine but in many cases the type is or should be known at compilation time.  A compilation error might be preferable to a run-time error ...   
 
 ## Type traits
  
-An alternative solution is to require global functions to be overloaded for any type that one wants to use with cisst. Let's take the serialization example and consider a simple functionality: HumanReadable. This can be implemented using a base class and a virtual method std::string cmnGenericObject::HumanReadable(void) const. The main advantage is that all objects are now derived from the base class and we can now use basePointer->HumanReadable(). the main drawback is that we now have to redefine all our data objects using derivation and very likely multiple inheritance. This makes it harder to use with external data types, say VTK classes.
+An alternative solution is to use type traits.  Type traits can be implemented using an overloaded global function or templates static methods. Let's consider a simple functionality: `std::string HumanReadable(void)`. This can be implemented using a base class and a virtual method `virtual std::string cmnGenericObject::HumanReadable(void) const = 0`.  Using the type traits approach one can use a global function:
+  ```c++
+  std::string cmnDataHumanReadable(const double & data);
+  std::string cmnDataHumanReadable(const vtkSphereSource & data);
+  template <typename _elementType>
+  std::string cmnDataHumanReadable(const std::vector<_elementType> & data);
+  ```
 
-One can also use a global function overloaded for each type one wants to use. For example:
-```c++
-std::string cmnDataHumanReadable(const double & data);
-std::string cmnDataHumanReadable(const vtkSphereSource & data);
-template <typename _elementType>
-std::string cmnDataHumanReadable(const std::vector<_elementType> & data);
-```
+Or even better a templated class with a static method:
+  ```c++
+  
+  ```
 
 This works very well at compilation time but doesn't solve the issue of polymorphism. In the current implementation of cisstMultiTask, Peter Kazanzides has introduced a templated proxy which allows to treat these objects in a polymorphic way. The proxy object is derived from a base class (in this case mtsGenericObject). The proxy is created at compilation time, each method of the proxy simply calls the global overloaded function. Internally the library can now manipulate all the data objects using their proxies (we can call these envelopes, stubs, ...).
 
