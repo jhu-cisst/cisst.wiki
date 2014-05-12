@@ -164,9 +164,9 @@ It is important to note that the cisst data generator doesn't force any specific
 See examples with inlined comments:
  * Classes not used with cisstMultiTask: [demoData.cdg](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg)
  * Classes used with cisstMultiTask:
-  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp), using macros to implement the proxy pattern
-  * [prmPositionCartesianGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg)
-  * [prmPositionJointGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg)
+  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp).  This class uses macros to implement the proxy pattern
+  * [prmPositionCartesianGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg).  This class is derived from `mtsGenericObject`
+  * [prmPositionJointGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg).  This class is derived from `mtsGenericObject`
 
 ## CMake
 
@@ -207,6 +207,52 @@ include_directories (${CMAKE_CURRENT_BINARY_DIR})
 
 
 # Hand written code
+
+## Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)
+
+This can be used to wrap any type for use with cisstMultiTask.  In fact, the cisstMultiTask library already does this for common types such as `int`, `double`, `vct3`, etc.
+
+For example, if you have a class `MyClass` that is not derived from `mtsGenericObject`, you can do the following:
+
+_MyClass.h_
+```c++
+typedef mtsGenericObjectProxy<MyClass> mtsMyClassProxy;
+CMN_DECLARE_SERVICES_INSTANTIATION(mtsMyClassProxy)
+
+// Define "stream out" operator, if not already defined for your class
+CISST_EXPORT std::ostream & operator << (std::ostream & output, const MyClass & object);
+
+// overload cmnSerializeRaw and cmdDeSerializeRaw if you intend to send your data over the network
+void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data);
+void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data);
+```
+
+_MyClass.cpp_
+```c++
+CMN_IMPLEMENT_SERVICES_TEMPLATED(mtsMyClassProxy)
+
+std::ostream & operator << (std::ostream & output, const MyClass & object)
+{
+    output << object.member1 << ", " << object.member2
+           // ... repeat for other data members
+           << std::endl;
+    return output;
+}
+
+void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data)
+{
+    cmnSerializeRaw(outputStream, data.member1);
+    cmnSerializeRaw(outputStream, data.member2);
+    // ... repeat for other data members
+}
+
+void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data)
+{
+    cmnDeSerializeRaw(inputStream, data.member1);
+    cmnDeSerializeRaw(inputStream, data.member2);
+    // ... repeat for other data members (make sure order is the same as cmnSerializeRaw)
+}
+```
 
 ## Inheriting from `mtsGenericObject`
 
@@ -257,51 +303,3 @@ CMN_IMPLEMENT_SERVICES_TEMPLATED(MyClass);
 
 You should also implement the `ToStream` and `ToStreamRaw` methods.
 If you plan to use this data type over the network, you must implement the `SerializeRaw` and `DeSerializeRaw` methods.
-
-For more info on interfacing custom data types with CISST, see [wiki:cisstCommonFAQ].
-
-## Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)
-
-This can be used to wrap any type for use with cisstMultiTask.  In fact, the cisstMultiTask library already does this for common types such as `int`, `double`, `vct3`, etc.
-
-For example, if you have a class `MyClass` that is not derived from `mtsGenericObject`, you can do the following:
-
-_MyClass.h_
-```c++
-typedef mtsGenericObjectProxy<MyClass> mtsMyClassProxy;
-CMN_DECLARE_SERVICES_INSTANTIATION(mtsMyClassProxy)
-
-// Define "stream out" operator, if not already defined for your class
-CISST_EXPORT std::ostream & operator << (std::ostream & output, const MyClass & object);
-
-// overload cmnSerializeRaw and cmdDeSerializeRaw if you intend to send your data over the network
-void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data);
-void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data);
-```
-
-_MyClass.cpp_
-```c++
-CMN_IMPLEMENT_SERVICES_TEMPLATED(mtsMyClassProxy)
-
-std::ostream & operator << (std::ostream & output, const MyClass & object)
-{
-    output << object.member1 << ", " << object.member2
-           // ... repeat for other data members
-           << std::endl;
-    return output;
-}
-
-void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data)
-{
-    cmnSerializeRaw(outputStream, data.member1);
-    cmnSerializeRaw(outputStream, data.member2);
-    // ... repeat for other data members
-}
-
-void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data)
-{
-    cmnDeSerializeRaw(inputStream, data.member1);
-    cmnDeSerializeRaw(inputStream, data.member2);
-    // ... repeat for other data members (make sure order is the same as cmnSerializeRaw)
-}
-```
