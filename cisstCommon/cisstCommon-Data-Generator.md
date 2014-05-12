@@ -12,8 +12,8 @@
   - [Examples](#examples)
   - [CMake](#cmake)
 - [Hand written code](#hand-written-code)
-  - [Inheriting from `mtsGenericObject`](#inheriting-from-mtsgenericobject)
-  - [Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)](#not-inheriting-from-mtsgenericobject-ie-using-proxy-wrapper)
+  - [Code](#code)
+  - [Examples](#examples-1)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
