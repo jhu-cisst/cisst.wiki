@@ -213,6 +213,8 @@ include_directories (${CMAKE_CURRENT_BINARY_DIR})
 
 The only reason to instantiate `cmnData` for a new data type is to include an existing type from an external library (stl, VTK, OpenCV, ...).  If you are creating a new data type, please use the data generator.
 
+## Code
+
 For all new existing type to support (`externalType`), you will need to declare and instantiate a specialized version of `cmnData`.  Your code should look like:
 
 ```c++
@@ -302,3 +304,9 @@ public:
     }
 };
 ```
+
+## Examples
+
+The best examples are existing instantiations for the C/C++ native types, STL types and *cisstVector* data types.
+* Native types: these heavily rely on a set of [macros](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/cmnDataFunctionsMacros.h), see [cmnDataFunctions.h](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/cmnDataFunctions.h) and [cmnDataFunctions.cpp](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/code/cmnDataFunctions.cpp)
+* `std::string`: [cmnDataFunctionsString.h](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/cmnDataFunctionsString.h) and [cmnDataFunctionsStrings.cpp](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/code/cmnDataFunctionsString.cpp)
