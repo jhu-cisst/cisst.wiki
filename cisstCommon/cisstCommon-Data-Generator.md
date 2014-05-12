@@ -55,10 +55,11 @@ Or even better a templated class with a static method:
       static std::string HumanReadable(double & data) {
         return someStringBasedOnDataValue;
       }
+      // ... all other methods required ...
    };
    ```
 
-The later is preferred because it doesn't leave any room for interpretation or implicit cast for the compiler.  For the end user, this allows to use the type `X` as he or she is used to.  For the *cisst* libraries, all objects can now be handled using the same set of features.  Within the *cisst* libraries, we can still use heterogenous containers using the proxy pattern but these proxies don't interfere with the default API of `X`.
+The later is preferred because it doesn't leave any room for interpretation or implicit cast(s) for the compiler.  For the end user, this allows to use the type `X` as he or she is used to, all the methods, constructors and assignment operators remain available.  For the *cisst* libraries, all objects can now be handled using the same set of features.  Within the *cisst* libraries, we can still use heterogenous containers using the proxy pattern but these proxies don't interfere with the default API of `X`.
 
 ## **`cmnData`**
 
@@ -84,10 +85,12 @@ For the JSON, the following two methods are defined within `cmnDataJSON<>`:
 * `void SerializeText(const DataType & data, Json::Value & jsonValue)`: serialize to JSON
 * `void DeSerializeText(DataType & data, const Json::Value & jsonValue) throw (std::runtime_error)`: de-serialize from JSON
 
+`cmnData` is already instantiated for the C/C++ native types, some of the STL containers (`std::string`, `std::vector` of any type supported) and all the `cisstVector` types.  Some existing helper methods and macros can be used to support additional data types.
+
 
 ## *cisst* implementations
 
-Unfortunately there are different approaches implemented within the *cisst* libraries, mostly reflecting the history of the libraries.
+There are different approaches implemented within the *cisst* libraries, mostly reflecting the history of the libraries.
 
 The oldest code relies on inheritance from a generic base type (`cmnGenericObject` for *cisstCommon* and `mtsGenericObject` for *cisstMultiTask*).  The *cisstMultiTask* library also uses type traits and internal proxies.  For example, there is a class `mtsDouble3` that inherits from `mtsGenericObject` and `vctFixedSizeVector<double,3>` (this is one of the few places in the cisst libraries where multiple inheritance is used).  But, you can also directly use `vctDouble3` (and its typedef `vct3`) because cisstMultiTask defines all the "helper" functions that are needed by the wrapper object, `mtsGenericObjectProxy<vct3>` (which is not the same as `mtsDouble3`).
 
@@ -100,7 +103,7 @@ Whichever approach is chosen, there is a fair amount of code to write for each d
 * It's fairly easy to introduce some bugs in the code by omitting one or more data members or base class in the serialize/de-serialize methods
 * Each and every data type class has to be updated when a new feature is introduced
 
-To avoid these issues, many libraries rely on a high level description (see for example Corba IDL, ICE, ROS messages, ...) and a code generator to produce the appropriate code in C, C++, ObjectiveC, Python, ...  For the cisst libraries, we developed yet another data description format.  One of the decisions made is to allow inline C/C++ code in the data description and therefore restrict the target language to C++.  On the other hand, this allows us to:
+To avoid these issues, many libraries rely on a high level description (see for example Corba IDL, ICE, ROS messages, ...) and a code generator to produce the appropriate code in C, C++, ObjectiveC, Python, ...  For the *cisst* libraries, we developed yet another data description format.  One of the decisions made is to allow inline C/C++ code in the data description and therefore restrict the target language to C++.  On the other hand, this allows us to:
 * Create customized API for our data types while the code generator handles the common and repetitive part of the code.
 * Use any C/C++ class within your data structures.  The only requirement is that a few global functions need to be overloaded to handle non standard data types (e.g. a VTK mesh).  See Hand Written data types.
 
@@ -159,7 +162,7 @@ The `cisstDataGenerator` provides error messages when it encounters syntax error
 
 ## Examples
 
-It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.  
+It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.
 
 See examples with inlined comments:
  * Classes not used with cisstMultiTask: [demoData.cdg](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg)
@@ -170,7 +173,7 @@ See examples with inlined comments:
 
 ## CMake
 
-We provide a CMake macro that simplifies the build process.  This macro manages the dependencies as well as build rules between the description file, generated header and source files and object files.  The macro is defined in the file `cisstMacros.cmake` which is automatically included when you `include (${CISST_USE_FILE})`.  Here are two examples of use:
+We provide a CMake macro that simplifies the build process.  This macro manages the dependencies as well as build rules between the description file, generated header and source files and object files.  The macro is defined in the file `cisstMacros.cmake` which is automatically included when you `include (${CISST_USE_FILE})` in your `CMakeLists.txt`.  Here are two examples of use:
 
 ```cmake
   # create data type using the data generator
@@ -208,98 +211,94 @@ include_directories (${CMAKE_CURRENT_BINARY_DIR})
 
 # Hand written code
 
-## Not inheriting from `mtsGenericObject` (i.e., using proxy wrapper)
+The only reason to instantiate `cmnData` for a new data type is to include an existing type from an external library (stl, VTK, OpenCV, ...).  If you are creating a new data type, please use the data generator.
 
-This can be used to wrap any type for use with cisstMultiTask.  In fact, the cisstMultiTask library already does this for common types such as `int`, `double`, `vct3`, etc.
+For all new existing type to support (`externalType`), you will need to declare and instantiate a specialized version of `cmnData`.  Your code should look like:
 
-For example, if you have a class `MyClass` that is not derived from `mtsGenericObject`, you can do the following:
-
-_MyClass.h_
 ```c++
-typedef mtsGenericObjectProxy<MyClass> mtsMyClassProxy;
-CMN_DECLARE_SERVICES_INSTANTIATION(mtsMyClassProxy)
-
-// Define "stream out" operator, if not already defined for your class
-CISST_EXPORT std::ostream & operator << (std::ostream & output, const MyClass & object);
-
-// overload cmnSerializeRaw and cmdDeSerializeRaw if you intend to send your data over the network
-void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data);
-void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data);
-```
-
-_MyClass.cpp_
-```c++
-CMN_IMPLEMENT_SERVICES_TEMPLATED(mtsMyClassProxy)
-
-std::ostream & operator << (std::ostream & output, const MyClass & object)
+template <>
+class cmnData<externalType>
 {
-    output << object.member1 << ", " << object.member2
-           // ... repeat for other data members
-           << std::endl;
-    return output;
-}
+public:
+    typedef externalType DataType;
 
-void CISST_EXPORT cmnSerializeRaw(std::ostream & outputStream, const MyClass & data)
-{
-    cmnSerializeRaw(outputStream, data.member1);
-    cmnSerializeRaw(outputStream, data.member2);
-    // ... repeat for other data members
-}
+    CMN_DATA_IS_SPECIALIZED_TRUE(externalType)
+    CMN_DATA_COPY_USING_ASSIGN(externalType); // assuming the most efficient to copy is to use "="
+    CMN_DATA_SERIALIZE_DESCRIPTION(externalType, exType); // for human description, short name
 
-void CISST_EXPORT cmnDeSerializeRaw(std::istream & inputStream, MyClass & data)
-{
-    cmnDeSerializeRaw(inputStream, data.member1);
-    cmnDeSerializeRaw(inputStream, data.member2);
-    // ... repeat for other data members (make sure order is the same as cmnSerializeRaw)
-}
-```
+    static std::string HumanReadable(const std::string & data) {
+        ...
+    }
 
-## Inheriting from `mtsGenericObject`
+    static size_t SerializeBinaryByteSize(const DataType & data) {
+        ...
+    }
 
-For example, if you have the following class:
+    static size_t SerializeBinary(const DataType & data,
+                                  char * buffer, size_t bufferSize) {
+        ...
+    }
 
-_MyClass.h_
-```c++
-class MyClass {
-  public:
-    MyClass();
+    static size_t DeSerializeBinary(DataType & data, const char * buffer, size_t bufferSize,
+                                    const cmnDataFormat & localFormat,
+                                    const cmnDataFormat & remoteFormat)
+    {
+        ...
+    }
+
+    static void SerializeBinary(const DataType & data,
+                                std::ostream & outputStream)
+        throw (std::runtime_error)
+    {
+        ...
+    }
+
+    static void DeSerializeBinary(DataType & data,
+                                  std::istream & inputStream,
+                                  const cmnDataFormat & localFormat,
+                                  const cmnDataFormat & remoteFormat)
+        throw (std::runtime_error)
+    {
+        ...
+    }
+
+    static void SerializeText(const DataType & data,
+                              std::ostream & outputStream,
+                              const char delimiter)
+        throw (std::runtime_error)
+    {
+        ...
+    }
+
+    static void DeSerializeText(DataType & data,
+                                std::istream & inputStream,
+                                const char delimiter)
+        throw (std::runtime_error)
+    {
+        ...
+    }
+
+    static bool ScalarNumberIsFixed(const std::string & CMN_UNUSED(data)) {
+        return true; // true is size never changes
+    }
+
+    static size_t ScalarNumber(const std::string & data) {
+        ... // could vary, for std::vector<double>, should return size()
+    }
+
+    static std::string ScalarDescription(const std::string & data, const size_t CMN_UNUSED(index),
+                                         const std::string & userDescription) throw (std::out_of_range) {
+        ... ideally return a string for the given scalar ...
+        ... other wise throw exception.  The return value is just to avoid compiler warnings ...
+        cmnThrow(std::out_of_range("cmnDataScalarDescription: std::string has no scalar"));
+        return "n/a";
+    }
+
+    static double Scalar(const std::string & data, const size_t index) throw (std::out_of_range) {
+        ... ideally return a value for the given scalar ...
+        ... other wise throw exception.  The return value is just to avoid compiler warnings ...
+        cmnThrow(std::out_of_range("cmnDataScalar: std::string has no scalar"));
+        return 1.234;
+    }
 };
 ```
-
-_MyClass.cpp_
-```c++
-#include <MyClass.h>
-
-MyClass::MyClass() { }
-```
-
-In order to use this in a cisstMultiTask interface, you would need to make the following modifications:
-
-_MyClass.h_
-```c++
-// CISST Includes
-#include <cisstCommon/cmnGenericObject.h>
-#include <cisstCommon/cmnClassServices.h>
-#include <cisstCommon/cmnClassRegisterMacros.h>
-
-class MyClass : public mtsGenericObject {
-  CMN_DECLARE_SERVICES(CMN_NO_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
-
-  public:
-    MyClass();
-};
-
-CMN_DECLARE_SERVICES_INSTANTIATION(MyClass);
-```
-
-_MyClass.cpp_
-```c++
-#include <MyClass.h>
-
-MyClass::MyClass() { }
-
-CMN_IMPLEMENT_SERVICES_TEMPLATED(MyClass);
-```
-
-You should also implement the `ToStream` and `ToStreamRaw` methods.
-If you plan to use this data type over the network, you must implement the `SerializeRaw` and `DeSerializeRaw` methods.
