@@ -6,7 +6,7 @@
   - [Class inheritance](#class-inheritance)
   - [Type traits](#type-traits)
   - [**`cmnData`**](#cmndata)
-  - [*cisst* implementation](#cisst-implementation)
+  - [*cisst* implementations](#cisst-implementations)
 - [Data generator](#data-generator)
   - [File format](#file-format)
   - [Examples](#examples)
@@ -64,7 +64,7 @@ The later is preferred because it doesn't leave any room for interpretation or i
 
 For all generic operations, *cisst* uses the templated class `cmnData<>`.  For operations requiring external dependencies a separate class should be created.  For example methods to read and write in [JSON](http://en.wikipedia.org/wiki/JSON) format are defined within `cmnDataJSON`.
 
-The main methods are define in `cisstCommon/cmnDataFunctions`:
+The main methods are define in `cisstCommon/cmnDataFunctions`, in class `cmnData<>`:
 * `std::string HumanReadable(const DataType & data)`: human readable for user interfaces
 * `void Copy(DataType & data, const DataType & source)`: efficient copy, can rely on copy constructor or user implementation to reduce memory allocations
 * `std::string SerializeDescription(const DataType & data, const char delimiter, const std::string & userDescription = "")`: string used to create a description of data being serialized, the output can be processed
@@ -80,8 +80,12 @@ The main methods are define in `cisstCommon/cmnDataFunctions`:
 * `size_t ScalarNumber(const DataType & data)`: number of scalars contain in the data object (e.g. 3 for a `vct3`)
 * `bool ScalarNumberIsFixed(const DataType & data)`: helper function to optimize search of i<sup>th</sup> scalar in a compound data object
 
+For the JSON, the following two methods are defined within `cmnDataJSON<>`:
+* `void SerializeText(const DataType & data, Json::Value & jsonValue)`: serialize to JSON
+* `void DeSerializeText(DataType & data, const Json::Value & jsonValue) throw (std::runtime_error)`: de-serialize from JSON
 
-## *cisst* implementation 
+
+## *cisst* implementations
 
 Unfortunately there are different approaches implemented within the *cisst* libraries, mostly reflecting the history of the libraries.
 
@@ -102,7 +106,7 @@ To avoid these issues, many libraries rely on a high level description (see for 
 
 ## File format
 
-The syntax is fairly simple and light:
+The syntax is as follows:
 * The file contains a list of scopes, a scope is defined by a keyword followed by `{`, the scope's content and a closing `}` 
 * Each scope can contain other scopes or fields
 * Each field is defined by a keyword followed by `=`, the field's content and a closing `;`
@@ -150,14 +154,17 @@ File syntax:
   }
 ```
 
-It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.
+The `cisstDataGenerator` provides error messages when it encounters syntax errors along with the line number corresponding to the error.  Error messages are formatted to match gcc errors and can be parsed by most IDEs.
+
 
 ## Examples
+
+It is important to note that the cisst data generator doesn't force any specific implementation related to cisstMultiTask, i.e. it is possible to use either inheritance from `mtsGenericObject` or the proxy approach.  
 
 See examples with inlined comments:
  * Classes not used with cisstMultiTask: [demoData.cdg](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg)
  * Classes used with cisstMultiTask:
-  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp)
+  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp), using macros to implement the proxy pattern
   * [prmPositionCartesianGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg)
   * [prmPositionJointGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg)
 
