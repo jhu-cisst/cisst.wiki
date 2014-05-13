@@ -52,7 +52,7 @@ git submodule update --recursive
 To update your local repository from the master (assuming you called the git remote for github "origin"),
 ```bash
 git pull origin master
-git submodule update
+git submodule update --recursive
 ```
   
 ## 2.2. Windows GUI
