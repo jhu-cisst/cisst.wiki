@@ -167,7 +167,7 @@ It is important to note that the cisst data generator doesn't force any specific
 See examples with inlined comments:
  * Classes not used with cisstMultiTask: [demoData.cdg](https://github.com/jhu-cisst/cisst/blob/master/cisstCommon/examples/dataGenerator/demoData.cdg)
  * Classes used with cisstMultiTask:
-  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp).  This class uses macros to implement the proxy pattern
+  * [mtsComponentState.cdg](/jhu-cisst/cisst/blob/master/cisstMultiTask/mtsComponentState.cdg) and user implementation for extra code [mtsComponentState.cpp](/jhu-cisst/cisst/blob/master/cisstMultiTask/code/mtsComponentState.cpp).  This class uses macros to implement the proxy pattern (see the `mtsGenericObjectProxy` definition at the end of the `cdg` file).
   * [prmPositionCartesianGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionCartesianGet.cdg).  This class is derived from `mtsGenericObject`
   * [prmPositionJointGet.cdg](/jhu-cisst/cisst/blob/master/cisstParameterTypes/prmPositionJointGet.cdg).  This class is derived from `mtsGenericObject`
 
