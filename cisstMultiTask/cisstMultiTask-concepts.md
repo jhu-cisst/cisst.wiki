@@ -417,7 +417,8 @@ bool MyServerClass::SetupInterfaces(void) {
     if (!(provided->AddEventVoid(this->EventVoidTrigger, "EventVoid"))) {
         return false;
     }
-    if (!(provided->AddEventWrite(this->EventWriteTrigger, "EventWrite"))) {
+    // assuming the event sends a string
+    if (!(provided->AddEventWrite(this->EventWriteTrigger, "EventWrite", std::string()))) {
         return false;
     }
 }
@@ -433,7 +434,7 @@ class MyClientClass: public mtsTaskContinous
 protected:
     // declaration of methods used as event handlers
     void VoidEventHandler(void);
-    void WriteEventHandler(const mtsDouble & payload);
+    void WriteEventHandler(const std::string & payload);
 }
 ```
 
