@@ -444,10 +444,10 @@ bool MyClientClass::SetupInterfaces(void) {
     if (!required) {
         return false;
     }
-    if (!(required->AddEventHandlerVoid(&MyClientClass::VoidEventHandler, this, "EventVoid")) {
+    if (!(required->AddEventHandlerVoid(&MyClientClass::VoidEventHandler, this, "EventVoid"))) {
         return false;
     }
-    if (!(required->AddEventHandlerWrite(&MyClientClass::WriteEventHandler, this, "EventWrite")) {
+    if (!(required->AddEventHandlerWrite(&MyClientClass::WriteEventHandler, this, "EventWrite"))) {
         return false;
     }
 }
