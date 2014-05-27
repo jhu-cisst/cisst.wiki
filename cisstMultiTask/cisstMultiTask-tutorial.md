@@ -54,6 +54,28 @@ counter::counter(const std::string & componentName, double periodInSeconds):
 }
 ```
 
+The `Run` method of a task contains the user computations, in our example:
+```c++
+void counter::Run(void)
+{
+    // process the commands received
+    ProcessQueuedCommands();
+
+    Counter += Increment;
+    if (Counter > 100.0) {
+        Counter = 0.0;
+        // it's good practice to check the returned value
+        mtsExecutionResult result = OverflowEvent();
+        if (!result) {
+            CMN_LOG_CLASS_RUN_ERROR << "SetIncrement: trigger \"OverflowEvent\" returned "
+                                    << result << std::endl;
+        }
+    }
+}
+```
+
+Since most components use queued commands to be thread safe, one must remember to empty the queues of commands using the method `ProcessQueuedCommands`.
+
 ## State table
 
 All *cisstMultiTask* components own at least one state table.  A state table can be seen as a matrix where the columns represent a state data object and the rows the values of that data object over time.  It is implemented as a circular buffer and is used to provide a thread safe mechanism to publish the component's data (one writer, multiple readers).  For historical reasons, all components have a default state table member (`StateTable`) but users can add as many state tables as they need (using `AddStateTable`).  One can add more state tables to handle:
@@ -92,6 +114,8 @@ For the user defined state table, since we turned off *Automatic Advance*, we ne
     // make the circular buffer move one step
     ConfigurationStateTable.Advance();
 ```
+
+There is no need to *Start* and *Advance* the default state table `StateTable`, this is performed automatically before and after the calls to the `Run` method.   This applies to all state tables with *Automatic Advance* turned on (default behavior).
 
 ## Commands
 
