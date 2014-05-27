@@ -33,7 +33,65 @@ One of the parameters provided to the constructor is the desired periodicity pro
 
 It is possible to use different types of components; continuous, event based, triggered by an external event, ...  See all component and task types in [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts). 
 
+In header file:
+```c++
+#include <cisstMultiTask/mtsTaskPeriodic.h>
+
+class counter: public mtsTaskPeriodic {
+    ...
+};
+```
+
+In implementation file:
+```c++
+counter::counter(const std::string & componentName, double periodInSeconds):
+    // base constructor, same component name and period.  Third
+    // parameter is "false" because we don't need hard realtime.  Last
+    // parameter, 500, is the size of the default state table
+    mtsTaskPeriodic(componentName, periodInSeconds, false, 500),
+    ...
+{
+}
+```
+
 ## State table
+
+All *cisstMultiTask* components own at least one state table.  A state table can be seen as a matrix where the columns represent a state data object and the rows the values of that data object over time.  It is implemented as a circular buffer and is used to provide a thread safe mechanism to publish the component's data (one writer, multiple readers).  For historical reasons, all components have a default state table member (`StateTable`) but users can add as many state tables as they need (using `AddStateTable`).  One can add more state tables to handle:
+* different refresh rates, i.e. some data doesn't change over time.  In this example, the increment changes only when set by the user so we don't need to save the data at the same refresh rate as the counter value.
+* similar groups of data, i.e. a component can maintain multiple similar interfaces corresponding to similar devices (e.g. left and right arms of a robot).  In this case, one can use two tables containing the exact same data.
+
+In header file, declare data to be added to state table(s) and optionally user defined state tables:
+```c++
+    // internal counter data
+    double Counter;
+
+    // increment used for the counter
+    mtsStateTable ConfigurationStateTable;
+    double Increment;
+```
+
+In implementation file, configuring the state tables:
+```c++
+    // state table variables
+    StateTable.AddData(Counter, "Counter");
+
+    // user defined configuration state table
+    // first you need to add the state table to the component
+    AddStateTable(&ConfigurationStateTable);
+    // second, make sure we control when the table "advances"
+    ConfigurationStateTable.SetAutomaticAdvance(false);
+    // finally, add data to the state table
+    ConfigurationStateTable.AddData(Increment, "Increment");
+```
+
+For the user defined state table, since we turned off *Automatic Advance*, we need to *Start* and *Advance* manually:
+```c++
+    // now we can add to the state table
+    ConfigurationStateTable.Start();
+    Increment = increment;
+    // make the circular buffer move one step
+    ConfigurationStateTable.Advance();
+```
 
 ## Commands
 
