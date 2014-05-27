@@ -5,12 +5,13 @@
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
  * [Data generator](/jhu-cisst/cisst/wiki/cisstCommon-Data-Generator)
 * cisstVector
- * [Quick start](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
+ * [Tutorial](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
  * [Quick sheet (pdf)](/jhu-cisst/cisst/wiki/cisstVector/vector-quicksheet.pdf)
  * [Concepts](/jhu-cisst/cisst/wiki/cisstVector-concepts)
 * cisstNumerical
- * [Quick start](/jhu-cisst/cisst/wiki/cisstNumerical-tutorial)
+ * [Tutorial](/jhu-cisst/cisst/wiki/cisstNumerical-tutorial)
 * cisstMultiTask
+ * [Tutorial](/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial)
  * [Concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)
 * cisstRobot
  * [Manipulator](/jhu-cisst/cisst/wiki/cisstRobot-robManipulator)
