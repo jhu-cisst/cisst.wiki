@@ -234,7 +234,7 @@ For events, the two possible errors are:
 
 # User component
 
-Our user component uses the terminal to display it's and key hits to trigger the different commands.  The default commands are:
+Our *user* component uses the terminal to display it's and key hits to trigger the different commands.  The default commands are:
 ```
 Press ...
  [g] to get current counter value
@@ -247,8 +247,34 @@ Since we want to continuously observe user's key hits, the *user* component is d
  
 ## Functions
 
+The *user* component needs a *required interface* to group all the features it requires.  Each feature is declared as a *function* (object of type `mtsFunction...`).  Overall, when the two components are connected, the *user*'s required interface is connected to the *counter*'s provided interface.  Each *function* declared in the *user*'s required interface is connected to the corresponding *command* in the *counter*'s provided interface.  The two sets of features (commands and events of a provided interface vs functions and event handlers of a required interface) can be subsets of each other (see also [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)).
 
-explain not that not all commands in provided need a function in required.  functions in required can be optional.
+In header file:
+```c++
+    // functions used in the interface required to send commands to counter
+    mtsFunctionVoid Reset;
+    mtsFunctionRead GetValue;
+    mtsFunctionWrite SetIncrement;
+```
+
+In implementation file:
+```c++
+    // add an interface required.
+    mtsInterfaceRequired * interfaceRequired = this->AddInterfaceRequired("Counter");
+    if (!interfaceRequired) {
+        CMN_LOG_CLASS_INIT_ERROR << "failed to add \"Counter\" to component \"" << this->GetName() << "\"" << std::endl;
+        return;
+    }
+
+    // add a void function, i.e. send a request without payload
+    interfaceRequired->AddFunction("Reset", this->Reset);
+
+    // add a read function, i.e. function to retrieve data
+    interfaceRequired->AddFunction("GetValue", this->GetValue);
+
+    // add a write function, i.e. send a request with a payload
+    interfaceRequired->AddFunction("SetIncrement", this->SetIncrement);
+```
 
 ## Event handlers
 
