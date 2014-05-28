@@ -27,6 +27,9 @@
     - [5.2.1 Events](#521-events)
     - [5.2.2 Event handlers](#522-event-handlers)
 - [6  State data and table](#6--state-data-and-table)
+  - [6.1 State table](#61-state-table)
+  - [6.2 User state tables](#62-user-state-tables)
+  - [6.3 Automatic advance](#63-automatic-advance)
 - [7  Connecting component interfaces](#7--connecting-component-interfaces)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->

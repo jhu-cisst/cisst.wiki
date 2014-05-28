@@ -5,6 +5,9 @@
 - [1. Repositories](#1-repositories)
 - [2. Getting the latest version](#2-getting-the-latest-version)
   - [2.1. Command line (Linux, Mac OS X, ...)](#21-command-line-linux-mac-os-x-)
+    - [*cisst* without the data (e.g. cisst.git)](#cisst-without-the-data-eg-cisstgit)
+    - [*cisst* with the shared data](#cisst-with-the-shared-data)
+    - [*cisst* and *SAW*](#cisst-and-saw)
   - [2.2. Windows GUI](#22-windows-gui)
 - [3. cisst/SAW developers](#3-cisstsaw-developers)
 
