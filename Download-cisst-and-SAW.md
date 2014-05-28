@@ -17,6 +17,7 @@ The cisst/SAW code is modular by nature.  There is a main repository for the cis
 The cisst/SAW code primary repositories are now hosted on github.com.  To avoid clutter, the repositories are located in:
 * http://github.com/jhu-cisst
  * cisst.git, all the cisst libraries, recommended for users not interested in SAW components and applications
+ * share.git, data used for some of the *cisst* examples and unit tests, this is a git submodule of cisst.git
  * cisst-saw.git, meta project containing cisst and most SAW modules, strongly recommended for cisst/SAW users
  * cisst-ros.git, SAW component and conversion functions used to create bridges between the cisst/SAW components and ROS
  * mechatronics-*, projects related to the QLA-FPGA controller board
@@ -32,28 +33,54 @@ The cisst/SAW code primary repositories are now hosted on github.com.  To avoid 
 
 # 2. Getting the latest version
 
+The most useful repositories are:
+* http://github.com/jhu-cisst/cisst.git - *cisst* libraries, examples and test programs.  Also adds *share* directory as a git submodule 
+* http://github.com/jhu-cisst/cisst-saw.git.  This repository is useless if the git submodules are not initialized and updated properly.
+ 
 ## 2.1. Command line (Linux, Mac OS X, ...)
 
-To retrieve a single repository (e.g. cisst.git):
-```bash
-git clone https://github.com/jhu-cisst/cisst.git
-```
+### *cisst* without the data (e.g. cisst.git)
 
-To retrieve a meta project (e.g. cisst-saw.git):
-```bash
-git clone https://github.com/jhu-cisst/cisst-saw.git --recursive
-```
-If you forgot to add the `--recursive` options on the command line, you can go in the `cisst-saw` directory and retrieve the submodules using:
-```bash
-git submodule init
-git submodule update --recursive
-```
+* Initial clone
+   ```bash
+   git clone https://github.com/jhu-cisst/cisst.git
+   ```
 
-To update your local repository from the master (assuming you called the git remote for github "origin"),
-```bash
-git pull origin master
-git submodule update --recursive
-```
+* Update your local copy
+   ```bash
+   git pull origin master
+   ```
+
+### *cisst* with the shared data
+
+* Initial clone
+   ```bash
+   git clone https://github.com/jhu-cisst/cisst.git --recursive
+   ```
+
+* Update your local copy
+   ```bash
+   git pull origin master
+   git submodule update --recursive
+   ```
+
+### *cisst* and *SAW*
+
+* Initial clone
+   ```bash
+   git clone https://github.com/jhu-cisst/cisst-saw.git --recursive
+  ```
+  If you forgot to add the `--recursive` options on the command line, you can go in the `cisst-saw` directory and retrieve the submodules using:
+   ```bash
+   git submodule init
+   git submodule update --recursive
+   ```
+
+* Update your local copy
+   ```bash
+   git pull origin master
+   git submodule update --recursive
+   ```
   
 ## 2.2. Windows GUI
 
