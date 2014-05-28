@@ -119,7 +119,78 @@ There is no need to *Start* and *Advance* the default state table `StateTable`, 
 
 ## Commands
 
-explain thread safety for read using state table and `ProcessQueuedCommands`
+*cisstMultiTask* uses the *command pattern*, i.e. the user doesn't directly call the C++ methods of a components.  All methods are encapsulated in command *objects* (e.g. `mtsCommandVoid`).  These command objects are grouped in *interfaces* and can be retrieved by name at runtime (see also [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)).  In practice, the first step is to create an interface that will contain some of the provided features of the component (i.e. commands and events).  To add an `mtsInterfaceProvided`:
+```c++
+    // add a provided interface
+    mtsInterfaceProvided * interfaceProvided = AddInterfaceProvided("User");
+
+    // for applications dynamically creating interfaces, the user
+    // should make sure the interface has been added properly.
+    // AddInterfaceProvided could fail if there is already an
+    // interface with the same name.
+    if (!interfaceProvided) {
+        CMN_LOG_CLASS_INIT_ERROR << "failed to add \"User\" to component \""
+                                 << this->GetName() << "\"" << std::endl;
+        return;
+    }
+```  
+
+The next step is to add some commands to the newly created provided interface.  For the counter component, we're going to use 3 different types of commands:
+* *Void*: command that doesn't require any payload, usually encapsulating a method with the signature `void method(void)`.  Void commands usually change the state of the component and therefore encapsulate non const methods.  If the component owns its own thread, void commands are queued.
+* *Write*: command that requires a play load, usually encapsulating a method with the signature `void method(const payloadType & payload)`.  Write commands usually change the state of the component of the state and therefore encapsulate non const methods.  If the component owns its own thread, write commands are queued.
+* *Read*: command used to get some information off the component, usually encapsulating a method with the signature `void method(payloadType & placeHolder) const`.  Read commands shouldn't change the state of the component and therefore encapsulate const methods.  Read commands are never queued, so make sure the encapsulated method is thread safe.  For this example, we're using a built-in mechanism to read from the state table which happens to be thread safe.
+
+As for the `AddInterfaceProvided`, one should test if the command has been added properly.  This is unlikely to happen for a hard coded list of commands. 
+
+In header file, declaration of encapsulated methods:
+```c++
+protected:
+    // internal methods used for the provided commands
+    void SetIncrement(const double & increment);
+    void Reset(void);
+```
+
+In your implementation file, add the provided interface and commands:
+```c++
+    // add a provided interface
+    mtsInterfaceProvided * interfaceProvided = AddInterfaceProvided("User");
+
+    // for applications dynamically creating interfaces, the user
+    // should make sure the interface has been added properly.
+    // AddInterfaceProvided could fail if there is already an
+    // interface with the same name.
+    if (!interfaceProvided) {
+        CMN_LOG_CLASS_INIT_ERROR << "failed to add \"User\" to component \""
+                                 << this->GetName() << "\"" << std::endl;
+        return;
+    }
+
+    // add a void command.  The signature of the method used should be
+    // "void method(void)".  As for the interface, it is possible to
+    // check if a command has been added properly using the returned
+    // value.
+    if (!interfaceProvided->AddCommandVoid(&counter::Reset, this, "Reset")) {
+        CMN_LOG_CLASS_INIT_ERROR << "failed to add command to interface \""
+                                 << interfaceProvided->GetFullName()
+                                 << "\"" << std::endl;
+    }
+
+    // in this example, all the commands have a different name so
+    // there is really no need to check the returned value for
+    // AddCommand ...
+
+    // add a write command.  The signature of the method used should
+    // be "void method(const type & payload)".  We also need to
+    // provide the default value expected by this command.
+    interfaceProvided->AddCommandWrite(&counter::SetIncrement, this,
+                                       "SetIncrement", 1.0);
+
+    // add a command to read the latest value from a state table
+    interfaceProvided->AddCommandReadState(StateTable, Counter,
+                                           "GetValue");
+    interfaceProvided->AddCommandReadState(ConfigurationStateTable, Increment,
+                                           "GetIncrement");
+```
 
 ## Events
 
