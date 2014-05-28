@@ -101,10 +101,10 @@ The main classes of the cisstMultiTask library are:
 As mentioned in the introduction, cisstMultiTask provides different base components are provided and can be used as a base class depending on the user's application:
  * `mtsComponent`: this is the base class of all components.  It provides all the mechanisms to create interfaces but doesn't handle any threading.  It doesn't own a thread nor use thread-safe mechanisms by default.
  * `mtsTask`: this class is not intended to be used directly.  It assumes a thread will be used for all derived components and adds mechanisms to ensure thread safety when using commands to communicate between components
-  * `mtsTaskContinuous`: base class for a task running as fast as possible.  It defines a pure virtual method called `Run` which will be called over and over, as fast as possible
-  * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g. should wake up every 100 milliseconds).  It defines a pure virtual method called `Run` which will be called when needed to maintain the periodicity.  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, QNX, ...).
-  * `mtsTaskFromSignal`: base class for a task that should run only upon receipt of a command.  This task is appropriate for event based applications -- the `Run` method gets called only when a command is queued.
-  * `mtsTaskFromCallback`: base class for a task using an external trigger to start any computation.  The `Run` method is used as a callback attached to an external library, driver, ...
+    * `mtsTaskContinuous`: base class for a task running as fast as possible.  It defines a pure virtual method called `Run` which will be called over and over, as fast as possible
+    * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g. should wake up every 100 milliseconds).  It defines a pure virtual method called `Run` which will be called when needed to maintain the periodicity.  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, QNX, ...).
+    * `mtsTaskFromSignal`: base class for a task that should run only upon receipt of a command.  This task is appropriate for event based applications -- the `Run` method gets called only when a command is queued.
+    * `mtsTaskFromCallback`: base class for a task using an external trigger to start any computation.  The `Run` method is used as a callback attached to an external library, driver, ...
  * `svlFilterBase`: this class is defined in the [wiki:cisstStereoVisionTutorial cisstStereoVision (SVL) library]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the [wiki:cisstStereoVisionTutorial cisstStereoVision Tutorial] for further details.
 
 All tasks derived from `mtsTask` must define the following methods which are pure virtual in the base type:
@@ -189,14 +189,14 @@ During initialization, a given component has to populate its provided interfaces
 | `mtsCommandQualifiedRead` | `void method(const & qualifier, & result) const` | Never queued | Always blocking | `robot->GetAxisStatus(axis, status)` |
 
  * All void and write commands are queued by default, i.e. the execution of the actual method or function will occur in the thread space of the task who dequeues the command.
-   * Void and write commands without a return value are not blocking by default.  It is possible to wait for the end of execution using `ExecuteBlocking()`.
-   * Void and write commands with a return value are always blocking.
+    * Void and write commands without a return value are not blocking by default.  It is possible to wait for the end of execution using `ExecuteBlocking()`.
+    * Void and write commands with a return value are always blocking.
  * All read and qualified read commands are not queued, i.e. they are executed in the thread space of the caller. Programmers will have to be careful when creating read commands not based on the state table (see next section).
  * The significant difference between `mtsCommandVoidReturn` and `mtsCommandRead` is that the later is ''const''.  A read command must not change the state of the component with the provided interface ("server"), it must only read.  On the other hand, a void return command is used to perform an action on the "server" side and get the result of this action.  This also applies to `mtsCommandWriteReturn` and `mtsCommandQualifiedRead`.
  * Read methods can be used to:
-  * Read the "server"'s configuration.  In this case, thread safety is fairly easy to enforce as the component is not continuously updating this data
-  * Read the "server"'s state.  In this case, as the state changes continuously, a thread safe mechanism should be used.  See `mtsStateTable` in state table section.
-  * Execute a "static" method provided by the server side.  Since "static" methods don't use any state data, they should be relatively thread safe (e.g. `robot->ForwardKinematics(joints, pose)`) 
+    * Read the "server"'s configuration.  In this case, thread safety is fairly easy to enforce as the component is not continuously updating this data
+    * Read the "server"'s state.  In this case, as the state changes continuously, a thread safe mechanism should be used.  See `mtsStateTable` in state table section.
+    * Execute a "static" method provided by the server side.  Since "static" methods don't use any state data, they should be relatively thread safe (e.g. `robot->ForwardKinematics(joints, pose)`) 
 
 For each command type, there is a matching function object:
  * `mtsFunctionVoid`
@@ -352,32 +352,32 @@ All other codes are used mostly to debug the cisstMultiTask library itself.
 This section presents a high level view of the command execution.  The goal is to help users with a deeper interest in the internal mechanisms to understand the different steps involved.
 
  * Read and qualified read commands.  Read and qualified read commands are never queued by default, including for components with a separate thread (e.g. all derived from `mtsTask`).  It is the programmer's responsibility to make sure the underlying C++ method is thread safe.  To ease this task, cisstMultiTask relies on circular buffers (see mtsStateTable).  The execution goes as follow, all commands are executed in the caller's thread space:
-  1. Function object checks that it is bound to a command, returns `FUNCTION_NOT_BOUND` otherwise
-  1. Command object checks that it is enabled, returns `COMMAND_DISABLED` otherwise
-  1. Based on underlying C++ method signature:
-   1. For `void method(...) const`, calls the method and returns `COMMAND_SUCCEEDED`
-   1. For `bool method(...) const`, calls the method and if the method itself return true, return `COMMAND_SUCCEEDED`, otherwise returns `METHOD_OR_FUNCTION_FAILED`
-
- * Void and write commands
-  * If the command (in provided interface) is not queued, the sequence is very similar to the one described above except that there is only support for methods returning `void`.  The reason is that we wish to maintain consistency with non blocking queued commands for which it is much harder to return a result.
-  * If the command (in provided interface) is queued, the execution starts in the caller's thread space, continues in the callee's thread space and, for blocking commands, ends in the caller's thread space.
-   1. Caller's thread space:
     1. Function object checks that it is bound to a command, returns `FUNCTION_NOT_BOUND` otherwise
     1. Command object checks that it is enabled, returns `COMMAND_DISABLED` otherwise
-    1. If the command is a write command, queues the argument (i.e. `Write` or `WriteReturn`).  If the argument queue is full, return `COMMAND_ARGUMENT_QUEUE_FULL`
-    1. If the command expects a return value (i.e. `VoidReturn` or `WriteReturn`), give the address of the return placeholder to the command
-    1. If the command is blocking (i.e. `VoidReturn` and `WriteReturn` or `Void` and `Write` with the command `ExecuteBlocking`), set a flag telling the command this is a blocking call
-    1. Queue the command itself.  If the queue is full, returns `INTERFACE_COMMAND_MAILBOX_FULL`
-    1. Finally:
-     1. If the command is blocking, put the current thread to sleep
-     1. If the command is not blocking, returns `COMMAND_QUEUED`
+    1. Based on underlying C++ method signature:
+       1. For `void method(...) const`, calls the method and returns `COMMAND_SUCCEEDED`
+       1. For `bool method(...) const`, calls the method and if the method itself return true, return `COMMAND_SUCCEEDED`, otherwise returns `METHOD_OR_FUNCTION_FAILED`
+
+ * Void and write commands
+    * If the command (in provided interface) is not queued, the sequence is very similar to the one described above except that there is only support for methods returning `void`.  The reason is that we wish to maintain consistency with non blocking queued commands for which it is much harder to return a result.
+    * If the command (in provided interface) is queued, the execution starts in the caller's thread space, continues in the callee's thread space and, for blocking commands, ends in the caller's thread space.
+   1. Caller's thread space:
+        1. Function object checks that it is bound to a command, returns `FUNCTION_NOT_BOUND` otherwise
+        1. Command object checks that it is enabled, returns `COMMAND_DISABLED` otherwise
+        1. If the command is a write command, queues the argument (i.e. `Write` or `WriteReturn`).  If the argument queue is full, return `COMMAND_ARGUMENT_QUEUE_FULL`
+        1. If the command expects a return value (i.e. `VoidReturn` or `WriteReturn`), give the address of the return placeholder to the command
+        1. If the command is blocking (i.e. `VoidReturn` and `WriteReturn` or `Void` and `Write` with the command `ExecuteBlocking`), set a flag telling the command this is a blocking call
+        1. Queue the command itself.  If the queue is full, returns `INTERFACE_COMMAND_MAILBOX_FULL`
+        1. Finally:
+             1. If the command is blocking, put the current thread to sleep
+             1. If the command is not blocking, returns `COMMAND_QUEUED`
    1. Callee's thread space:
-    1. Call `ProcessQueuedCommands`.
-    1. Get argument (for write commands), blocking flag, address of return value (for return commands) and command pointer
-    1. Execute command using argument and return pointer as needed
-    1. If the command is blocking, wake up caller's thread
+        1. Call `ProcessQueuedCommands`.
+        1. Get argument (for write commands), blocking flag, address of return value (for return commands) and command pointer
+        1. Execute command using argument and return pointer as needed
+        1. If the command is blocking, wake up caller's thread
    1. For blocking commands only, caller's thread space
-    1. Return `COMMAND_SUCCEEDED`
+        1. Return `COMMAND_SUCCEEDED`
  
 ### 4.3.3  Inter-process
 
@@ -463,10 +463,31 @@ Notes:
 
 # 6  State data and table
 
+## 6.1 State table
+
 Each task owns a default state table (mtsStateTable) which can be used to store the state of the task (the data member is `mtsTask::StateTable`). The table is a matrix indexed by time. At each iteration, one or more data objects used to define the state (`mtsStateData`) are saved in the table. At any given time, the task can write in the last row while anyone can safely read the previous states (including from other threads/tasks).
 The state table length is fixed to avoid dynamic re-allocation. Its size is defined by a `mtsTask` constructor parameter. The table will not overflow because it is implemented as a circular buffer.  The class `mtsStateData` provides easy ways to create commands to access the state table.
 
-Users can add more state tables to their components.
+## 6.2 User state tables
+
+It is possible to add more state tables to a component using the method `mtsComponent::AddStateTable`.  There are a few reasons why a user would want to add some extra state tables to a component:
+* different refresh rates.  When the state table *advances*, all the columns (state variables) advance at the same time.  If the state table happens to contain some data rarely modified, the data will be copied over and over.  For example, one could have a different state table for:
+   * the data modified by the `Run` method
+   * the data modified by external users via commands of provided interfaces or event handlers of required interfaces
+   * configuration data
+* similar groups of data.  For example, one can imagine a component for a two arms robot, each arm storing joint and cartesian positions.  A naive solution would be to create four variables `j1`, `j2`, `c1` and `c2`.  A more flexible solution is to create a small struct `arm` with the data members `j` and `c`.  Then one can create a state table per arm with `ArmTable[i]` contains `Arm[i].j` and `Arm[i].c`.
+
+## 6.3 Automatic advance
+
+By default, all state tables are set to automatically advance, i.e. the component automatically timestamps the state table before the `Run` method is called and will also *advance* the state table after the `Run` is over.  This means that all the *read* commands relying on state data will keep using the previous state until the `Run` method is over.
+
+Users can have a tighter control on the timestamping and advance steps by turning off the automatic advance using the method `mtsStateTable::SetAutomaticAdvance(false)`.  The user must then explicitly call the methods `mtsStateTable::Start` and `mtsStateTable::Advance`:
+```c++
+   MyStateTable.Start();
+   // code modifying data contained in MyStateTable
+   ...
+   MyStateTable.Advance();
+```
 
 # 7  Connecting component interfaces
 
