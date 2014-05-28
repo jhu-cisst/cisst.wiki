@@ -194,11 +194,59 @@ In your implementation file, add the provided interface and commands:
 
 ## Events
 
-explain two types of events, multiple observers and `ProcessQueuedEvents`
+Commands are always triggered by the *other* component, i.e. the component connected to the provided interface (in our example, *counter* component has the provided interface *User*).  It is also possible to add events to a provided interface.  Events are triggered by the component that owns the provided interface.  As for the commands, it is possible to declare event with or without payload (*write event* and *void event*).
+
+In header file:
+```c++
+    // overflow event
+    mtsFunctionVoid OverflowEvent;
+
+    // event thrown if the increment value is invalid, sends current increment
+    mtsFunctionWrite InvalidIncrementEvent;
+```
+
+In implementation file, to add the events to the provided interface:
+```c++
+    // add a void event.  We need to provide the function
+    // (mtsFunction) that will be used to trigger the event.
+    interfaceProvided->AddEventVoid(OverflowEvent, "Overflow");
+
+    // add a write event, i.e. an event with a payload.  We need to
+    // provide the function (mtsFunction) that will be used to trigger
+    // the event as well as the default value/type of the payload.
+    interfaceProvided->AddEventWrite(InvalidIncrementEvent, "InvalidIncrement",
+                                     std::string());
+```
+
+To trigger an event:
+```c++
+        // it's good practice to check the returned value
+        mtsExecutionResult result = OverflowEvent();
+        if (!result) {
+            CMN_LOG_CLASS_RUN_ERROR << "SetIncrement: trigger \"OverflowEvent\" returned "
+                                    << result << std::endl;
+        }
+```
+
+For events, the two possible errors are:
+* `mtsFunction` is not bound, i.e. the user forgot to use this function as an event trigger, i.e. it was not used with `AddEvent`
+* Invalid data type for a *write* event, the payload doesn't correspond to the type declared with `AddEventWrite`.
 
 # User component
 
+Our user component uses the terminal to display it's and key hits to trigger the different commands.  The default commands are:
+```
+Press ...
+ [g] to get current counter value
+ [r] to reset counter
+ [i] to set a new counter increment
+ [q] to quit
+```
+
+Since we want to continuously observe user's key hits, the *user* component is derived from `mtsTaskContinuous`.  In the `Run` method, we use the *cisstCommon* functions `cmnKbHit` and `cmnGetChar` to capture the key hits in a non blocking manner.  We need to make sure listening to keyboard hits is not blocking because the `Run` method also calls `ProcessQueuedEvents`.  In general, programmers should make sure computations in the `Run` methods are non blocking. 
+ 
 ## Functions
+
 
 explain not that not all commands in provided need a function in required.  functions in required can be optional.
 
