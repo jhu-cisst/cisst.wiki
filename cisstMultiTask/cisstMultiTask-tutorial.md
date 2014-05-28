@@ -234,7 +234,7 @@ For events, the two possible errors are:
 
 # User component
 
-Our *user* component uses the terminal to display it's and key hits to trigger the different commands.  The default commands are:
+Our *user* component uses the terminal to display it's state and key hits to trigger the different commands.  The default commands are:
 ```
 Press ...
  [g] to get current counter value
