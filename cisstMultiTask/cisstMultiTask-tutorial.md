@@ -344,7 +344,7 @@ In main file:
     // connect the components, task.RequiresInterface -> task.ProvidesInterface
     componentManager->Connect("user", "Counter", "counter", "User");
 
-    // create the components, i.e. find the commands
+    // create the components
     componentManager->CreateAll();
     componentManager->WaitForStateAll(mtsComponentState::READY, 2.0 * cmn_s);
 
