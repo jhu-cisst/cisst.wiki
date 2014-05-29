@@ -278,6 +278,88 @@ In implementation file:
 
 ## Event handlers
 
+Event handlers are similar to commands, i.e. they also encapsulate C++ methods and come in two flavors, *void* and *write*.  One must first declare the methods used to handle the events, most likely `private` or `protected`.
+
+In header file:
+```c++
+    // methods used as event handlers for events coming from counter
+    void OverflowHandler(void);
+    void InvalidIncrementHandler(const std::string & message);
+```
+
+Event handlers must be added to an existing provided interface when the component is being configured:
+```c++
+    // add a void event handler, i.e. handle an event without a
+    // payload.  The method used should have the signature "void
+    // method(void)"
+    interfaceRequired->AddEventHandlerVoid(&user::OverflowHandler, this, "Overflow");
+
+    // add a write event handler, i.e. handle an event with a payload.
+    // The method used should have the signature "void method(const
+    // type & payload)"
+    interfaceRequired->AddEventHandlerWrite(&user::InvalidIncrementHandler, this, "InvalidIncrement");
+```
+
+If the component owns its thread, events will most likely be queued on the required interface.  To make sure the queues don't get filled, one has to process all the queued events.  In the `Run` method:
+```c++
+void user::Run(void)
+{
+    // process the events received
+    ProcessQueuedEvents();
+    // other things to do
+    ...
+}
+```
+
 # Connecting components
 
-add, connect, set state and wait
+Once the two components have been implemented, they need to be connected together using their interfaces.  A required interface can be connected to one and only one provided interface.  On the other hand, it is possible to connect multiple required interfaces to a single provided interface.
+
+When connecting a required interface to a provided interface:
+* The interface names don't have to match
+* Name and types of commands and events must match
+* The provided interface can have more commands and events than the required interface (unused features)
+* Functions and event handlers of a required interface can be tagged as *optional*.  If so, the required interface can still be connected to a provided interface that wouldn't provide said features
+
+To manage all the components, use the `mtsComponentManager` object.  The manager is implemented as a singleton so we need to call the static `mtsComponentManager::GetInstance()` method.  The following steps are:
+* Add the components to the manager
+* Connect the components
+* Create the components; create the component threads and call their `Startup` method
+* Start the components; the `Run` method will be called
+* Kill the components; stop the threads and call the `Cleanup` method
+
+In main file:
+```c++
+    // component manager is a singleton
+    mtsComponentManager * componentManager = mtsComponentManager::GetInstance();
+
+    // create counter and user components
+    counter * counterPointer = new counter("counter", 1.0 * cmn_s);
+    user * userPointer = new user("user");
+
+    // add the components to the component manager
+    componentManager->AddComponent(counterPointer);
+    componentManager->AddComponent(userPointer);
+
+    // connect the components, task.RequiresInterface -> task.ProvidesInterface
+    componentManager->Connect("user", "Counter", "counter", "User");
+
+    // create the components, i.e. find the commands
+    componentManager->CreateAll();
+    componentManager->WaitForStateAll(mtsComponentState::READY, 2.0 * cmn_s);
+
+    // start the periodic Run
+    componentManager->StartAll();
+    componentManager->WaitForStateAll(mtsComponentState::ACTIVE, 2.0 * cmn_s);
+
+    // loop until the user tells us to quit
+    while (!userPointer->Quit) {
+        osaSleep(100.0 * cmn_ms);
+    }
+
+    // cleanup
+    componentManager->KillAll();
+    componentManager->WaitForStateAll(mtsComponentState::FINISHED, 2.0 * cmn_s);
+
+    componentManager->Cleanup();
+```
