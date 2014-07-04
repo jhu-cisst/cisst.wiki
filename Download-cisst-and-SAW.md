@@ -84,7 +84,12 @@ The most useful repositories are:
    git pull origin master
    git submodule update --recursive
    ```
-  
+
+* Update your local copy, if new submodules have been added
+   ```bash
+   git pull origin master
+   git submodule update --init --recursive
+   ```
 ## 2.2. Windows GUI
 
 There are many GUI based tools for git.  You can find a list on http://git-scm.com/downloads/guis.
