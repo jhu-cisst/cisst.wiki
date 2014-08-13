@@ -283,8 +283,8 @@ Notes:
 
 ## Qt
 
-We only support Qt 4, support for Qt 5 is needed.
-Please refer to [http://qt.nokia.com/] for general installation instructions.
+We only support Qt 4and Qt 5.  Qt 5 on Windows can be compiled with OpenGL or ANGLE, make sure you download the OpenGL version.  If you're compiling Qt from scratch make sure you compile it against OpenGL, not ANGLE.
+Please refer to [http://qt.nokia.com/] for general installation and compilation instructions.
 
 ## uDrawGraph
 
