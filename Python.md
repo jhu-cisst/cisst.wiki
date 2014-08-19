@@ -48,13 +48,13 @@ Quickly find the recommended function signature to use
 
 | My data is a ... | I want to ... my container	| Use this function signature |
 | -----------------| ---------------------------| ----------------------------|
-| `vctDynamicContainer<elementType>`|Read|`function(vctDynamicConstContainerRef<elementType>)`|
-| |Read/write|`function(vctDynamicContainerRef<elementType>)`|
-| |Resize|`function(vctDynamicContainer<elementType> &)`|
-|`vctDynamicContainerRef<elementType>`|Read|`function(vctDynamicConstContainerRef<elementType>)`|
-| |Read/write|`function(vctDynamicContainerRef<elementType>)`|
+| `vctDynamicContainer<elementType>`|Read|`f(vctDynamicConstContainerRef<elementType>)`|
+| |Read/write|`f(vctDynamicContainerRef<elementType>)`|
+| |Resize|`f(vctDynamicContainer<elementType> &)`|
+|`vctDynamicContainerRef<elementType>`|Read|`f(vctDynamicConstContainerRef<elementType>)`|
+| |Read/write|`f(vctDynamicContainerRef<elementType>)`|
 | |Resize|Not allowed|
-|`vctDynamicConstContainerRef<elementType>`|Read|`function(vctDynamicConstContainerRef<elementType>)`|
+|`vctDynamicConstContainerRef<elementType>`|Read|`f(vctDynamicConstContainerRef<elementType>)`|
 | |Read/write|Not allowed|
 | |Resize|Not allowed|
 
@@ -188,21 +188,21 @@ In total, there are seven supported function signatures: five for read-only acce
 
 |Access level|Supported function signatures|Allowed cisstVector types|Disallowed cisstVector types|Allowed NumPy types|Disallowed NumPy types|
 |---|---|---|---|---|---|
-|Read-only access|`f(vctDynamicConstContainerRef<elementType>)`|1, 2, 3|None|4, 5|None|
+|Read-only access|**`f(vctDynamicConstContainerRef<elementType>)`**|1, 2, 3|None|4, 5|None|
 | |`f(const vctDynamicConstContainerRef<elementType> &)`|1, 2, 3|None|4, 5|None|
 | |`f(const vctDynamicContainerRef<elementType> &)`|2, 3|1|4, 5|None|
 | |`f(vctDynamicContainer<elementType>)`|3|1, 2|4, 5|None|
 | |`f(const vctDynamicContainer<elementType> &)`|3|1, 2|4, 5|None|
-|Write access (no resizing)|`f(vctDynamicContainerRef<elementType>)`|2, 3|1|5|4|
-|Resize|`f(vctDynamicContainer<elementType> &)`|3|1, 2|5’|4, 5|
+|Write access (no resizing)|**`f(vctDynamicContainerRef<elementType>)`**|2, 3|1|5|4|
+|Resize|**`f(vctDynamicContainer<elementType> &)`**|3|1, 2|5’|4, 5|
 
 Keys:
- * 1  vctDynamicConstContainerRef<elementType>
- * 2  vctDynamicContainerRef<elementType>
- * 3  vctDynamicContainer<elementType>
- * 4  Non-writable NumPy array
- * 5  Writable NumPy array
- * 5’  Writable NumPy array that owns it data and has no references on it
+ * 1: `vctDynamicConstContainerRef<elementType>`
+ * 2: `vctDynamicContainerRef<elementType>`
+ * 3: `vctDynamicContainer<elementType>`
+ * 4: Non-writable NumPy array
+ * 5: Writable NumPy array
+ * 5’: Writable NumPy array that owns it data and has no references on it
 
 ### Note: Function signatures that are not supported
 
