@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Configuring *cisst* for Python](#configuring-cisst-for-python)
+- [Using the *cisst* Python wrappers](#using-the-cisst-python-wrappers)
+- [*cisstVector* typemaps](#cisstvector-typemaps)
+  - [Who needs to read this section?](#who-needs-to-read-this-section)
+  - [Quick reference](#quick-reference)
+  - [The three recommended function/method signatures](#the-three-recommended-functionmethod-signatures)
+    - [Functions that have read-only access to the container](#functions-that-have-read-only-access-to-the-container)
+      - [Example](#example)
+    - [Functions that can read and write to the container (but not resize)](#functions-that-can-read-and-write-to-the-container-but-not-resize)
+      - [Example](#example-1)
+    - [Functions that can resize the container](#functions-that-can-resize-the-container)
+      - [Example](#example-2)
+  - [Conversions between container types](#conversions-between-container-types)
+  - [Additional function signatures](#additional-function-signatures)
+  - [Summary](#summary)
+    - [Note: Function signatures that are not supported](#note-function-signatures-that-are-not-supported)
+    - [Note: Safety checks performed by typemaps](#note-safety-checks-performed-by-typemaps)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Configuring *cisst* for Python
 
 To use the *cisst/SAW* Python wrappers, you will need both SWIG and Python installed.  If you plan to use the *cisstVector* data types as well you will need numpy.
