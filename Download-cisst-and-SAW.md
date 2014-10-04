@@ -106,7 +106,7 @@ Working with submodules can be a bit tricky.   When you are working within a met
  * Add each modified submodule, i.e. `git add <modified-module>`
  * Commit and push the meta project to reflect that the meta project now relies on a new version of the submodule(s)
 
-If you omit the last two step, the meta project will assume you don't want to use the updated submodules.
+If you omit the last two steps, the meta project will assume you don't want to use the updated submodules.
 
 For a single submodule to update:
 ```bash
