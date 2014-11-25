@@ -382,3 +382,25 @@ After:
 #import "libid:80cc9f66-e7d8-4ddd-85b6-d9e6cd0e93e2" version("9.0") lcid("0") raw_interfaces_only named_guids
 #endif
 ```
+
+# FAQ
+
+This is a collection of known issues (e.g., compiler or linker errors) with solutions to fix the problems.
+  
+## Windows
+
+> cisstNetlibGCC.lib(_chkstk.o) : error LNK2026: module unsafe for SAFESEH image.
+
+This `LNK2026 - SAFESEH image` link error occurs because of the optional compiler/linker security feature in MSVS.  If you don't need this increased security feature, you can disable `SAFESEH` option as follows:
+ * Open project property pages of your project
+ * Go to Linker > Advanced, and set `Image Has Safe Exception Handlers` to `No (/SAFESEH:NO)`.
+
+Using CMake:
+
+    if (WIN32)
+        SET (CMAKE_EXE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} /SAFESEH:NO")
+        SET (CMAKE_SHARED_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} /SAFESEH:NO")
+        SET (CMAKE_MODULE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} /SAFESEH:NO")
+    endif (WIN32)
+
+This feature does not apply to x64.  For more information, refer to [this](http://msdn.microsoft.com/en-us/library/9a89h429.aspx).
