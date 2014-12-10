@@ -11,6 +11,7 @@ All software is available under an open source license, which can be found [here
 * [cisst libraries and SAW components](/jhu-cisst/cisst/wiki/cisst-libraries-and-SAW-components)
 * [Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW)
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake)
+* Continuous builds on [travis-ci.org](https://travis-ci.org/jhu-cisst/cisst)
 
 ## Contact
 
