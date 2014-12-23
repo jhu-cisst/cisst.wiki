@@ -36,13 +36,13 @@ The SAW package currently contains the following implemented components:
 |sawCANBus|Generic Controller Area Network (CAN) bus interfaces|
 |sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|
 |sawCMUSphinx4|Interface to Sphinx4 speech recognition package|
-|sawControllers|Various control components, including PD (with gravity comp.), PID, teleoperation|
+|[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|
 |sawDataPlayer|Application to replay recorded multi-media data|
 |sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|
 |sawIntuitiveDaVinci|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|
-|sawKeyboard|Keyboard interface (generate commands or events from key presses)|
+|[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|
 |sawLoPoMoCo|Interface to JHU custom Low Power Motor Controller board|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation) |
 |sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|
@@ -56,7 +56,7 @@ The SAW package currently contains the following implemented components:
 |sawRobotIO1394|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|
 |sawSartoriusScale|Interface to high-precision scale|
 |sawSensablePhantom|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|
-|sawTextToSpeech|Component to convert text to speech output (Windows, Linux, Mac)|
+|[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|
 |sawTrajectories|Various trajectory planners and generators (no hardware dependency)|
 
 # cisst libraries description
