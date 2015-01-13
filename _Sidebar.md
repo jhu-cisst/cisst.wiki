@@ -2,7 +2,7 @@
 * [Libraries & components](/jhu-cisst/cisst/wiki/cisst-libraries-and-SAW-components)
 * [Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW)
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake) ([FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ))
-* [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/)
+* [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/html)
 * cisstCommon
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
  * [Data generator](/jhu-cisst/cisst/wiki/cisstCommon-Data-Generator)
