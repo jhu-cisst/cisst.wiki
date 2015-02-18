@@ -12,7 +12,7 @@ All software is available under an open source license, which can be found [here
 * [Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW)
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake)
 * [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/html) (for cisst and main SAW components, Doxygen generated)
-* Continuous builds on [travis-ci.org](https://travis-ci.org/jhu-cisst/cisst)
+* Continuous builds on [travis-ci.org](https://travis-ci.org/jhu-cisst/cisst) ![Build status](https://travis-ci.org/jhu-cisst/cisst.svg?branch=devel)
 
 ## Contact
 
