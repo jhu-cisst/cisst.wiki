@@ -4,7 +4,11 @@
 
 - [1. Compiling cisst and SAW](#1-compiling-cisst-and-saw)
   - [1.1. External packages](#11-external-packages)
-  - [1.2. *cisst* Options](#12-cisst-options)
+  - [1.2. *cisst* CMake Options](#12-cisst-cmake-options)
+  - [1.3. Building using catkin build tools for ROS](#13-building-using-catkin-build-tools-for-ros)
+    - [Initializing your catkin workspace to work with catkin tools](#initializing-your-catkin-workspace-to-work-with-catkin-tools)
+    - [Get the sources](#get-the-sources)
+    - [Configure and build](#configure-and-build)
 - [2. Using cisst and saw](#2-using-cisst-and-saw)
   - [2.1. Compiling against the cisst libraries](#21-compiling-against-the-cisst-libraries)
   - [2.2. CMakeLists.txt examples](#22-cmakeliststxt-examples)
