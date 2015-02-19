@@ -20,7 +20,7 @@ We have a mailing list for any question related to the *cisst* package. You need
 The mailing list is:
   erc-cisst-devel@lists.johnshopkins.edu
 
-For Johns Hopkins users, see how to subscribe in the [Mailing lists help](https://lists.johnshopkins.edu/sympa/help) at Johns Hopkins .  All other users can subscribe by sending an email to sympa@lists.johnshopkins.edu containing the command `SUBSCRIBE erc-cisst-devel <your-first-name> <your-last-name>` (you can also send the command `HELP` to get more information).
+For Johns Hopkins users, see how to subscribe in the [Mailing lists help](https://lists.johnshopkins.edu/sympa/help) at Johns Hopkins.  All other users can subscribe by sending an email to sympa@lists.johnshopkins.edu containing the command `SUBSCRIBE erc-cisst-devel <your-first-name> <your-last-name>` (you can also send the command `HELP` to get more information).
 
 ## Acknowledgments
 
