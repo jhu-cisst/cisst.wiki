@@ -5,7 +5,6 @@
 - [1. Compiling cisst and SAW](#1-compiling-cisst-and-saw)
   - [1.1. External packages](#11-external-packages)
   - [1.2. *cisst* Options](#12-cisst-options)
-  - [](#)
 - [2. Using cisst and saw](#2-using-cisst-and-saw)
   - [2.1. Compiling against the cisst libraries](#21-compiling-against-the-cisst-libraries)
   - [2.2. CMakeLists.txt examples](#22-cmakeliststxt-examples)
@@ -14,7 +13,6 @@
     - [More examples](#more-examples)
   - [2.3. Compiling against the saw components](#23-compiling-against-the-saw-components)
   - [2.4. Edit CMakeLists.txt with Emacs](#24-edit-cmakeliststxt-with-emacs)
-  - [](#-1)
 - [3. Running *cisst* and *SAW* programs](#3-running-cisst-and-saw-programs)
   - [3.1. Environment variables](#31-environment-variables)
   - [3.2. Available tools](#32-available-tools)
@@ -25,7 +23,7 @@
 
 # 1. Compiling cisst and SAW
 
-The *cisst* libraries and *SAW* components use CMake for their build process, please check www.cmake.org.  CMake is already available on most Linux distributions and can be installed using !MacPort on Mac OS.  A binary installer for Windows is available on CMake’s web site.
+The *cisst* libraries and *SAW* components use CMake for their build process, please check www.cmake.org.  CMake is already available on most Linux distributions and can be installed using MacPort or Brew on Mac OS.  A binary installer for Windows is available on CMake’s web site.
 
 If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the root of the source tree, i.e. at the same level as directories `cisst` and `saw`.  This is the source directory CMake will need to start configuring cisst.   CMake configures your build in multiple passes as some settings will change based on user preferences.  Since the cisst libraries and saw components rely on numerous external libraries and device drivers, it is important to figure out what you really need.  Trying to compile everything can be a very tedious task because you might have to download and install many external packages.  Here are some important external packages and options.
 
@@ -43,7 +41,7 @@ If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the r
 
 * **CppUnit**: we use CppUnit for our unit tests.  If you want to run these tests, you will have to set `CISST_BUILD_TESTS` to `ON`.  On Linux you should use your package manager to install CppUnit.  On Mac OS, MacPort provides a package.  On Windows, you will need to download the source files and compile (http://sourceforge.net/apps/mediawiki/cppunit).  Compiling CppUnit on Windows is fairly easy as this library doesn’t have any external dependency and comes with a Visual Studio “solution”.  See also the cisst [wiki:DownloadAndInstallationFAQ#CppUnit install FAQ] and how to [wiki:RunningTestSuite run the tests].
 
-## 1.2. *cisst* Options
+## 1.2. *cisst* CMake Options
 
 Once you have decided which external packages to use and configured CMake, you will have to decide which parts of the cisst/saw code you want to compile:
 
@@ -61,7 +59,48 @@ Once you have decided which external packages to use and configured CMake, you w
 
 * `SAW_BUILD_<component_name>` options control which SAW component should be built.  Most components have their own external dependencies (e.g. vendor’s SDK).
 
-----
+## 1.3. Building using catkin build tools for ROS
+
+If you are using a computer with catkin/ROS installed, you can compile most of the cisst libraries and SAW components using the [catkin build tools](http://catkin-tools.readthedocs.org/en/latest/index.html) (please note that this process works with `catkin build`, not `catkin_make`).  
+
+### Initializing your catkin workspace to work with catkin tools
+
+Assuming you have already installed ROS and you're using Ubuntu, you can install the catkin build tools using:
+```bash
+sudo apt-get install python-catkin-tools
+```
+
+To make sure your path includes the ROS directories:
+```bash
+source /opt/ros/indigo/setup.sh
+```
+
+Then you should be able to create your catkin workspace.  Please note that existing workspaces used in combination with `catkin_make` are not compatible with the catkin build tools.
+
+```bash
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws
+catkin init
+```
+
+### Get the sources
+
+```bash
+cd ~/catkin_ws/src
+git clone https://github.com/jhu-cisst/cisst-saw --recursive
+```
+
+### Configure and build
+
+We recommend to compile the Fortran version.  In case you don't have a Fortran compiler, you will need to install it:
+```bash
+sudo apt-get install gfortran
+```
+
+```bash
+cd ~/catkin_ws
+catkin build
+```
 
 # 2. Using cisst and saw
 
@@ -169,7 +208,6 @@ CMake mode is available for Emacs:
  - Download: http://www.cmake.org/CMakeDocs/cmake-mode.el
  - Documentation: http://www.cmake.org/Wiki/CMake_Editors_Support
 
------
 
 # 3. Running *cisst* and *SAW* programs
 
