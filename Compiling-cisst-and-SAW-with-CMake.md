@@ -101,9 +101,40 @@ We recommend to compile the Fortran version.  In case you don't have a Fortran c
 sudo apt-get install gfortran
 ```
 
+For (significantly) better performances, you should compile your code in CMake Release mode.  Using the catkin build tools, this can be done using profiles.  To create a release profile, use the following sequence of commands:
 ```bash
+# make sure we are in the right place
 cd ~/catkin_ws
+# make sure you have the proper ROS environment variables
+source /opt/ros/hydro/setup.sh
+# create a profile named debug with _debug extension
+catkin config --profile release -x _release
+# switch to newly created debug profile
+catkin profile set release
+# set default CMake build type
+catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
+# build
 catkin build
+# set environment variables - MAKE SURE YOU SOURCE THE RIGHT FILE (debug vs. release)
+source devel_release/setup.sh
+```
+
+To create another profile (e.g. debug), the safest way is to '''open a new shell''' without any environment variables specific to the current profile and then:
+```bash
+# make sure we are in the right place
+cd ~/catkin_ws
+# make sure you have the proper ROS environment variables
+source /opt/ros/hydro/setup.sh
+# create a profile named debug with _debug extension
+catkin config --profile debug -x _debug
+# switch to newly created debug profile
+catkin profile set debug
+# set default CMake build type
+catkin config --cmake-args -DCMAKE_BUILD_TYPE=Debug
+# build
+catkin build
+# set environment variables
+source devel_debug/setup.sh
 ```
 
 # 2. Using cisst and saw
