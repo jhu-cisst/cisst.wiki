@@ -76,7 +76,7 @@ sudo apt-get install python-catkin-tools
 
 To make sure your path includes the ROS directories:
 ```bash
-source /opt/ros/indigo/setup.sh
+source /opt/ros/indigo/setup.bash
 ```
 
 Then you should be able to create your catkin workspace.  Please note that existing workspaces used in combination with `catkin_make` are not compatible with the catkin build tools.
@@ -106,7 +106,7 @@ For (significantly) better performances, you should compile your code in CMake R
 # make sure we are in the right place
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
-source /opt/ros/hydro/setup.sh
+source /opt/ros/hydro/setup.bash
 # create a profile named debug with _debug extension
 catkin config --profile release -x _release
 # switch to newly created debug profile
@@ -116,7 +116,7 @@ catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 # build
 catkin build
 # set environment variables - MAKE SURE YOU SOURCE THE RIGHT FILE (debug vs. release)
-source devel_release/setup.sh
+source devel_release/setup.bash
 ```
 
 To create another profile (e.g. debug), the safest way is to '''open a new shell''' without any environment variables specific to the current profile and then:
@@ -124,7 +124,7 @@ To create another profile (e.g. debug), the safest way is to '''open a new shell
 # make sure we are in the right place
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
-source /opt/ros/hydro/setup.sh
+source /opt/ros/hydro/setup.bash
 # create a profile named debug with _debug extension
 catkin config --profile debug -x _debug
 # switch to newly created debug profile
@@ -134,7 +134,7 @@ catkin config --cmake-args -DCMAKE_BUILD_TYPE=Debug
 # build
 catkin build
 # set environment variables
-source devel_debug/setup.sh
+source devel_debug/setup.bash
 ```
 
 # 2. Using cisst and saw
