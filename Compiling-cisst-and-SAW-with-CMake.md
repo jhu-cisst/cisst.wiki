@@ -43,7 +43,7 @@ If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the r
 
 * **XML**: cisst provides an XML wrapper which can rely on either QtXML or LibXml2.  LibXml2 is preferred since it supports reads and writes and doesn’t require a QApplication.  You can use the variable `CISST_XML_LIB` to determine which underlying library to use (QtXML or LibXml2).  On Linux, you should use your package manager to install either one.  On MacOS, MacPort provides both packages.  On Windows, QtXML comes with the Qt binary distribution, LibXml2 is a bit harder to find and compile as it has many external dependencies  (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#xml)).
 
-* **CppUnit**: we use CppUnit for our unit tests.  If you want to run these tests, you will have to set `CISST_BUILD_TESTS` to `ON`.  On Linux you should use your package manager to install CppUnit.  On Mac OS, MacPort provides a package.  On Windows, you will need to download the source files and compile (http://sourceforge.net/apps/mediawiki/cppunit).  Compiling CppUnit on Windows is fairly easy as this library doesn’t have any external dependency and comes with a Visual Studio “solution”.  See also the cisst [wiki:DownloadAndInstallationFAQ#CppUnit install FAQ] and how to [wiki:RunningTestSuite run the tests].
+* **CppUnit**: we use CppUnit for our unit tests.  If you want to run these tests, you will have to set `CISST_BUILD_TESTS` to `ON`.  On Linux you should use your package manager to install CppUnit.  On Mac OS, MacPort provides a package.  On Windows, you will need to download the source files and compile (http://sourceforge.net/apps/mediawiki/cppunit).  Compiling CppUnit on Windows is fairly easy as this library doesn’t have any external dependency and comes with a Visual Studio “solution”.  See also the cisst [install FAQ](wiki/DownloadAndInstallationFAQ#CppUnit) and how to [run the tests](wiki/RunningTestSuite).
 
 ## 1.2. *cisst* CMake Options
 
@@ -52,8 +52,8 @@ Once you have decided which external packages to use and configured CMake, you w
 * You can turn `ON`/`OFF` each library using `CISST_BUILD_<library_name>`
 
 * Some cisst libraries introduce more optional external dependencies.  These can be turned `ON/OFF` using CMake advanced options (e.g. `CISST_MTS_HAS_ICE`, `CISST_SVL_HAS_<…>`).
- * `cisstMultiTask` uses ZeroC ICE (see also [wiki:DownloadAndInstallationFAQ#ICE install FAQ]).
- * `cisstStereovision` has multiple external dependencies, see [wiki:SVLTutorial02222011 cisstStereoVision tutorial] 
+ * `cisstMultiTask` optionally uses ZeroC ICE (see also [ICE install FAQ]([wiki/DownloadAndInstallationFAQ#ice)).
+ * `cisstStereovision` has multiple external dependencies, see [cisstStereoVision tutorial](wiki/cisstStereoVision-tutorial-) 
 
 * All examples can be turned `ON/OFF` using `CISST_BUILD_EXAMPLES`.  If `CISST_BUILD_EXAMPLES` is turned `ON`, you can use the CMake advanced options to select which examples should be compiled, library-by-library.  If examples are available for a given library, the option will be `CISST_BUILD_<library-name>_EXAMPLES`.
 
