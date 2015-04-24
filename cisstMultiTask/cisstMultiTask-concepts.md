@@ -31,7 +31,7 @@
   - [6.2 User state tables](#62-user-state-tables)
   - [6.3 Automatic advance](#63-automatic-advance)
 - [7  Connecting component interfaces](#7--connecting-component-interfaces)
-  - [7.1 ExecIn / ExecOut interfaces](#71-execin-/-execout-interfaces)
+  - [7.1 ExecIn / ExecOut interfaces](#71-execin--execout-interfaces)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
