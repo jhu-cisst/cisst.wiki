@@ -77,7 +77,7 @@ All components can have multiple ''output interfaces'' (`mtsInterfaceOutput`).  
 
 All components can have multiple ''input interfaces'' (`mtsInterfaceOutput`).  An input interface is used to accept data, such as a video image.  It is created and added to component using `AddInterfaceInput("name")`.
 
-For further details, see the [wiki:cisstStereoVisionTutorial cisstStereoVision Tutorial].
+For further details, see the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial ].
 
 ## 1.5  Technical concepts
 
@@ -109,7 +109,7 @@ As mentioned in the introduction, cisstMultiTask provides different base compone
     * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g., the `Run` method is called every 100 milliseconds).  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, Xenomai, QNX, ...).
     * `mtsTaskFromSignal`: base class for a task that should run only upon receipt of a command.  This task is appropriate for event based applications -- the `Run` method gets called only when a command is queued.
     * `mtsTaskFromCallback`: base class for a task using an external trigger to start any computation.  The `Run` method is used as a callback attached to an external library, driver, ...
- * `svlFilterBase`: this class is defined in the [wiki:cisstStereoVisionTutorial cisstStereoVision (SVL) library]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial] for further details.
+ * `svlFilterBase`: this class is defined in the (cisstStereoVision (SVL) library)[cisstStereoVision-tutorial]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial] for further details.
 
 All tasks derived from `mtsTask` must define the following methods which are pure virtual in the base type:
  * `void Startup(void)`: Initialization that will be executed after the thread is started but only once.
