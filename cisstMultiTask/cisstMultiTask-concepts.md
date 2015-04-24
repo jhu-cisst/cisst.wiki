@@ -51,7 +51,7 @@ A cisstMultiTask component can include "provided interfaces", "required interfac
 
 The above figure shows a hypothetical deployment of components for visual servo control of a robot.  A video stream (bottom) captures stereo images; it includes a Find Target filter that locates the target for visual servoing.  The coordinates of this target are made available to the Visual Servo control component (a periodic task) via a provided interface.  The Visual Servo component also relies on (has a Required interface for) a lower-level Joint Servo controller.  The App component provides the overall application control (e.g., turning visual servo on/off) and can overlay information on the video output by invoking commands in the Provided interface of the Overlay filter.
 
-An important point to consider is how to achieve "plug & play" capabilities within the system.  For example, it is desirable for this application to work for any robot that can provide a low-level Joint Servo controller.  This requires some standardization -- in the cisst library, we have chosen to standardize at the command level; specifically, by standardizing the name of a command (a string) and its payload (a data type).  For example, the command to retrieve the joint positions should be named "!GetPositionJoint" and it should return the joint positions in an instance of the `prmPositionJointGet` class (see cisstParameterTypes library).  The cisst library does not enforce this standard, however, so users can create components with any command names and data types, but will lose the benefits of "plug & play".
+An important point to consider is how to achieve "plug & play" capabilities within the system.  For example, it is desirable for this application to work for any robot that can provide a low-level Joint Servo controller.  This requires some standardization -- in the cisst library, we have chosen to standardize at the command level; specifically, by standardizing the name of a command (a string) and its payload (a data type).  For example, the command to retrieve the joint positions should be named "GetPositionJoint" and it should return the joint positions in an instance of the `prmPositionJointGet` class (see cisstParameterTypes library).  The cisst library does not enforce this standard, however, so users can create components with any command names and data types, but will lose the benefits of "plug & play".
 
 ## 1.3  Provided and Required Interfaces
 
@@ -77,7 +77,7 @@ All components can have multiple ''output interfaces'' (`mtsInterfaceOutput`).  
 
 All components can have multiple ''input interfaces'' (`mtsInterfaceOutput`).  An input interface is used to accept data, such as a video image.  It is created and added to component using `AddInterfaceInput("name")`.
 
-For further details, see the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial ].
+For further details, see the [cisstStereoVision Tutorial](cisstStereoVision-tutorial).
 
 ## 1.5  Technical concepts
 
@@ -89,7 +89,7 @@ When the two interfaces get connected, the "client" required functions get bound
 
 To allow some communication from the "server"'s provided interface to the "client"'s required interface, cisstMultiTask supports events.  Each required interface can contain a list of events to observe and for each observed event must provide an event handler or an event receiver.
 
-In this introduction, we used the terms "client" and "server".  These terms can be used to illustrate a single connection between "componentA::!InterfaceRequired" and "componentB::!InterfaceProvided".  Since cisstMultiTask allows any component to have both required and provided interfaces, the reader should know that a component can be either "client" or "server" depending on which interface is being used.
+In this introduction, we used the terms "client" and "server".  These terms can be used to illustrate a single connection between "componentA::InterfaceRequired" and "componentB::InterfaceProvided".  Since cisstMultiTask allows any component to have both required and provided interfaces, the reader should know that a component can be either "client" or "server" depending on which interface is being used.
 
 The main classes of the cisstMultiTask library are:
  * Component: `mtsComponent`, `mtsTask`, `mtsTaskContinuous`, `mtsTaskFromSignal`, `mtsTaskFromCallback`, `mtsTaskPeriodic`, ...
@@ -109,7 +109,7 @@ As mentioned in the introduction, cisstMultiTask provides different base compone
     * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g., the `Run` method is called every 100 milliseconds).  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, Xenomai, QNX, ...).
     * `mtsTaskFromSignal`: base class for a task that should run only upon receipt of a command.  This task is appropriate for event based applications -- the `Run` method gets called only when a command is queued.
     * `mtsTaskFromCallback`: base class for a task using an external trigger to start any computation.  The `Run` method is used as a callback attached to an external library, driver, ...
- * `svlFilterBase`: this class is defined in the (cisstStereoVision (SVL) library)[cisstStereoVision-tutorial]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial] for further details.
+ * `svlFilterBase`: this class is defined in the [cisstStereoVision (SVL) library](cisstStereoVision-tutorial); it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the [cisstStereoVision Tutorial](cisstStereoVision-tutorial) for further details.
 
 All tasks derived from `mtsTask` must define the following methods which are pure virtual in the base type:
  * `void Startup(void)`: Initialization that will be executed after the thread is started but only once.
