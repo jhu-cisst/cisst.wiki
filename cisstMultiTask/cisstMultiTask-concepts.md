@@ -31,18 +31,19 @@
   - [6.2 User state tables](#62-user-state-tables)
   - [6.3 Automatic advance](#63-automatic-advance)
 - [7  Connecting component interfaces](#7--connecting-component-interfaces)
+  - [7.1 ExecIn / ExecOut interfaces](#71-execin-/-execout-interfaces)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # 1 Introduction
 
-This is an introduction to the features of cisstMultiTask, which provides the component-based framework for the cisst package. It replaces the outdated [cisstMultiTask Quick Start](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/current/doc/latex/multiTask-quickstart.pdf).  The code and examples are available as part of the cisst SVN repository https://svn.lcsr.jhu.edu/cisst/trunk.   The library headers are in `cisst/cisstMultiTask` and the code can be found in `cisst/cisstMultiTask/code`.   Examples can be found on `cisst/cisstMultiTask/examples` and unit tests are in `cisst/cisstMultiTask/tests`.  To compile your own code, remember to include `cisstMultiTask.h` (which includes all public header files) or the required set of individual files (e.g., `cisstMultiTask/mtsXXXX.h`). Per convention, all the symbols starting with `mts` are defined in cisstMultiTask. Symbols prefixed with `cmn`, `osa` and `vct` come from cisstCommon, cisstOSAbstraction and cisstVector, respectively.
+This is an introduction to the features of cisstMultiTask, which provides the component-based framework for the cisst package. It replaces the outdated [cisstMultiTask Quick Start](http://unittest.lcsr.jhu.edu/cisst/downloads/cisst/current/doc/latex/multiTask-quickstart.pdf).  The code and examples are available as part of the cisst repository http://github.com/jhu-cisst/cisst.   The library headers are in `cisst/cisstMultiTask` and the code can be found in `cisst/cisstMultiTask/code`.   Examples can be found on `cisst/cisstMultiTask/examples` and unit tests are in `cisst/cisstMultiTask/tests`.  To compile your own code, remember to include `cisstMultiTask.h` (which includes all public header files) or the required set of individual files (e.g., `cisstMultiTask/mtsXXXX.h`). Per convention, all the symbols starting with `mts` are defined in cisstMultiTask. Symbols prefixed with `cmn`, `osa` and `vct` come from cisstCommon, cisstOSAbstraction and cisstVector, respectively.
 
 ## 1.1 Component Model
 
 ![cisstMultiTask component](cisstMultiTask/mtsComponent.png)
 
-A cisstMultiTask component can include "provided interfaces", "required interfaces", "input interfaces", and "output interfaces".    The base component class `mtsComponent` provides all the base implementation to add interfaces but doesn't manage any thread nor thread safety mechanism.  If a thread is needed for a given component, this component should be derived from one of `mtsTask` derived class (`mtsTaskContinuous`, `mtsTaskPeriodic`, `mtsTaskFromSignal`, `mtsTaskFromCallback`, ...).  Libraries based on cisstMultiTask can also define their own base component type (e.g. cisstStereovision filters are components derived from `svlFilterBase`).  Internally, a component may contain "state tables" to manage important component data.  The component may have a state associated with it (e.g., initialized, paused, started).  Note that every component contains at least one "provided interface" -- this is an internal interface that is connected to the "component manager".
+A cisstMultiTask component can include "provided interfaces", "required interfaces", "input interfaces", and "output interfaces".    The base component class `mtsComponent` provides all the base implementation to add interfaces but doesn't manage any thread nor thread safety mechanism.  If a thread is needed for a given component, this component should be derived from one of the `mtsTask` derived classes (`mtsTaskContinuous`, `mtsTaskPeriodic`, `mtsTaskFromSignal`, `mtsTaskFromCallback`, ...).  Libraries based on cisstMultiTask can also define their own base component type (e.g. cisstStereoVision filters are components derived from `svlFilterBase`).  Internally, a component may contain "state tables" to manage important component data.  The component may have a state associated with it (e.g., initialized, paused, started).  Note that every component contains at least two provided interface: (1) an internal interface that is connected to the "component manager", and (2) an `ExecOut` interface that can be used to provide the execution thread to other components.
 
 ## 1.2 Components In Use
 
@@ -101,14 +102,14 @@ The main classes of the cisstMultiTask library are:
 
 # 2  Components and tasks
 
-As mentioned in the introduction, cisstMultiTask provides different base components are provided and can be used as a base class depending on the user's application:
+As mentioned in the introduction, cisstMultiTask provides different base components that can be used as a base class depending on the user's application:
  * `mtsComponent`: this is the base class of all components.  It provides all the mechanisms to create interfaces but doesn't handle any threading.  It doesn't own a thread nor use thread-safe mechanisms by default.
- * `mtsTask`: this class is not intended to be used directly.  It assumes a thread will be used for all derived components and adds mechanisms to ensure thread safety when using commands to communicate between components
-    * `mtsTaskContinuous`: base class for a task running as fast as possible.  It defines a pure virtual method called `Run` which will be called over and over, as fast as possible
-    * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g. should wake up every 100 milliseconds).  It defines a pure virtual method called `Run` which will be called when needed to maintain the periodicity.  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, QNX, ...).
+ * `mtsTask`: this class is not intended to be used directly.  It assumes a thread will be used for all derived components and adds mechanisms to ensure thread safety when using commands to communicate between components. It defines a pure virtual `Run` method.
+    * `mtsTaskContinuous`: base class for a task running as fast as possible; i.e., the `Run` method will be called over and over, as fast as possible.
+    * `mtsTaskPeriodic`: base class for a task running at a given periodicity (e.g., the `Run` method is called every 100 milliseconds).  The jitter (variation between actual and desired period) depends on the operating system.  Best performances are achieved using a real time operating system (Linux RTAI, Xenomai, QNX, ...).
     * `mtsTaskFromSignal`: base class for a task that should run only upon receipt of a command.  This task is appropriate for event based applications -- the `Run` method gets called only when a command is queued.
     * `mtsTaskFromCallback`: base class for a task using an external trigger to start any computation.  The `Run` method is used as a callback attached to an external library, driver, ...
- * `svlFilterBase`: this class is defined in the [wiki:cisstStereoVisionTutorial cisstStereoVision (SVL) library]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the [wiki:cisstStereoVisionTutorial cisstStereoVision Tutorial] for further details.
+ * `svlFilterBase`: this class is defined in the [wiki:cisstStereoVisionTutorial cisstStereoVision (SVL) library]; it is the base class for all SVL filters. It does not contain a thread, but is intended to be added to an SVL "stream" that is managed by the `svlStreamManager` component.  The `svlStreamManager` provides the execution thread (or thread pool).  See the (cisstStereoVision Tutorial)[cisstStereoVision-tutorial] for further details.
 
 All tasks derived from `mtsTask` must define the following methods which are pure virtual in the base type:
  * `void Startup(void)`: Initialization that will be executed after the thread is started but only once.
@@ -133,7 +134,7 @@ Both methods return the number of commands/events dequeued.
 
 ## 3.1  Provided interfaces
 
-Provided interfaces can be added to any existing component using the method `mtsComponent::AddInterfaceProvided`.  The result of `AddInterfaceProvided` is a pointer on the newly create interface.  It is the caller's responsability to verify that it is a valid pointer (the most likely cause of error is an attempt to create to interfaces with the same name).
+Provided interfaces can be added to any existing component using the method `mtsComponent::AddInterfaceProvided`.  The result of `AddInterfaceProvided` is a pointer on the newly create interface.  It is the caller's responsibility to verify that it is a valid pointer (the most likely cause of error is an attempt to create to interfaces with the same name).
 ```c++
 // in the scope of a component
 mtsInterfaceProvided * provided = AddInterfaceProvided("interfaceName");
@@ -495,3 +496,7 @@ Users can have a tighter control on the timestamping and advance steps by turnin
 # 7  Connecting component interfaces
 
 Once all the components are defined, it is necessary to connect them. Each component can have multiple provided interfaces. Reciprocally, a component may have multiple required interfaces, i.e. a component “user” can connect to multiple provided interfaces provided by one or more “resource” component. For each interface provided by a resource, a user task must define a required interface. To manage the components and their connections, use the cisstMultiTask class `mtsComponentManager`.
+
+# 7.1 ExecIn / ExecOut interfaces
+
+Every component is created with an `ExecOut` provided interface and an `ExecIn` required interface. These can be used to share a thread between multiple components. To accomplish this, it is necessary to connect the `ExecOut` interface of the first component to the `ExecIn` interface of the second component, before calling `mtsComponent::Create` for the second component. If `mtsComponent::Create` is called before the `ExecIn` interface is connected, the `ExecIn` interface is removed and a new thread is created for the component.
