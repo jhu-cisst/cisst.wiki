@@ -107,9 +107,9 @@ For (significantly) better performances, you should compile your code in CMake R
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
 source /opt/ros/hydro/setup.bash
-# create a profile named debug with _debug extension
+# create a profile named debug with _release extension
 catkin config --profile release -x _release
-# switch to newly created debug profile
+# switch to newly created release profile
 catkin profile set release
 # set default CMake build type
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
