@@ -5,7 +5,7 @@
 * [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/html)
 * cisstCommon
  * [FAQ](/jhu-cisst/cisst/wiki/cisstCommon-FAQ)
- * [Data generator](/jhu-cisst/cisst/wiki/cisstCommon-Data-Generator)
+ * [Data generator](/jhu-cisst/cisst/wiki/cisstCommon-Data-Generator) CisstDataGenerator
 * cisstVector
  * [Tutorial](/jhu-cisst/cisst/wiki/cisstVector-tutorial)
  * [Quick sheet (pdf)](/jhu-cisst/cisst/wiki/cisstVector/vector-quicksheet.pdf)
