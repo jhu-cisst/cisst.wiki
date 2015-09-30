@@ -67,6 +67,12 @@ Once you have decided which external packages to use and configured CMake, you w
 
 If you are using a computer with catkin/ROS installed, you can compile most of the cisst libraries and SAW components using the [catkin build tools](http://catkin-tools.readthedocs.org/en/latest/index.html) (please note that this process works with `catkin build`, not `catkin_make`).  
 
+### Install ROS
+
+Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order.  We recommend the following releases:
+* Ubuntu 12.04: Hydro, http://wiki.ros.org/hydro/Installation/Ubuntu
+* Ubuntu 14.04: Indigo, http://wiki.ros.org/indigo/Installation/Ubuntu (though Jade seems to work as well) 
+
 ### Initializing your catkin workspace to work with catkin tools
 
 Assuming you have already installed ROS and you're using Ubuntu, you can install the catkin build tools using:
