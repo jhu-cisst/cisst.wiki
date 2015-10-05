@@ -69,9 +69,11 @@ If you are using a computer with catkin/ROS installed, you can compile most of t
 
 ### Install ROS
 
-Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order.  We recommend the following releases:
+Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order (Hydro, Indigo, Jade...).  We recommend the following releases:
 * Ubuntu 12.04: Hydro, http://wiki.ros.org/hydro/Installation/Ubuntu
 * Ubuntu 14.04: Indigo, http://wiki.ros.org/indigo/Installation/Ubuntu (though Jade seems to work as well) 
+
+In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
 
 ### Initializing your catkin workspace to work with catkin tools
 
@@ -82,7 +84,7 @@ sudo apt-get install python-catkin-tools
 
 To make sure your path includes the ROS directories:
 ```bash
-source /opt/ros/indigo/setup.bash
+source /opt/ros/hydro/setup.bash
 ```
 
 Then you should be able to create your catkin workspace.  Please note that existing workspaces used in combination with `catkin_make` are not compatible with the catkin build tools.
@@ -142,6 +144,10 @@ catkin build
 # set environment variables
 source devel_debug/setup.bash
 ```
+
+Every time you toggle between profiles, make sure you change two things:
+* Set active profile, e.g. to switch to release:`catkin profile set release`
+* Set environment variables, e.g. to switch to release: `source ~/catkin_ws/devel_release/setup.bash`
 
 # 2. Using cisst and saw
 
