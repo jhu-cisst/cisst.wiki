@@ -6,6 +6,7 @@
   - [1.1. External packages](#11-external-packages)
   - [1.2. *cisst* CMake Options](#12-cisst-cmake-options)
   - [1.3. Building using catkin build tools for ROS](#13-building-using-catkin-build-tools-for-ros)
+    - [Install ROS](#install-ros)
     - [Initializing your catkin workspace to work with catkin tools](#initializing-your-catkin-workspace-to-work-with-catkin-tools)
     - [Get the sources](#get-the-sources)
     - [Configure and build](#configure-and-build)
