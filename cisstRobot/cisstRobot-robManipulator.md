@@ -172,7 +172,7 @@ manipulator.InverseKinematics( q, Rtw7 );                      // Compute the in
 
 ### Spatial Manipulator Jacobian
 
-The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities *[v<sub>s</sub>, w<sub>s</sub>] = J<sub>s<sub>(q)qd*. The reader is referred to ^4^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is `robManipulator::JacobianSpatial`. Its only argument is a vector of joint positions.
+The geometric spatial Jacobian is a linear transformation that maps joints velocities to spatial velocities *[v<sub>s</sub>, w<sub>s</sub>] = J<sub>s<sub>(q)qd*. The reader is referred to ^5^ for the difference between ''spatial'' and ''body'' Jacobians. The method used to evaluate the spatial Jacobian is `robManipulator::JacobianSpatial`. Its only argument is a vector of joint positions.
 
 ### Body Manipulator Jacobian
 
