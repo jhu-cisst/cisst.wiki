@@ -76,6 +76,12 @@ Instructions can be found on www.ros.org.  ROS has multiple releases, named in a
 
 In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
 
+You will also need some standard Ubuntu packages.  Some might already be installed but if not:
+```bash
+sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig
+sudo apt-get install flite cmake-curses-gui cmake-qt-gui libopencv-dev git subversion
+```
+
 ### Initializing your catkin workspace to work with catkin tools
 
 Assuming you have already installed ROS and you're using Ubuntu, you can install the catkin build tools using:
