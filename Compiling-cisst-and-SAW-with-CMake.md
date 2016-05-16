@@ -76,11 +76,8 @@ Instructions can be found on www.ros.org.  ROS has multiple releases, named in a
 
 In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
 
-You will also need some standard Ubuntu packages.  Some might already be installed but if not:
-```bash
-sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig
-sudo apt-get install flite cmake-curses-gui cmake-qt-gui libopencv-dev git subversion
-```
+You will also need some standard Ubuntu packages.  Some might already be installed but if not type:
+   `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig libopenigtlink-dev flite cmake-curses-gui cmake-qt-gui libopencv-dev git subversion fortran`
 
 ### Initializing your catkin workspace to work with catkin tools
 
@@ -110,11 +107,6 @@ git clone https://github.com/jhu-cisst/cisst-saw --recursive
 ```
 
 ### Configure and build
-
-We recommend to compile the Fortran version.  In case you don't have a Fortran compiler, you will need to install it:
-```bash
-sudo apt-get install gfortran
-```
 
 For (significantly) better performances, you should compile your code in CMake Release mode.  Using the catkin build tools, this can be done using profiles.  To create a release profile, use the following sequence of commands:
 ```bash
