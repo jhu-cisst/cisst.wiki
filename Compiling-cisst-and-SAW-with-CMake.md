@@ -95,6 +95,8 @@ To make sure your path includes the ROS directories:
 source /opt/ros/hydro/setup.bash
 ```
 
+If you're using a different ROS version, you'll need a different path, e.g. `/opt/ros/kinetic/setup.bash`.
+
 Then you should be able to create your catkin workspace.  Please note that existing workspaces used in combination with `catkin_make` are not compatible with the catkin build tools.
 
 ```bash
