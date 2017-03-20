@@ -11,7 +11,7 @@
 # cisst Libraries overview
 
 | Library | Description | Status |
-| --------| ------------| -------|------|
+| --------| ------------| -------|
 |cisstCommon|Common infrastructure such as logging, class and object registries, serialization and de-serialization, etc.|Stable|
 |cisstVector| Basic linear algebra and spatial transformations in two dimensions (2D) and three dimensions (3D) | Stable |
 |cisstNumerical|Thread-safe numerical methods (relies on LAPACK)|Stable|
