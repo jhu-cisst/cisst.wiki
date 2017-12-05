@@ -70,17 +70,15 @@
 * Tools and external dependencies
    * In the followings we will assume that **Mac OS X** users have [MacPorts](http://www.macports.org/) installed
    * Once installed, enter the following commands in the terminal:
-
       ```bash
-sudo port selfupdate
-sudo port upgrade outdated
-sudo port install opencv
-sudo port install subversion
-sudo port install libpng
-sudo port install jpeg
-sudo port cleanup all
-```
-
+      sudo port selfupdate
+      sudo port upgrade outdated
+      sudo port install opencv
+      sudo port install subversion
+      sudo port install libpng
+      sudo port install jpeg
+      sudo port cleanup all
+      ```
  * **Please note**: This installation process may take several hours to complete. If you need to interrupt the process, you may do that any time by pressing `CTRL+C`. In order to resume, just enter the last command that you previously terminated.
  * After all the above commands finish successfully, you will have all the external dependencies available on your computer that are required for the `cisstStereoVision` tutorial. However, you might need additional dependencies in the future to use with other *cisst* libraries.
 
@@ -145,8 +143,8 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
         a. Scroll down in the list and set the following options:
 
           ```
- JPEG_INCLUDE_DIR = [dependencies]\gnuwin32\include
- JPEG_LIBRARY     = [dependencies]\gnuwin32\lib\jpeg.lib
+          JPEG_INCLUDE_DIR = [dependencies]\gnuwin32\include
+          JPEG_LIBRARY     = [dependencies]\gnuwin32\lib\jpeg.lib
           ```
 
         a. Click *Configure*, and wait until done
@@ -161,7 +159,7 @@ See [Git page for cisst](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW#2-getting-
      1. Enter the following command:
 
        ```bash
-ccmake ../source
+       ccmake ../source
        ```
 
      1. Press `c` to *Configure*
@@ -189,7 +187,7 @@ ccmake ../source
      1. Enter the following command:
 
         ```bash
-ccmake -G Xcode ../source
+        ccmake -G Xcode ../source
         ```
 
      1. Press `c` to *Configure*
@@ -203,7 +201,7 @@ ccmake -G Xcode ../source
   * makefile (no IDE) - same as for Xcode, except launch with the command line:
 
       ```bash
-ccmake ../source
+      ccmake ../source
       ```
 
 # Building CISST
