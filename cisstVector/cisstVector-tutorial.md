@@ -65,6 +65,17 @@ void ExampleFrame(void) {
     tmp.NormalizedSelf();
     vctMatRot3 rotation(vctAxAnRot3(tmp, 3.1415 / 2.0));
 
+    // Different ways to create a Rodriguez rotation:
+    // in first example the axis will be normalized, in second
+    // example the caller must make sure the norm of the vector
+    // is the rotation angle
+    std::cout << "Rodriguez 1/2 turn rotation along X:"
+              << std::endl << " - "
+              << vctRodRot3(vctAxAnRot3(vct3(0.5, 0.0, 0.0), cmnPI, VCT_NORMALIZE))
+              << std::endl << " - "
+              << vctRodRot3(vct3(1.0, 0.0, 0.0) * cmnPI)
+              << std::endl;
+
     /* two ways to apply the rotation
        to vectors: */
     vct3 newAxisX, newAxisY, newAxisZ;
@@ -593,5 +604,4 @@ FunctionFixedSizeE(vctFixedSizeConstVectorBase<_size, _stride1, _elementType,
 ```
 
 Since the fixed size containers are designed for fairly small containers (up to approximately 10 elements) and they use stack memory, there is no specific return type (as opposed to `vctReturnDynamicVector` or `vctReturnDynamicMatrix`).
-
 
