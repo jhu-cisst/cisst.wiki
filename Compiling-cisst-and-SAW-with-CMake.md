@@ -77,7 +77,7 @@ Instructions can be found on www.ros.org.  ROS has multiple releases, named in a
 In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
 
 You will also need some standard Ubuntu packages.  Some might already be installed but if not type:
-   `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig libopenigtlink-dev flite cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev fluid`
+   `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig libopenigtlink-dev flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev fluid`
 
 For Ubuntu 14.04, if you want Qt5 instead of Qt4, add: `sudo apt-get install qt5-default libqt5xmlpatterns5-dev`
 
