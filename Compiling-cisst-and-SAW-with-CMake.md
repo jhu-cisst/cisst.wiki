@@ -81,7 +81,9 @@ You will also need some standard Ubuntu packages.  Some might already be install
 
 For Ubuntu 14.04, if you want Qt5 instead of Qt4, add: `sudo apt-get install qt5-default libqt5xmlpatterns5-dev`
 
-For Ubuntu 16.04, add: `sudo apt-get install qt5-default`
+For *Ubuntu 16.04*, add: `sudo apt-get install qt5-default`
+
+For *Ubunty 18.04*, all the packages to install (once ROS Full Desktop is installed) are: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev`
 
 ### Initializing your catkin workspace to work with catkin tools
 
@@ -92,7 +94,7 @@ sudo apt-get install python-catkin-tools
 
 To make sure your path includes the ROS directories:
 ```bash
-source /opt/ros/hydro/setup.bash
+source /opt/ros/kinetic/setup.bash
 ```
 
 If you're using a different ROS version, you'll need a different path, e.g. `/opt/ros/kinetic/setup.bash`.
@@ -119,7 +121,7 @@ For (significantly) better performances, you should compile your code in CMake R
 # make sure we are in the right place
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
-source /opt/ros/hydro/setup.bash
+source /opt/ros/kinetic/setup.bash
 # create a profile named release with _release extension
 catkin config --profile release -x _release
 # switch to newly created release profile
@@ -137,7 +139,7 @@ To create another profile (e.g. debug), the safest way is to '''open a new shell
 # make sure we are in the right place
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
-source /opt/ros/hydro/setup.bash
+source /opt/ros/kinetic/setup.bash
 # create a profile named debug with _debug extension
 catkin config --profile debug -x _debug
 # switch to newly created debug profile
