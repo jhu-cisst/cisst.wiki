@@ -83,7 +83,7 @@ For **Ubuntu 14.04**, if you want Qt5 instead of Qt4, add: `sudo apt-get install
 
 For **Ubuntu 16.04**, add: `sudo apt-get install qt5-default`
 
-For **Ubunty 18.04**, all the packages to install (once ROS Full Desktop is installed) are: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev`
+For **Ubunty 18.04**, all the packages to install (once ROS Full Desktop is installed) are: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev`
 
 ### Initializing your catkin workspace to work with catkin tools
 
