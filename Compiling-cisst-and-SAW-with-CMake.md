@@ -254,7 +254,7 @@ The *SAW* components use the conventional CMake approach:
 * Use `<component-name>_LIBRARIES` with `target_link_libraries` to make sure your target links against all required libraries.
 
 For each component, the CMake settings should provide the paths and libraries for the wrapper itself as well as all its dependencies (except the cisst libraries).  For example, since the component `sawClaronMicronTracker` requires some extra libraries provided by the vendor, the CMake variable `sawClaronMicronTracker_LIBRARIES` will list all vendor libraries.  A typical CMakeLists.txt should first search for *cisst* and then all the required packages:
-* An example with a saw component and Qt: [source:trunk/saw/components/sawNDITracker/examples/CMakeLists.txt sawNDITracker example]
+* An example with a saw component and Qt: [https://github.com/jhu-saw/sawNDITracker/blob/master/examples/CMakeLists.txt](https://github.com/jhu-saw/sawNDITracker/blob/master/examples/CMakeLists.txt)
 * An example with some extra checks, testing if `cisstMultiTask` uses ZeroC Ice: [source:trunk/saw/components/sawMedtronicStealthlink/examples/CMakeLists.txt sawMedtronicStealthlink example]
 
 ## 2.4. Edit CMakeLists.txt with Emacs
