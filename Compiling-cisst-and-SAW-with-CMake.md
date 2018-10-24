@@ -72,7 +72,9 @@ If you are using a computer with catkin/ROS installed, you can compile most of t
 
 Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order (Hydro, Indigo, Jade...).  We recommend the following releases:
 * Ubuntu 12.04: Hydro, http://wiki.ros.org/hydro/Installation/Ubuntu
-* Ubuntu 14.04: Indigo, http://wiki.ros.org/indigo/Installation/Ubuntu (though Jade seems to work as well) 
+* Ubuntu 14.04: Indigo, http://wiki.ros.org/indigo/Installation/Ubuntu 
+* Ubuntu 16.04: Kinetic, http://wiki.ros.org/kinetic/Installation/Ubuntu
+* Ubuntu 18.04: Melodic, http://wiki.ros.org/melodic/Installation/Ubuntu (still somewhat experimental)
 
 In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
 
@@ -94,10 +96,10 @@ sudo apt-get install python-catkin-tools
 
 To make sure your path includes the ROS directories:
 ```bash
-source /opt/ros/kinetic/setup.bash
+source /opt/ros/kinetic/setup.bash   # replace kinetic by whatever your ROS distribution is
 ```
 
-If you're using a different ROS version, you'll need a different path, e.g. `/opt/ros/kinetic/setup.bash`.
+If you're using a different ROS version, you'll need a different path, e.g. `/opt/ros/melodic/setup.bash`.
 
 Then you should be able to create your catkin workspace.  Please note that existing workspaces used in combination with `catkin_make` are not compatible with the catkin build tools.
 
@@ -121,7 +123,7 @@ For (significantly) better performances, you should compile your code in CMake R
 # make sure we are in the right place
 cd ~/catkin_ws
 # make sure you have the proper ROS environment variables
-source /opt/ros/kinetic/setup.bash
+source /opt/ros/kinetic/setup.bash  # or whatever your ROS distribution is
 # create a profile named release with _release extension
 catkin config --profile release -x _release
 # switch to newly created release profile
