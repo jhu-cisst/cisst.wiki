@@ -343,7 +343,7 @@ The OpenGL Utility Toolkit (GLUT) is used by sawGLUTSimulator.
 
 ### The new way (automatic)
 
-We now use CMake External Project to download and patch !CppUnit.  This is convenient on computers that don't already have !CppUnit.   For Linux and Mac OS, we still recommend to use the native package managers to install the development versions of !CppUnit (using `apt-get`, `port`, ...).  On other computers (Windows mostly), you can now use the cisst CMake configuration option `CISST_USE_EXTERNAL`.  When `CISST_USE_EXTERNAL` is turned on and you turn on the option to build the cisst unit tests (`CISST_BUILD_TESTS`), !CppUnit sources will downloaded and compiled along cisst when you are building cisst.   Please note that this requires a network connection for the first build.
+We now use CMake External Project to download and patch CppUnit.  This is convenient on computers that don't already have CppUnit.   For Linux and Mac OS, we still recommend to use the native package managers to install the development versions of CppUnit (using `apt-get`, `port`, ...).  On other computers (Windows mostly), you can now use the cisst CMake configuration option `CISST_USE_EXTERNAL`.  When `CISST_USE_EXTERNAL` is turned on and you turn on the option to build the cisst unit tests (`CISST_BUILD_TESTS`), CppUnit sources will downloaded and compiled along cisst when you are building cisst.   Please note that this requires a network connection for the first build.
 
 ### The old way (manual)
 
@@ -359,7 +359,7 @@ Depending on the compiler (e.g., for MingW), it may also be necessary to patch t
 
 This `CMakeLists.txt` has been modified to build a static library, but can be edited to produce a dynamic library (e.g., DLL).
 
-If !CppUnit 1.12.0 is built from source code and you're using Microsoft Visual Studio C++ 2008, there are probably compilation errors such as the following (this does not seem to occur with 1.12.1):
+If CppUnit 1.12.0 is built from source code and you're using Microsoft Visual Studio C++ 2008, there are probably compilation errors such as the following (this does not seem to occur with 1.12.1):
 
 ```
 Compiling...
