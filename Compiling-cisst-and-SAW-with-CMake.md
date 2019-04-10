@@ -71,12 +71,10 @@ If you are using a computer with catkin/ROS installed, you can compile most of t
 ### Install ROS
 
 Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order (Hydro, Indigo, Jade...).  We recommend the following releases:
-* Ubuntu 12.04: Hydro, http://wiki.ros.org/hydro/Installation/Ubuntu
-* Ubuntu 14.04: Indigo, http://wiki.ros.org/indigo/Installation/Ubuntu 
 * Ubuntu 16.04: Kinetic, http://wiki.ros.org/kinetic/Installation/Ubuntu
 * Ubuntu 18.04: Melodic, http://wiki.ros.org/melodic/Installation/Ubuntu (still somewhat experimental)
 
-In the following directions, make sure you replace `hydro` by whatever ROS release you have installed.
+In the following directions, make sure you replace `kinetic` by whatever ROS release you have installed.
 
 You will also need some standard Ubuntu packages.  Some might already be installed but if not type:
    `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig libopenigtlink-dev flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev fluid`
