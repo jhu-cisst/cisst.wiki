@@ -116,7 +116,23 @@ git clone https://github.com/jhu-cisst/cisst-saw --recursive
 
 ### Configure and build
 
-For (significantly) better performances, you should compile your code in CMake Release mode.  Using the catkin build tools, this can be done using profiles.  To create a release profile, use the following sequence of commands:
+For (significantly) better performances, you should compile your code in CMake Release mode.  Using the catkin build tools, this can be done using profile configuration.  Then you can build and update your environment variables:
+```bash
+# make sure we are in the right place
+cd ~/catkin_ws
+# make sure you have the proper ROS environment variables
+source /opt/ros/kinetic/setup.bash  # or whatever your ROS distribution is
+# set default CMake build type
+catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
+# build
+catkin build
+# set environment variables - MAKE SURE YOU SOURCE THE RIGHT FILE
+source devel/setup.bash
+```
+
+### Maintaining multiple Catkin profiles (optional)
+
+For **advanced users**, you can also create multiple profiles and have different compilation options in each profile.  To create a release profile, use the following sequence of commands:
 ```bash
 # make sure we are in the right place
 cd ~/catkin_ws
