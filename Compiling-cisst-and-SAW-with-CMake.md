@@ -130,6 +130,15 @@ catkin build
 source devel/setup.bash
 ```
 
+### Setting up your environment variables for ROS
+
+If you have a single catkin workspace, you might want to automatically `source` the `setup.bash` when you log in.  To do so, you should add the following lines in your `.bashrc` (hidden file in your home directory):
+```sh
+if [ -f ~/catkin_ws/devel/setup.bash ]; then
+  . ~/catkin_ws/devel/setup.bash
+fi
+```
+
 ### Maintaining multiple Catkin profiles (optional)
 
 For **advanced users**, you can also create multiple profiles and have different compilation options in each profile.  To create a release profile, use the following sequence of commands:
