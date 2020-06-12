@@ -73,7 +73,8 @@ If you are using a computer with catkin/ROS installed, you can compile most of t
 
 Instructions can be found on www.ros.org.  ROS has multiple releases, named in alphabetical order (Hydro, Indigo, Jade...).  We recommend the following releases:
 * Ubuntu 16.04: Kinetic, http://wiki.ros.org/kinetic/Installation/Ubuntu
-* Ubuntu 18.04: Melodic, http://wiki.ros.org/melodic/Installation/Ubuntu (still somewhat experimental)
+* Ubuntu 18.04: Melodic, http://wiki.ros.org/melodic/Installation/Ubuntu
+* Ubuntu 20.04: Noetic,  http://wiki.ros.org/noetic/Installation/Ubuntu (still somewhat experimental)
 
 In the following directions, make sure you replace `kinetic` by whatever ROS release you have installed.
 
