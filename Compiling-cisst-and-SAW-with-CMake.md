@@ -78,12 +78,11 @@ Instructions can be found on www.ros.org.  ROS has multiple releases, named in a
 
 In the following directions, make sure you replace `kinetic` by whatever ROS release you have installed.
 
-You will also need some standard Ubuntu packages.  Some might already be installed but if not type:
-   `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev`
+You will also need some standard Ubuntu packages.
 
-For **Ubuntu 14.04**, if you want Qt5 instead of Qt4, add: `sudo apt-get install qt5-default libqt5xmlpatterns5-dev`
+For **Ubuntu 14.04**, `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev`.  If you want Qt5 instead of Qt4, add: `sudo apt-get install qt5-default libqt5xmlpatterns5-dev`
 
-For **Ubuntu 16.04**, add: `sudo apt-get install qt5-default`
+For **Ubuntu 16.04**, add: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev qt5-default`
 
 For **Ubunty 18.04** and **20.04**, all the packages to install (once ROS Full Desktop is installed) are: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev`
 
@@ -95,7 +94,7 @@ For **Ubuntu up-to 18.04**:
 ```bash
 sudo apt-get install python-catkin-tools
 ```
-For **Ubuntu up-to 20.04**:
+For **Ubuntu 20.04**:
 ```bash
 sudo apt-get install python3-catkin-tools python3-osrf-pycommon
 ```
