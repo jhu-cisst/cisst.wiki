@@ -32,12 +32,14 @@ The SAW package currently contains the following implemented components:
 |Component|Description|
 |---------|-----------|
 |saw3Dconnexion|Interface to 3D Connexion Space Navigator 3D mouse|
+|[sawAtracsysFusionTrack](/jhu-saw/sawAtracsysFusionTrack)|Interface to Atracsys fusionTrack|
 |sawBarrett|Interface to Barrett Technology Whole Arm Manipulator (WAM) robot and components|
 |sawCANBus|Generic Controller Area Network (CAN) bus interfaces|
 |sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|
 |sawCMUSphinx4|Interface to Sphinx4 speech recognition package|
 |[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|
 |sawDataPlayer|Application to replay recorded multi-media data|
+|[sawForceDimensionSDK](/jhu-saw/sawForceDimensionSDK)|Interface to the ForceDimension SDK, supports haptic devices Omega, Sigma and Novint Falcons|
 |sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|
 |[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|
@@ -53,6 +55,7 @@ The SAW package currently contains the following implemented components:
 |[sawOpenIGTLink](/jhu-saw/sawOpenIGTLink)|Bridge between ''cisst'' interfaces and OpenIGTLink|
 |sawOpenNI|Interface to Microsoft Kinect via OpenNI|
 |sawOpenSceneGraph|Interface to Open Scene Graph (OSG) visualization software (used for simulations)|
+|[sawOptoforceSensor](/jhu-saw/sawOptoforceSensor)|Interface to OptoForce force sensors using a serial port over USB|
 |[sawRobotIO1394](/jhu-saw/sawRobotIO1394)|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|
 |sawSartoriusScale|Interface to high-precision scale|
 |[sawSensablePhantom](/jhu-saw/sawSensablePhantom)|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|
