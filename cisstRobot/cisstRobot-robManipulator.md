@@ -62,7 +62,7 @@ Note: the rob file format is likely to change. It may be better to have a more s
 The first set of parameters represent the kinematics of each link. These parameters are mandatory and the order in which you specify them does matter.
 
 
-### ["Standard" DH Parameters] (/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h)
+### ["Standard" DH Parameters](/jhu-cisst/cisst/blob/master/cisstRobot/robDH.h)
 
 Following the DH standard^1^ you must provide 4 numbers that define the orientation of the *i<sup>th</sup>* link with respect to the *i-1<sup>th</sup>* link. "Standard" DH convention assumes that the *i<sup>th</sup>* coordinate frame is at the *i+1* joint.
 
