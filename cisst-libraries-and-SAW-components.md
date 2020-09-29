@@ -39,23 +39,23 @@ The SAW package currently contains the following implemented components:
 |[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|
 |sawDataPlayer|Application to replay recorded multi-media data|
 |sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|
-|sawIntuitiveDaVinci|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|
+|[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|
 |[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|
 |sawLoPoMoCo|Interface to JHU custom Low Power Motor Controller board|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation) |
 |sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|
-|sawNDITracker|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|
+|[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|
 |sawNovintFalcon|Interface to Novint Falcon haptic device|
 |sawOpenAL|Interface to Open Audio Library|
 |sawOpenDynamicsEngine|Interface to Open Dynamics Engine (ODE) physics-based simulator; requires sawOpenSceneGraph|
-|sawOpenIGTLink|Bridge between ''cisst'' interfaces and OpenIGTLink (currently, just send/receive transformation frames; send/receive images TBD)|
+|[sawOpenIGTLink](/jhu-saw/sawOpenIGTLink)|Bridge between ''cisst'' interfaces and OpenIGTLink|
 |sawOpenNI|Interface to Microsoft Kinect via OpenNI|
 |sawOpenSceneGraph|Interface to Open Scene Graph (OSG) visualization software (used for simulations)|
-|sawRobotIO1394|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|
+|[sawRobotIO1394](/jhu-saw/sawRobotIO1394)|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|
 |sawSartoriusScale|Interface to high-precision scale|
-|sawSensablePhantom|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|
+|[sawSensablePhantom](/jhu-saw/sawSensablePhantom)|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|
 |[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|
 |sawTrajectories|Various trajectory planners and generators (no hardware dependency)|
 
