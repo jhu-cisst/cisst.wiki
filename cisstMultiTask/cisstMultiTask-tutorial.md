@@ -1,19 +1,18 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+<!--ts-->
+   * [Introduction](#introduction)
+   * [Counter component](#counter-component)
+      * [Periodic task](#periodic-task)
+      * [State table](#state-table)
+      * [Commands](#commands)
+      * [Events](#events)
+   * [User component](#user-component)
+      * [Functions](#functions)
+      * [Event handlers](#event-handlers)
+   * [Connecting components](#connecting-components)
 
-- [Introduction](#introduction)
-- [Counter component](#counter-component)
-  - [Periodic task](#periodic-task)
-  - [State table](#state-table)
-  - [Commands](#commands)
-  - [Events](#events)
-- [User component](#user-component)
-  - [Functions](#functions)
-  - [Event handlers](#event-handlers)
-- [Connecting components](#connecting-components)
+<!-- Added by: anton, at:  -->
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+<!--te-->
 
 # Introduction
 
@@ -31,7 +30,7 @@ For this component, we're using a the base class `mtsTaskPeriodic`, i.e. the `Ru
 
 One of the parameters provided to the constructor is the desired periodicity provided as a `double` representing the time in seconds.  To make sure the code is readable, *cisst* has a set of constants used to indicate the units used, e.g. `5.0 * cmm_ms` indicates 5 milliseconds.
 
-It is possible to use different types of components: continuous, event based, triggered by an external event, ...  See all component and task types in [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts). 
+It is possible to use different types of components: continuous, event based, triggered by an external event, ...  See all component and task types in [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts).
 
 In the header file:
 ```c++
@@ -133,14 +132,14 @@ There is no need to *Start* and *Advance* the default state table `StateTable`; 
                                  << this->GetName() << "\"" << std::endl;
         return;
     }
-```  
+```
 
 The next step is to add some commands to the newly created provided interface.  For the counter component, we're going to use 3 different types of commands:
 * *Void*: command that doesn't require any payload, usually encapsulating a method with the signature `void method(void)`.  Void commands usually change the state of the component and therefore encapsulate non const methods.  If the component owns its own thread, void commands are queued.
 * *Write*: command that requires a payload, usually encapsulating a method with the signature `void method(const payloadType & payload)`.  Write commands usually change the state of the component of the state and therefore encapsulate non const methods.  If the component owns its own thread, write commands are queued.
 * *Read*: command used to get some information from the component, usually encapsulating a method with the signature `void method(payloadType & placeHolder) const`.  Read commands shouldn't change the state of the component and therefore encapsulate const methods.  Read commands are never queued, so make sure the encapsulated method is thread safe.  For this example, we're using a built-in mechanism to read from the state table which happens to be thread safe.
 
-As for the `AddInterfaceProvided`, one should test if the command has been added properly.  This is unlikely to fail for a hard-coded list of commands. 
+As for the `AddInterfaceProvided`, one should test if the command has been added properly.  This is unlikely to fail for a hard-coded list of commands.
 
 In the header file, declaration of encapsulated methods:
 ```c++
@@ -243,8 +242,8 @@ Press ...
  [q] to quit
 ```
 
-Since we want to continuously observe the user's key hits, the *user* component is derived from `mtsTaskContinuous`.  In the `Run` method, we use the *cisstCommon* functions `cmnKbHit` and `cmnGetChar` to capture the key hits in a non-blocking manner.  We need to make sure listening to keyboard hits is not blocking because the `Run` method also calls `ProcessQueuedEvents`.  In general, programmers should make sure computations in the `Run` methods are non-blocking. 
- 
+Since we want to continuously observe the user's key hits, the *user* component is derived from `mtsTaskContinuous`.  In the `Run` method, we use the *cisstCommon* functions `cmnKbHit` and `cmnGetChar` to capture the key hits in a non-blocking manner.  We need to make sure listening to keyboard hits is not blocking because the `Run` method also calls `ProcessQueuedEvents`.  In general, programmers should make sure computations in the `Run` methods are non-blocking.
+
 ## Functions
 
 The *user* component needs a *required interface* to group all the features it requires.  Each feature is declared as a *function* (object of type `mtsFunction...`).  Overall, when the two components are connected, the *user*'s required interface is connected to the *counter*'s provided interface.  Each *function* declared in the *user*'s required interface is connected to the corresponding *command* in the *counter*'s provided interface.  The two sets of features (commands and events of a provided interface vs. functions and event handlers of a required interface) can be subsets of each other (see also [cisstMultiTask concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)).

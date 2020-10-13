@@ -1,39 +1,38 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+<!--ts-->
+   * [1 Introduction](#1-introduction)
+      * [1.1 Component Model](#11-component-model)
+      * [1.2 Components In Use](#12-components-in-use)
+      * [1.3  Provided and Required Interfaces](#13--provided-and-required-interfaces)
+      * [1.4  Output and Input Interfaces](#14--output-and-input-interfaces)
+      * [1.5  Technical concepts](#15--technical-concepts)
+   * [2  Components and tasks](#2--components-and-tasks)
+   * [3  Interfaces](#3--interfaces)
+      * [3.1  Provided interfaces](#31--provided-interfaces)
+      * [3.2  Required interfaces](#32--required-interfaces)
+   * [4  Commands and functions](#4--commands-and-functions)
+      * [4.1  Types available](#41--types-available)
+      * [4.2  Declaration](#42--declaration)
+         * [4.2.1 Commands](#421-commands)
+         * [4.2.2 Functions](#422-functions)
+      * [4.3  Runtime](#43--runtime)
+         * [4.3.1 Execution result](#431-execution-result)
+         * [4.3.2  Single process](#432--single-process)
+         * [4.3.3  Inter-process](#433--inter-process)
+   * [5  Events and event handlers](#5--events-and-event-handlers)
+      * [5.1 Types available](#51-types-available)
+      * [5.2  Declaration](#52--declaration)
+         * [5.2.1 Events](#521-events)
+         * [5.2.2 Event handlers](#522-event-handlers)
+   * [6  State data and table](#6--state-data-and-table)
+      * [6.1 State table](#61-state-table)
+      * [6.2 User state tables](#62-user-state-tables)
+      * [6.3 Automatic advance](#63-automatic-advance)
+   * [7  Connecting component interfaces](#7--connecting-component-interfaces)
+   * [7.1 ExecIn / ExecOut interfaces](#71-execin--execout-interfaces)
 
-- [1 Introduction](#1-introduction)
-  - [1.1 Component Model](#11-component-model)
-  - [1.2 Components In Use](#12-components-in-use)
-  - [1.3  Provided and Required Interfaces](#13--provided-and-required-interfaces)
-  - [1.4  Output and Input Interfaces](#14--output-and-input-interfaces)
-  - [1.5  Technical concepts](#15--technical-concepts)
-- [2  Components and tasks](#2--components-and-tasks)
-- [3  Interfaces](#3--interfaces)
-  - [3.1  Provided interfaces](#31--provided-interfaces)
-  - [3.2  Required interfaces](#32--required-interfaces)
-- [4  Commands and functions](#4--commands-and-functions)
-  - [4.1  Types available](#41--types-available)
-  - [4.2  Declaration](#42--declaration)
-    - [4.2.1 Commands](#421-commands)
-    - [4.2.2 Functions](#422-functions)
-  - [4.3  Runtime](#43--runtime)
-    - [4.3.1 Execution result](#431-execution-result)
-    - [4.3.2  Single process](#432--single-process)
-    - [4.3.3  Inter-process](#433--inter-process)
-- [5  Events and event handlers](#5--events-and-event-handlers)
-  - [5.1 Types available](#51-types-available)
-  - [5.2  Declaration](#52--declaration)
-    - [5.2.1 Events](#521-events)
-    - [5.2.2 Event handlers](#522-event-handlers)
-- [6  State data and table](#6--state-data-and-table)
-  - [6.1 State table](#61-state-table)
-  - [6.2 User state tables](#62-user-state-tables)
-  - [6.3 Automatic advance](#63-automatic-advance)
-- [7  Connecting component interfaces](#7--connecting-component-interfaces)
-- [7.1 ExecIn / ExecOut interfaces](#71-execin--execout-interfaces)
+<!-- Added by: anton, at:  -->
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+<!--te-->
 
 # 1 Introduction
 
@@ -175,7 +174,7 @@ One significant difference between provide and required interfaces is that the c
 cisstMultiTask uses queues to ensure thread safeties when messages are sent to an interface.  This applies to provided interfaces' commands as well as required interfaces's event handler.  When a component register an event handler to observe a given event, the default behavior for components with a separate thread is to queue the event (actually, it queues the pointer on the event handler).  As for provided interfaces, this can be changed using `AddInterfaceRequired("interfaceName", <interface_queueing_policy>)` where the interface queueing policy can be one of `MTS_COMPONENT_POLICY`, `MTS_COMMANDS_SHOULD_NOT_BE_QUEUED` or `MTS_COMMANDS_SHOULD_BE_QUEUED`.
 
 As for provided interfaces, all queues of a required interface can be configured using a combination of `SetMailBoxSize`, `SetArgumentQueuesSize` and/or `SetMailBoxAndArgumentQueuesSize` (see Doxygen reference manual for details).
- 
+
 
 # 4  Commands and functions
 
@@ -200,7 +199,7 @@ During initialization, a given component has to populate its provided interfaces
  * Read methods can be used to:
     * Read the "server"'s configuration.  In this case, thread safety is fairly easy to enforce as the component is not continuously updating this data
     * Read the "server"'s state.  In this case, as the state changes continuously, a thread safe mechanism should be used.  See `mtsStateTable` in state table section.
-    * Execute a "static" method provided by the server side.  Since "static" methods don't use any state data, they should be relatively thread safe (e.g. `robot->ForwardKinematics(joints, pose)`) 
+    * Execute a "static" method provided by the server side.  Since "static" methods don't use any state data, they should be relatively thread safe (e.g. `robot->ForwardKinematics(joints, pose)`)
 
 For each command type, there is a matching function object:
  * `mtsFunctionVoid`
@@ -350,7 +349,7 @@ The method `IsOK()` can be used to make sure the everything is working as expect
  * `mtsExecutionResult::INVALID_INPUT_TYPE`: when using the function object, the parameter types don't match those of the provided command
  * `mtsExecutionResult::METHOD_OR_FUNCTION_FAILED`: for non queued commands (read and qualified read), it is actually possible to use C++ methods returning `bool` and not `void` (e.g. `bool ReadMethod(mtsDouble & placeHolder)`).  In this case, the function object checks the returned boolean and if it is set to false returns `METHOD_OR_FUNCTION_FAILED`.
 All other codes are used mostly to debug the cisstMultiTask library itself.
- 
+
 ### 4.3.2  Single process
 
 This section presents a high level view of the command execution.  The goal is to help users with a deeper interest in the internal mechanisms to understand the different steps involved.
@@ -382,7 +381,7 @@ This section presents a high level view of the command execution.  The goal is t
         1. If the command is blocking, wake up caller's thread
    1. For blocking commands only, caller's thread space
         1. Return `COMMAND_SUCCEEDED`
- 
+
 ### 4.3.3  Inter-process
 
 # 5  Events and event handlers
