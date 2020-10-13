@@ -37,38 +37,39 @@ Most libraries also come with examples and test programs.
 
 The SAW package currently contains the following implemented components:
 
-|Component|Description|
-|---------|-----------|
-|saw3Dconnexion|Interface to 3D Connexion Space Navigator 3D mouse|
-|[sawAtracsysFusionTrack](/jhu-saw/sawAtracsysFusionTrack)|Interface to Atracsys fusionTrack|
-|sawBarrett|Interface to Barrett Technology Whole Arm Manipulator (WAM) robot and components|
-|sawCANBus|Generic Controller Area Network (CAN) bus interfaces|
-|sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|
-|sawCMUSphinx4|Interface to Sphinx4 speech recognition package|
-|[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|
-|sawDataPlayer|Application to replay recorded multi-media data|
-|[sawForceDimensionSDK](/jhu-saw/sawForceDimensionSDK)|Interface to the ForceDimension SDK, supports haptic devices Omega, Sigma and Novint Falcons|
-|sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|
-|[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|
-|[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|
-|sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|
-|[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|
-|sawLoPoMoCo|Interface to JHU custom Low Power Motor Controller board|
-|sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation) |
-|sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|
-|[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|
-|sawNovintFalcon|Interface to Novint Falcon haptic device|
-|sawOpenAL|Interface to Open Audio Library|
-|sawOpenDynamicsEngine|Interface to Open Dynamics Engine (ODE) physics-based simulator; requires sawOpenSceneGraph|
-|[sawOpenIGTLink](/jhu-saw/sawOpenIGTLink)|Bridge between ''cisst'' interfaces and OpenIGTLink|
-|sawOpenNI|Interface to Microsoft Kinect via OpenNI|
-|sawOpenSceneGraph|Interface to Open Scene Graph (OSG) visualization software (used for simulations)|
-|[sawOptoforceSensor](/jhu-saw/sawOptoforceSensor)|Interface to OptoForce force sensors using a serial port over USB|
-|[sawRobotIO1394](/jhu-saw/sawRobotIO1394)|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|
-|sawSartoriusScale|Interface to high-precision scale|
-|[sawSensablePhantom](/jhu-saw/sawSensablePhantom)|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|
-|[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|
-|sawTrajectories|Various trajectory planners and generators (no hardware dependency)|
+|Component|Description|Status|
+|---------|-----------|------|
+|saw3Dconnexion|Interface to 3D Connexion Space Navigator 3D mouse|Inactive|
+|[sawAtracsysFusionTrack](/jhu-saw/sawAtracsysFusionTrack)|Interface to Atracsys fusionTrack|Active|
+|sawBarrett|Interface to Barrett Technology Whole Arm Manipulator (WAM) robot and components|Inactive|
+|sawCANBus|Generic Controller Area Network (CAN) bus interfaces|Inactive|
+|sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|Active|
+|sawCMUSphinx4|Interface to Sphinx4 speech recognition package|Inactive|
+|[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|Active|
+|sawDataPlayer|Application to replay recorded multi-media data|Inactive|
+|[sawForceDimensionSDK](/jhu-saw/sawForceDimensionSDK)|Interface to the ForceDimension SDK, supports haptic devices Omega, Sigma and Novint Falcons|Active|
+|sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|Inactive|
+|[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|Active|
+|[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|Active|
+|sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|Inactive|
+|[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|Active|
+|sawLoPoMoCo|Interface to JHU custom Low Power Motor Controller board|Inactive|
+|sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation)|Inactive|
+|sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|Inactive|
+|[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|Active|
+|sawNovintFalcon|Interface to Novint Falcon haptic device|Inactive|
+|sawOpenAL|Interface to Open Audio Library|Inactive|
+|sawOpenDynamicsEngine|Interface to Open Dynamics Engine (ODE) physics-based simulator; requires sawOpenSceneGraph|Inactive|
+|[sawOpenIGTLink](/jhu-saw/sawOpenIGTLink)|Bridge between ''cisst'' interfaces and OpenIGTLink|Active|
+|sawOpenNI|Interface to Microsoft Kinect via OpenNI|Inactive|
+|sawOpenSceneGraph|Interface to Open Scene Graph (OSG) visualization software (used for simulations)|Inactive|
+|[sawOptoforceSensor](/jhu-saw/sawOptoforceSensor)|Interface to OptoForce force sensors using a serial port over USB|Active|
+|[sawRobotIO1394](/jhu-saw/sawRobotIO1394)|Interface to custom [IEEE-1394 (Firewire) motor controller](/jhu-cisst/mechatronics)|Active|
+|sawSartoriusScale|Interface to high-precision scale|Active|
+|[sawSensablePhantom](/jhu-saw/sawSensablePhantom)|Interface to Sensable Phantom haptic device (e.g., Phantom Omni)|Active|
+|[sawSocketStreamer](/jhu-saw/sawSocketStreamer)|Component to stream data from another component over a socket|Active|
+|[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|Active|
+|sawTrajectories|Various trajectory planners and generators (no hardware dependency)|Inactive|
 
 # cisst libraries description
 
