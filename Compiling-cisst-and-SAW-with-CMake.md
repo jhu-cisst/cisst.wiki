@@ -30,7 +30,9 @@
 # 1. Compiling cisst and SAW
 
 The *cisst* libraries and *SAW* components use CMake for their build process, please check www.cmake.org.  CMake is already available on most Linux distributions and can be installed using MacPort or Brew on Mac OS.  A binary installer for Windows is available on CMake’s web site.
-
+if [ -f /home/anton/catkin_ws/devel/setup.bash ]; then
+  source /home/anton/catkin_ws/devel/setup.bash
+fi
 If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the root of the source tree, i.e. at the same level as directories `cisst` and `saw`.  This is the source directory CMake will need to start configuring cisst.   CMake configures your build in multiple passes as some settings will change based on user preferences.  Since the cisst libraries and saw components rely on numerous external libraries and device drivers, it is important to figure out what you really need.  Trying to compile everything can be a very tedious task because you might have to download and install many external packages.  Here are some important external packages and options.
 
 ## 1.1. External packages
@@ -144,6 +146,15 @@ If you have a single catkin workspace, you might want to automatically `source` 
 if [ -f ~/catkin_ws/devel/setup.bash ]; then
   . ~/catkin_ws/devel/setup.bash
 fi
+```
+
+If you're new to Unix you can use `gedit` as text editor, type:
+```sh
+gedit ~/.bashrc
+```
+Then close all your terminals and re-open one terminal.  To make sure your environment variables are set, use:
+```
+env | grep ROS
 ```
 
 ### Maintaining multiple Catkin profiles (optional)
