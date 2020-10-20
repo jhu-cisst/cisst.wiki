@@ -91,10 +91,36 @@ C++ classes and Python scripts for the cisst Interactive Research Environment (I
 Wrappers for Operating System services such as threads, mutual exclusion, time, dynamic loading, ...
 
 ## cisstMultiTask
-([Tutorial](/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial), [Concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)) cisstMultiTask supports multi-threaded programming with efficient, lock-free, and thread-safe data exchange. The task class contains a (periodic) thread, state table, and mechanisms for interaction. The design utilizes component-based software engineering concepts, where all interaction occur via interfaces. Each interface contains multiple commands that implement the functionality provided by that interface.
+([Tutorial](/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial), [Concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)) cisstMultiTask supports multi-threaded programming with efficient, lock-free, and thread-safe data exchange. The task class contains a (periodic) thread, state table, and mechanisms for interaction. The design utilizes component-based software engineering concepts, where all interaction occur via interfaces. Each interface contains multiple commands that implement the functionalities provided by that interface.
 
 # SAW components description
 
+SAW components can be:
+* wrappers for existing devices (e.g. haptic device, 3D tracker, IMU, robot...)
+* wrappers for communication libraries (e.g. ROS, OpenIGTLink...)
+* logic components, e.g. low level controllers like PID
+
+A SAW component is derived from `mtsComponent` and is defined by its _interfaces_, both _provided_ and _required_.  See cisstMultiTask [tutorial](/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) and [concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts).  
+
+A well defined component can be:
+* dynamically loaded at runtime using simple configurations files
+* interfaced to ROS 1 with little or no code (see https://github.com/jhu-cisst/cisst-ros)
+* interfaced to OpenIGTLink with little or no code (see https://github.com/jhu-saw/sawOpenIGTLink)
+* integrated in a Qt applications using cisst Qt widgets
+
+To make sure components are inter-changeable, interfaces should be as standardized as possible and follow the [CRTK API](/collaborative-robotics/documentation/wiki/Robot-API).
+
 ## Directories
+
+Components are separated in different git repositories (see https://github.com/jhu-saw).  Each repository will contain the following directories:
+* `component`: this is the main directory for the component's code.  The directory itself should have the following sub-directories:
+  * `include/<component_name>`: component's declaration files, i.e. headers (`.h`)
+  * `code`: component's implementation files (`.c`, `.cpp`)
+* `share` (optional): examples of data or configurations files for the components
+* `applications` (optional): applications using or related to the component
+* `examples` (optional): examples using the component, usually just used to test or demonstrate the component's features
+* `ros` (optional): ROS 1 node for the component
+* `igtl` (optional): OpenIGTLink based server to communicate with the component
+* `tests` (optional): CppUnit based unit tests (see [cisst unit tests](/jhu-cisst/cisst/wiki/Unit-Tests))
 
 ## Using a SAW component
