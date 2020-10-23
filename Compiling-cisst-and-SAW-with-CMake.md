@@ -141,14 +141,14 @@ source devel/setup.bash
 
 ### Setting up your environment variables for ROS
 
-If you have a single catkin workspace, you might want to automatically `source` the `setup.bash` when you log in.  To do so, you should add the following lines in your `.bashrc` (hidden file in your home directory):
+If you have a single catkin workspace, you might want to automatically `source` the `setup.bash` when you log in.  To do so, you should add the following lines at the end of your `~/.bashrc` (hidden file in your home directory):
 ```sh
 if [ -f ~/catkin_ws/devel/setup.bash ]; then
   . ~/catkin_ws/devel/setup.bash
 fi
 ```
 
-If you're new to Unix you can use `gedit` as text editor, type:
+If you're new to Unix, you can launch the text editor `gedit` with:
 ```sh
 gedit ~/.bashrc
 ```
