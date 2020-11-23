@@ -134,7 +134,7 @@ source /opt/ros/kinetic/setup.bash  # or whatever your ROS distribution is
 # set default CMake build type
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 # build
-catkin build
+catkin build --summary
 # set environment variables - MAKE SURE YOU SOURCE THE RIGHT FILE
 source devel/setup.bash
 ```
@@ -172,7 +172,7 @@ catkin profile set release
 # set default CMake build type
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
 # build
-catkin build
+catkin build --summary
 # set environment variables - MAKE SURE YOU SOURCE THE RIGHT FILE (debug vs. release)
 source devel_release/setup.bash
 ```
@@ -190,7 +190,7 @@ catkin profile set debug
 # set default CMake build type
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Debug
 # build
-catkin build
+catkin build --summary
 # set environment variables
 source devel_debug/setup.bash
 ```
