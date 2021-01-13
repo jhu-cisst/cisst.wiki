@@ -12,7 +12,9 @@ All software is available under an open source license, which can be found [here
 * [Download](/jhu-cisst/cisst/wiki/Download-cisst-and-SAW)
 * [Compile](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake)
 * [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/html) (for cisst and main SAW components, Doxygen generated)
-* Continuous builds on [travis-ci.org](https://travis-ci.org/jhu-cisst/cisst) ![Build status](https://travis-ci.org/jhu-cisst/cisst.svg?branch=devel)
+* Build and tests status:
+  * master branch: ![Ubuntu 16.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2016.04/badge.svg?branch=master) ![Ubuntu 18.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2018.04/badge.svg?branch=master) ![Ubuntu 20.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2020.04/badge.svg?branch=master) 
+  * devel branch: ![Ubuntu 16.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2016.04/badge.svg?branch=devel) ![Ubuntu 18.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2018.04/badge.svg?branch=devel) ![Ubuntu 20.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2020.04/badge.svg?branch=devel) 
 
 ## Contact
 
