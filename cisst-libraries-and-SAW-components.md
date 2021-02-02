@@ -120,7 +120,37 @@ Components are separated in different git repositories (see https://github.com/j
 * `applications` (optional): applications using or related to the component
 * `examples` (optional): examples using the component, usually just used to test or demonstrate the component's features
 * `ros` (optional): ROS 1 node for the component
-* `igtl` (optional): OpenIGTLink based server to communicate with the component
+* `igtl` (optional): [OpenIGTLink](https://www.openigtlink.org) based server to communicate with the component (using [sawOpenIGTLink](https://github.com/jhu-saw/sawOpenIGTLink))
 * `tests` (optional): CppUnit based unit tests (see [cisst unit tests](/jhu-cisst/cisst/wiki/Unit-Tests))
 
 ## Using a SAW component
+
+SAW components are all using *cisstMultiTask* interfaces.  They need to be connected to other components, for example a top level component or application commponent.  Such component can just be a GUI component.  Many of the SAW components come with a simple example (see `examples` directory in the component's repository), usually just the device component and a GUI component (using [Qt](https://www.qt.io)).  
+
+Some components also have a ROS and/or OpenIGTLink "bridge".  These executables usually instantiate a device component and connect it to a bridge.  The bridge function is to send and convert data back and forth between the device's component and the corresponding middleware (i.e. ROS topics/services/tf2 or igtl sockets).  Your application can then communicate with the device using the middleware and doesn't require do be compiled and linked against cisst/SAW.
+
+Components can also be dynamically loaded and connected.  There are two main ways to do this:
+
+### C++ dynamic loading
+
+You can use the `mtsComponentManager` to load the component's shared library, dynamically create and configure an instance of the component's class and finally connect it to other components.  The can also be performed using a JSON configuration file.  The following example can be found in [`sawSensablePhantom`](https://github.com/jhu-saw/sawSensablePhantom)`/share/igtl`.  The file `manager-igtl-default.json` contains the name of the shared library to load, the class name and parameter to use when instantiating the class (i.e. constructor parameter):
+```json
+{
+    "components":
+    [
+        {
+            "shared-library": "sawOpenIGTLink",
+            "class-name": "mtsIGTLCRTKBridge",
+            "constructor-arg": {
+                "Name": "igtlBridge",
+                "Period": 0.01
+            },
+            "configure-parameter": "igtl-default.json"
+        }
+    ]
+}
+```
+The last parameter (`configure-parameter`) is the file used to configure the bridge.  In this case, we are creating an OpenIGTLBridge for our device, a Sensable Phantom haptic device).  Once the components are connected, the cisst/SAW program will be able to send data and receive commands over OpenIGTLink (mostly likely with [Slicer](https://www.slicer.org)).  The configuration file format depends on the SAW component (see `igtl-default.json` in [`sawSensablePhatom`](https://github.com/jhu-saw/sawSensablePhantom)`/share`)
+
+### Python
+
