@@ -11,6 +11,8 @@
    * [SAW components description](#saw-components-description)
       * [Directories](#directories)
       * [Using a SAW component](#using-a-saw-component)
+         * [C   dynamic loading](#c-dynamic-loading)
+         * [Python](#python)
 
 <!-- Added by: anton, at:  -->
 
