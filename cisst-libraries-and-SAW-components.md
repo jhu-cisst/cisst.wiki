@@ -154,3 +154,8 @@ The last parameter (`configure-parameter`) is the file used to configure the bri
 
 ### Python
 
+Using the *cisst* Python wrappers, it is also possible to dynamically load the component's library, and create and configure an instance of the component.  Once the component is created, you can then create a Python proxy (acts like a bridge).  The proxy will be created with an interface (*required interface*) that will match the component's interface (*provided interface*).  Once the proxy is connected to the device's component, you can use Python to receive data and send commands to the device.  You can find a *cisstMultiTask* Python example in  [`sawNDITracker`](https://github.com/jhu-saw/sawNDITracker/)`/examples/mainPython.py`.  The main commands used are:
+* `services.Load`: load the component's shared library
+* `services.ComponentCreate`: dynamically create the component
+* `component.Configure`: configure the component
+* `controller = proxy.AddInterfaceRequiredAndConnect`: create the matching interface and connect it.  Once this is done, the Python object  `controller` can use the commands provided by the device's component (in this example, `Connect`, `Beep`, `ToggleTracking`...)
