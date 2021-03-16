@@ -143,8 +143,13 @@ source devel/setup.bash
 
 If you have a single catkin workspace, you might want to automatically `source` the `setup.bash` when you log in.  To do so, you should add the following lines at the end of your `~/.bashrc` (hidden file in your home directory):
 ```sh
+# for ROS
 if [ -f ~/catkin_ws/devel/setup.bash ]; then
   . ~/catkin_ws/devel/setup.bash
+fi
+# for cisst (optional)
+if [ -f /home/adeguet1/catkin_ws/devel/cisstvars.sh ]; then
+  source /home/adeguet1/catkin_ws/devel/cisstvars.sh
 fi
 ```
 
