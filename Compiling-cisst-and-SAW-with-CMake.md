@@ -148,8 +148,8 @@ if [ -f ~/catkin_ws/devel/setup.bash ]; then
   . ~/catkin_ws/devel/setup.bash
 fi
 # for cisst (optional)
-if [ -f /home/adeguet1/catkin_ws/devel/cisstvars.sh ]; then
-  source /home/adeguet1/catkin_ws/devel/cisstvars.sh
+if [ -f ~/catkin_ws/devel/cisstvars.sh ]; then
+  . ~/catkin_ws/devel/cisstvars.sh
 fi
 ```
 
