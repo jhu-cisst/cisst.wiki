@@ -29,9 +29,9 @@
 |cisstOSAbstraction|Operating system services (e.g., threads, mutual exclusion, etc.) for Windows, Linux, Mac OS X, RTAI/Linux, ...|Stable|
 |cisstMultiTask|Component-based framework for defining tasks and devices, provided and required interfaces, and command objects|Stable|
 |cisstStereoVision|Mono and stereo video acquisition, processing, and display|Stable|
-|cisstParameterTypes|Standard data types used by command objects in component-based framework|Development|
-|cisstRobot|Robot control elements, including cooperative control, trajectory control, etc.|Development|
-|cisst3DUserInterface|Support for 3D user interfaces (3D input and 3D display)|Development|
+|cisstParameterTypes|Standard data types used by command objects in component-based framework|Stable|
+|cisstRobot|Robot control elements, including cooperative control, trajectory control, etc.|Stable|
+|cisst3DUserInterface|Support for 3D user interfaces (3D input and 3D display)|Obsolete|
 
 Most libraries also come with examples and test programs.
 
@@ -55,11 +55,9 @@ The SAW package currently contains the following implemented components:
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|Active|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|Inactive|
 |[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|Active|
-|sawLoPoMoCo|Interface to JHU custom Low Power Motor Controller board|Inactive|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation)|Inactive|
 |sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|Inactive|
 |[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|Active|
-|sawNovintFalcon|Interface to Novint Falcon haptic device|Inactive|
 |sawOpenAL|Interface to Open Audio Library|Inactive|
 |sawOpenDynamicsEngine|Interface to Open Dynamics Engine (ODE) physics-based simulator; requires sawOpenSceneGraph|Inactive|
 |[sawOpenIGTLink](/jhu-saw/sawOpenIGTLink)|Bridge between ''cisst'' interfaces and OpenIGTLink|Active|
