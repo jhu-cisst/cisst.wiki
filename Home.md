@@ -14,7 +14,7 @@ All software is available under an open source license, which can be found [here
 * [Reference manual](http://jhu-cisst.github.io/cisst-saw-doxygen/html) (for cisst and main SAW components, Doxygen generated)
 * Build and tests status:
   * master branch<br>Coming with the next release...
-  * devel branch<br>![Ubuntu 16.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2016.04/badge.svg?branch=devel) ![Ubuntu 18.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2018.04/badge.svg?branch=devel) ![Ubuntu 20.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2020.04/badge.svg?branch=devel) ![macOS 11.0](https://github.com/jhu-cisst/cisst/workflows/macOS%2011.0/badge.svg?branch=devel) ![Windows 2016](https://github.com/jhu-cisst/cisst/workflows/Windows%202016/badge.svg?branch=devel)
+  * devel branch<br>![Ubuntu 18.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2018.04/badge.svg?branch=devel) ![Ubuntu 20.04](https://github.com/jhu-cisst/cisst/workflows/Ubuntu%2020.04/badge.svg?branch=devel) ![macOS 11.0](https://github.com/jhu-cisst/cisst/workflows/macOS%2011.0/badge.svg?branch=devel) ![Windows 2016](https://github.com/jhu-cisst/cisst/workflows/Windows%202016/badge.svg?branch=devel)
 
 ## Contact
 
