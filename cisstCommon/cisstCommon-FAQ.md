@@ -19,40 +19,39 @@
 All objects derived from `cmnGenericObject` can (and probably should) use these macros.  The base class `cmnGenericObject` defines a few virtual methods, some of them being *pure* virtual.  Without any declaration and definition of these virtual methods in the derived classes it would not be possible to instantiate any object.  As these methods are  always declared and defined the same way, one can use macros to perform these tasks.  When and where to use the macros:
 
  * `CMN_DECLARE_SERVICES` should be used in the class declaration, e.g. 
-   ```c++
-// in file aDerivedClass.h
-class aDerivedClass: public cmnGenericObject
-{
-    CMN_DECLARE_SERVICES(CMN_NO_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
-   protected:
-     ...
-};
-```
-
-   * The first parameter can be `CMN_NO_DYNAMIC_CREATION`, `CMN_DYNAMIC_CREATION`, `CMN_DYNAMIC_CREATION_SETNAME`, or `CMN_DYNAMIC_CREATION_ONEARG`.  Any of these options, except `CMN_NO_DYNAMIC_CREATION`, enable dynamic creation of an object using the class name provided as a string (object factory pattern).  Dynamic creation is required for de-serialization or dynamic loading.  The difference between the dynamic creation options is:
-    * `CMN_DYNAMIC_CREATION`: class must define an accessible (public) default constructor and copy constructor.
-    * `CMN_DYNAMIC_CREATION_SETNAME`: class must define a public default constructor and `SetName` method (this is for backward compatibility and is not recommended)
-    * `CMN_DYNAMIC_CREATION_ONEARG`: class must define a public constructor that takes one parameter, passed as a `const` reference.
-   * The second parameter is the default Log filter (aka LoD).  This is used to control the amount of human readable log/messages all instantiations of the class will generate.   See the cmnLogger section below. 
+    ```c++
+      // in file aDerivedClass.h
+      class aDerivedClass: public cmnGenericObject
+      {
+          CMN_DECLARE_SERVICES(CMN_NO_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
+        protected:
+           ...
+      };
+    ```
+ * The first parameter can be `CMN_NO_DYNAMIC_CREATION`, `CMN_DYNAMIC_CREATION`, `CMN_DYNAMIC_CREATION_SETNAME`, or `CMN_DYNAMIC_CREATION_ONEARG`.  Any of these options, except `CMN_NO_DYNAMIC_CREATION`, enable dynamic creation of an object using the class name provided as a string (object factory pattern).  Dynamic creation is required for de-serialization or dynamic loading.  The difference between the dynamic creation options is:
+   * `CMN_DYNAMIC_CREATION`: class must define an accessible (public) default constructor and copy constructor.
+   * `CMN_DYNAMIC_CREATION_SETNAME`: class must define a public default constructor and `SetName` method (this is for backward compatibility and is not recommended)
+   * `CMN_DYNAMIC_CREATION_ONEARG`: class must define a public constructor that takes one parameter, passed as a `const` reference.
+ * The second parameter is the default Log filter (aka LoD).  This is used to control the amount of human readable log/messages all instantiations of the class will generate.   See the cmnLogger section below. 
  * `CMN_DECLARE_SERVICE_INSTANTIATION` should be used in the header file containing the class declaration.  Ideally, it should be placed right after the class declaration:
     ```c++
-class aDerivedClass: public cmnGenericObject
-{
-    CMN_DECLARE_SERVICES(CMN_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
-   protected:
-     ...
-};
-CMN_DECLARE_SERVICES_INSTANTIATION(aDerivedClass);
-```
+       class aDerivedClass: public cmnGenericObject
+       {
+           CMN_DECLARE_SERVICES(CMN_DYNAMIC_CREATION, CMN_LOG_ALLOW_DEFAULT);
+         protected:
+           ...
+       };
+       CMN_DECLARE_SERVICES_INSTANTIATION(aDerivedClass);
+    ```
  For the curious programmers, this macro is required to declare a specialization of a global function used to access the class services (dynamic creation and LoD settings).
 
  * `CMN_IMPLEMENT_SERVICES` (or `CMN_IMPLEMENT_SERVICES_DERIVED` or `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG`) should be placed in your definition file, e.g. :
     ```c++
-// in file aDerivedClass.cpp
-CMN_IMPLEMENT_SERVICES(aDerivedClass);
-```
-  * `CMN_IMPLEMENT_SERVICES_DERIVED` and `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG` both take the base class as the second parameter.  This is typically used when knowledge of the class hierarchy is important (e.g., for components in cisstMultiTask).
-  * `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG` (which is actually defined in cisstMultiTask) takes the constructor argument type as its third parameter.
+       // in file aDerivedClass.cpp
+       CMN_IMPLEMENT_SERVICES(aDerivedClass);
+    ```
+ * `CMN_IMPLEMENT_SERVICES_DERIVED` and `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG` both take the base class as the second parameter.  This is typically used when knowledge of the class hierarchy is important (e.g., for components in cisstMultiTask).
+ * `CMN_IMPLEMENT_SERVICES_DERIVED_ONEARG` (which is actually defined in cisstMultiTask) takes the constructor argument type as its third parameter.
 
 To use these macros, you will need the following includes:
   ```c++
@@ -72,16 +71,16 @@ With Windows and Microsoft VC++, whenever someone needs to create a Dll, the mac
 Usage: Append macros to declare exported variables, functions and classes:
  * A global variable in a header file:
     ```c++
-extern CISST_EXPORT myType myVariable;
-```
+       extern CISST_EXPORT myType myVariable;
+    ```
  * A global function in a header file:
     ```c++
-CISST_EXPORT myType functionName(..);
-```
+       CISST_EXPORT myType functionName(..);
+    ```
  * A class in a header file:
     ```c++
-class CISST_EXPORT className { ... };
-```
+       class CISST_EXPORT className { ... };
+    ```
  * For a templated class or method with inlined code only, do not use `CISST_EXPORT`
  * For a template class with no inlined code at all, use `CISST_EXPORT` for the class declaration
  * For a class mixing inlined and non inlined code, use `CISST_EXPORT` for the declarations of the non inlined code only
