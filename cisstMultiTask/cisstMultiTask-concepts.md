@@ -167,11 +167,11 @@ if (required == 0) {
 ```
 To retrieve an existing required interface using, one can call `GetInterfaceRequired("interfaceName")`.
 
-One significant difference between provide and required interfaces is that the component manager checks by default that all required interfaces of a given component are connected before this component can be started.  This can be tailored to your application using `AddInterfaceRequired("interfaceName", MTS_OPTIONAL)`.  The default behavior is `AddInterfaceRequired("interfaceName", MTS_REQUIRED)`.  The term required here means two different things:
+One significant difference between provided and required interfaces is that the component manager checks by default that all required interfaces of a given component are connected before this component can be started.  This can be tailored to your application using `AddInterfaceRequired("interfaceName", MTS_OPTIONAL)`.  The default behavior is `AddInterfaceRequired("interfaceName", MTS_REQUIRED)`.  The term required here means two different things:
  * In required interface, it means required to use a provided interface from a given component
  * In `MTS_REQUIRED`, it means required for the component to behave as expected
 
-cisstMultiTask uses queues to ensure thread safeties when messages are sent to an interface.  This applies to provided interfaces' commands as well as required interfaces's event handler.  When a component register an event handler to observe a given event, the default behavior for components with a separate thread is to queue the event (actually, it queues the pointer on the event handler).  As for provided interfaces, this can be changed using `AddInterfaceRequired("interfaceName", <interface_queueing_policy>)` where the interface queueing policy can be one of `MTS_COMPONENT_POLICY`, `MTS_COMMANDS_SHOULD_NOT_BE_QUEUED` or `MTS_COMMANDS_SHOULD_BE_QUEUED`.
+cisstMultiTask uses queues to ensure thread safety when messages are sent to an interface.  This applies to provided interfaces' commands as well as required interfaces' event handlers.  When a component registers an event handler to observe a given event, the default behavior for components with a separate thread is to queue the event (actually, it queues the pointer on the event handler).  As for provided interfaces, this can be changed using `AddInterfaceRequired("interfaceName", <interface_queueing_policy>)` where the interface queueing policy can be one of `MTS_COMPONENT_POLICY`, `MTS_COMMANDS_SHOULD_NOT_BE_QUEUED` or `MTS_COMMANDS_SHOULD_BE_QUEUED`.
 
 As for provided interfaces, all queues of a required interface can be configured using a combination of `SetMailBoxSize`, `SetArgumentQueuesSize` and/or `SetMailBoxAndArgumentQueuesSize` (see Doxygen reference manual for details).
 
@@ -191,7 +191,7 @@ During initialization, a given component has to populate its provided interfaces
 | `mtsCommandRead` | `void method(& result) const` | Never queued | Always blocking | `robot->GetStatus(status)` |
 | `mtsCommandQualifiedRead` | `void method(const & qualifier, & result) const` | Never queued | Always blocking | `robot->GetAxisStatus(axis, status)` |
 
- * All void and write commands are queued by default, i.e. the execution of the actual method or function will occur in the thread space of the task who dequeues the command.
+ * All void and write commands are queued by default, i.e. the execution of the actual method or function will occur in the thread space of the task that dequeues the command.
     * Void and write commands without a return value are not blocking by default.  It is possible to wait for the end of execution using `ExecuteBlocking()`.
     * Void and write commands with a return value are always blocking.
  * All read and qualified read commands are not queued, i.e. they are executed in the thread space of the caller. Programmers will have to be careful when creating read commands not based on the state table (see next section).
@@ -209,7 +209,7 @@ For each command type, there is a matching function object:
  * `mtsFunctionRead`
  * `mtsFunctionQualifiedRead`
 
-All function classes have a method `Execute` which can be called to trigger the command execution or queueing as well as the overloaded operator `()`.  This permits to write code very similar to actual C function calls.  Finally for commands which are not blocking by default (void and write), one can make them blocking using `ExecuteBlocking()`:
+All function classes have a method `Execute` which can be called to trigger the command execution or queueing as well as the overloaded operator `()`.  This permits to write code very similar to actual C function calls.  Finally, for commands which are not blocking by default (void and write), one can make them blocking using `ExecuteBlocking()`:
 ```c++
 mtsFunctionVoid StopRobot; // declaration in class header for a required interface
 ...
@@ -221,7 +221,7 @@ StopRobot.ExecuteBlocking(); // make sure the command has been executed on serve
 
 ### 4.2.1 Commands
 
-To add a command to a provided interface, one must first define the corresponding C global function or C++ method.  In most cases, a command rely on a C++ method therefore all the following examples will rely on methods.  We must first provide a few C++ methods corresponding to the provided commands.
+To add a command to a provided interface, one must first define the corresponding C global function or C++ method.  In most cases, a command relies on a C++ method therefore all the following examples will rely on methods.  We must first provide a few C++ methods corresponding to the provided commands.
 ```c++
 class MyServerClass: public mtsTaskContinous
 {
@@ -256,7 +256,7 @@ bool MyServerClass::SetupInterfaces(void) {
 }
 ```
 Notes:
- * Commands can use method of different classes (i.e. not methods of `MyServerClass`).  For example, one can use an array of objects to provide different interfaces and then use:
+ * Commands can use methods of different classes (i.e. not methods of `MyServerClass`).  For example, one can use an array of objects to provide different interfaces and then use:
 ```c++
 // declare a subclass
 class MyTool {
@@ -359,7 +359,7 @@ This section presents a high level view of the command execution.  The goal is t
     1. Command object checks that it is enabled, returns `COMMAND_DISABLED` otherwise
     1. Based on underlying C++ method signature:
        1. For `void method(...) const`, calls the method and returns `COMMAND_SUCCEEDED`
-       1. For `bool method(...) const`, calls the method and if the method itself return true, return `COMMAND_SUCCEEDED`, otherwise returns `METHOD_OR_FUNCTION_FAILED`
+       1. For `bool method(...) const`, calls the method and if the method itself returns true, returns `COMMAND_SUCCEEDED`, otherwise returns `METHOD_OR_FUNCTION_FAILED`
 
  * Void and write commands
     * If the command (in provided interface) is not queued, the sequence is very similar to the one described above except that there is only support for methods returning `void`.  The reason is that we wish to maintain consistency with non blocking queued commands for which it is much harder to return a result.
@@ -383,6 +383,15 @@ This section presents a high level view of the command execution.  The goal is t
         1. Return `COMMAND_SUCCEEDED`
 
 ### 4.3.3  Inter-process
+
+Inter-process communication means communication between two executables, either on the same computer or on different computers.
+Generally, this requires "proxy" or "bridge" components to convert between cisstMultiTask messages and the middleware used
+for inter-process communication.  Originally, this was implemented using proxy components that relied on the Internet Communication
+Engine (ICE) middleware (CMake `CISST_MTS_HAS_ICE` option), but that is now deprecated. There are two currently supported alternatives:
+
+   1. Using `mtsSocketProxyClient` and `mtsSocketProxyServer`. This uses a standard UDP socket (no external middleware required), but currently requires the programmer to manually create the proxies.
+
+   1. Using Robot Operating System (ROS) as middleware. This also requires the programmer to manually create the ROS bridges, using components provided in the [cisst-ros repository](https://github.com/jhu-cisst/cisst-ros) for ROS 1 (Linux only). There is emerging support for ROS 2.
 
 # 5  Events and event handlers
 
@@ -478,7 +487,7 @@ It is possible to add more state tables to a component using the method `mtsComp
    * the data modified by the `Run` method
    * the data modified by external users via commands of provided interfaces or event handlers of required interfaces
    * configuration data
-* similar groups of data.  For example, one can imagine a component for a two arms robot, each arm storing joint and cartesian positions.  A naive solution would be to create four variables `j1`, `j2`, `c1` and `c2`.  A more flexible solution is to create a small struct `arm` with the data members `j` and `c`.  Then one can create a state table per arm with `ArmTable[i]` contains `Arm[i].j` and `Arm[i].c`.
+* similar groups of data.  For example, one can imagine a component for a two arms robot, each arm storing joint and Cartesian positions.  A naive solution would be to create four variables `j1`, `j2`, `c1` and `c2`.  A more flexible solution is to create a small struct `arm` with the data members `j` and `c`.  Then one can create a state table per arm with `ArmTable[i]` containing `Arm[i].j` and `Arm[i].c`.
 
 ## 6.3 Automatic advance
 
@@ -494,7 +503,7 @@ Users can have a tighter control on the timestamping and advance steps by turnin
 
 # 7  Connecting component interfaces
 
-Once all the components are defined, it is necessary to connect them. Each component can have multiple provided interfaces. Reciprocally, a component may have multiple required interfaces, i.e. a component “user” can connect to multiple provided interfaces provided by one or more “resource” component. For each interface provided by a resource, a user task must define a required interface. To manage the components and their connections, use the cisstMultiTask class `mtsComponentManager`.
+Once all the components are defined, it is necessary to connect them. Each component can have multiple provided interfaces. Reciprocally, a component may have multiple required interfaces, i.e. a component “user” can connect to multiple provided interfaces provided by one or more “resource” component. For each interface provided by a resource, a user task must define a required interface. To manage the components and their connections, use the cisstMultiTask class `mtsComponentManager` (note: this is equivalent to the `mtsManagerLocal` class).
 
 # 7.1 ExecIn / ExecOut interfaces
 
