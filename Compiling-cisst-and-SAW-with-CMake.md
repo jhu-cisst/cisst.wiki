@@ -30,18 +30,30 @@
 # 1. Compiling cisst and SAW
 
 The *cisst* libraries and *SAW* components use CMake for their build process, please check www.cmake.org.  CMake is already available on most Linux distributions and can be installed using MacPort or Brew on Mac OS.  A binary installer for Windows is available on CMake’s web site.
-if [ -f /home/anton/catkin_ws/devel/setup.bash ]; then
-  source /home/anton/catkin_ws/devel/setup.bash
-fi
-If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the root of the source tree, i.e. at the same level as directories `cisst` and `saw`.  This is the source directory CMake will need to start configuring cisst.   CMake configures your build in multiple passes as some settings will change based on user preferences.  Since the cisst libraries and saw components rely on numerous external libraries and device drivers, it is important to figure out what you really need.  Trying to compile everything can be a very tedious task because you might have to download and install many external packages.  Here are some important external packages and options.
+
+If you clone the `cisst-saw.git` repository, the main CMakeLists.txt is at the root of the source tree, i.e. at the same level as directories `cisst` and `saw`.
+
+To clone `cisst` and most of the `saw` components, use:
+``sh
+  git clone https://github.com/jhu-cisst/cisst-saw --recursive
+``
+A new directory will be created (`cisst-saw`).  This is the source directory CMake will need to start configuring cisst.   CMake configures your build in multiple passes as some settings will change based on user preferences.  Since the cisst libraries and saw components rely on numerous external libraries and device drivers, it is important to figure out what you really need.  Trying to compile everything can be a very tedious task because you might have to download and install many external packages.  Here are some important external packages and options.
 
 ## 1.1. External packages
 
-* **cisstNetlib**: this library is a set of numerical routines that can mostly be found on netlib.org.  These routines are written in Fortran and since we don’t expect all users to have a Fortran compiler handy, we provide a binary distribution for Linux (32 and 64 bits), Mac OS (32 and 64 bits) and Windows (32 bits and 64).  The simplest solution to obtain cisstNetlib is to download it during the CMake configuration.  To do so, turn the option `CISSTNETLIB_DOWNLOAD_NOW` to `ON`.  This requires a computer connected to the internet.  Overall, it is recommended to keep `CISST_HAS_CISSTNETLIB` turned `ON` as many features depend on these numerical routines (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#cisstnetlib)).
+* **cisstNetlib** (recommended): this library is a set of numerical routines that can mostly be found on netlib.org.  These routines are originally written in Fortran but an equivalent in C is available.  On Linux, since it is easy to install a fortran compiler we use the Fortran version.  On other OSs, we use the C version by default.  You can compile the _cisst_ libraries without cisstNetlib but it is recommended to keep `CISST_HAS_CISSTNETLIB` turned `ON` as many features depend on these numerical routines.  cisstNetlib is one of the git sub-modules in the cisst-saw
+ repository.  You should build and install cisstNetlib before compiling cisst and the SAW components:
+``bash
+ git clone https://github.com/jhu-cisst/cisst-saw --recursive
+ mkdir build-cisstNetlib
+ cd build-cisstNetlib 
+ cmake ../cisst-saw/cisstNetlib -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Release
+ make -j install
+ ``
 
-* **Qt**: some Qt widgets are provided with the cisst libraries as well as some examples.  If you don’t already have Qt installed and don’t intend to write a Qt application, you can leave `CISST_HAS_QT` as `OFF`.  On Linux, you should use your package manager to install Qt.  On Windows and Mac OS, you should download the latest Qt version from their web site (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#qt))).  We support both Qt 4 and 5.  For Qt5 on Windows, make sure you use the "OpenGL" version, not the "ANGLE" version of Qt. 
+* **Qt** (recommended): some Qt widgets are provided with the cisst libraries as well as most examples with a GUI.  If you don’t already have Qt installed and don’t intend to write a Qt application, you can leave `CISST_HAS_QT` as `OFF`.  On Linux, you should use your package manager to install Qt.  On Windows and Mac OS, you should download the latest Qt version from their web site (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#qt))).  We support both Qt 4 and 5.  For Qt5 on Windows, make sure you use the "OpenGL" version, not the "ANGLE" version of Qt. 
 
-* **FLTK**: some examples use FLTK.  If you don’t already have FLTK installed and don’t intend to write an FLTK application, you can leave `CISST_HAS_FLTK` as `OFF`.  On Linux, you should use your package manager to install FLTK.  On Mac OS, you can use !MacPort’s package `fltk-dev`.  On Windows, you have two options.  The first one is to turn on `CISST_USE_EXTERNAL` in CMake.  FLTK will be downloaded and built along the cisst/SAW libraries.  The second option is to download FLTK yourself (http://www.fltk.org), compile it and then configure cisst/SAW to use your local installation.
+* **FLTK** (rarely used): some examples use FLTK.  If you don’t already have FLTK installed and don’t intend to write an FLTK application, you can leave `CISST_HAS_FLTK` as `OFF` (majority of users).  On Linux, you should use your package manager to install FLTK.  On Mac OS, you can use !MacPort’s package `fltk-dev`.  On Windows, you have two options.  The first one is to turn on `CISST_USE_EXTERNAL` in CMake.  FLTK will be downloaded and built along the cisst/SAW libraries.  The second option is to download FLTK yourself (http://www.fltk.org), compile it and then configure cisst/SAW to use your local installation.
 
 * **Python and numpy**: most features from cisst and SAW can be used from a Python interpreter.  If you plan to use Python, you will need SWIG (Python wrapper generator) along with the Python development libraries and numpy.  You can change the variable `CISST_HAS_SWIG_PYTHON` to set your preference.  On Linux, you should use your package manager to install Python, SWIG and numpy. On Mac OS, Python is already installed but you will need SWIG.  MacPort provides a package but you should check the different “variants” to avoid re-installing all possible interpreters (include Python).  You can alternatively download SWIG’s source and compile it.  For Windows, SWIG provides a very convenient binary distribution on their web page  (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#python)).
 
