@@ -43,13 +43,15 @@ A new directory will be created (`cisst-saw`).  This is the source directory CMa
 
 * **cisstNetlib** (recommended): this library is a set of numerical routines that can mostly be found on netlib.org.  These routines are originally written in Fortran but an equivalent in C is available.  On Linux, since it is easy to install a fortran compiler we use the Fortran version.  On other OSs, we use the C version by default.  You can compile the _cisst_ libraries without cisstNetlib but it is recommended to keep `CISST_HAS_CISSTNETLIB` turned `ON` as many features depend on these numerical routines.  cisstNetlib is one of the git sub-modules in the cisst-saw
  repository.  You should build and install cisstNetlib before compiling cisst and the SAW components:
-``bash
- git clone https://github.com/jhu-cisst/cisst-saw --recursive
- mkdir build-cisstNetlib
- cd build-cisstNetlib 
- cmake ../cisst-saw/cisstNetlib -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Release
- make -j install
- ``
+
+  ```bash
+  git clone https://github.com/jhu-cisst/cisst-saw --recursive
+  mkdir build-cisstNetlib
+  cd build-cisstNetlib 
+  cmake ../cisst-saw/cisstNetlib -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Release
+  make -j install
+  cd ..
+  ```
 
 * **Qt** (recommended): some Qt widgets are provided with the cisst libraries as well as most examples with a GUI.  If you don’t already have Qt installed and don’t intend to write a Qt application, you can leave `CISST_HAS_QT` as `OFF`.  On Linux, you should use your package manager to install Qt.  On Windows and Mac OS, you should download the latest Qt version from their web site (see also [install FAQ](/jhu-cisst/cisst/wiki/DownloadAndInstallationFAQ#qt))).  We support both Qt 4 and 5.  For Qt5 on Windows, make sure you use the "OpenGL" version, not the "ANGLE" version of Qt. 
 
@@ -63,13 +65,19 @@ A new directory will be created (`cisst-saw`).  This is the source directory CMa
 
 ## 1.2. *cisst* CMake Options
 
+Assuming you're back in the directory where you cloned cisst-saw, create a build directory and start setting your options in CMake:
+
+  ```bash
+  mkdir build
+  cd build 
+  ccmake ../cisst-saw -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_BUILD_TYPE=Release
+  ```
+
+You can replace `ccmake` by `cmake-gui` if you prefer a GUI.
+
 Once you have decided which external packages to use and configured CMake, you will have to decide which parts of the cisst/saw code you want to compile:
 
 * You can turn `ON`/`OFF` each library using `CISST_BUILD_<library_name>`
-
-* Some cisst libraries introduce more optional external dependencies.  These can be turned `ON/OFF` using CMake advanced options (e.g. `CISST_MTS_HAS_ICE`, `CISST_SVL_HAS_<…>`).
- * `cisstMultiTask` optionally uses ZeroC ICE (see also [ICE install FAQ](DownloadAndInstallationFAQ#ice)).
- * `cisstStereovision` has multiple external dependencies, see [cisstStereoVision tutorial](cisstStereoVision-tutorial-1) 
 
 * All examples can be turned `ON/OFF` using `CISST_BUILD_EXAMPLES`.  If `CISST_BUILD_EXAMPLES` is turned `ON`, you can use the CMake advanced options to select which examples should be compiled, library-by-library.  If examples are available for a given library, the option will be `CISST_BUILD_<library-name>_EXAMPLES`.
 
