@@ -42,17 +42,24 @@ The SAW package currently contains the following implemented components:
 |Component|Description|Status|
 |---------|-----------|------|
 |saw3Dconnexion|Interface to 3D Connexion Space Navigator 3D mouse|Inactive|
+|sawATIForceSensor|Interface to ATI force sensor (Ethernet)|Active|
 |[sawAtracsysFusionTrack](/jhu-saw/sawAtracsysFusionTrack)|Interface to Atracsys fusionTrack|Active|
 |sawBarrett|Interface to Barrett Technology Whole Arm Manipulator (WAM) robot and components|Inactive|
 |sawCANBus|Generic Controller Area Network (CAN) bus interfaces|Inactive|
 |sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|Active|
 |sawCMUSphinx4|Interface to Sphinx4 speech recognition package|Inactive|
+|sawConstraintController|Constraint based controller|Active|
+|sawConstraintOptimizer|Constraint optimizer|Active|
 |[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|Active|
+|sawCopleyController|Interface to Copley Xenus motor controller|Active|
 |sawDataPlayer|Application to replay recorded multi-media data|Inactive|
+|sawDATAQSerial|DATAQ serial port|Active|
 |[sawForceDimensionSDK](/jhu-saw/sawForceDimensionSDK)|Interface to the ForceDimension SDK, supports haptic devices Omega, Sigma and Novint Falcons|Active|
+|sawGalilController|Interface to Galil motor controller|Active|
 |sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|Inactive|
 |[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|Active|
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|Active|
+|sawJoystick|Interface to joysticks|Active|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|Inactive|
 |[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|Active|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation)|Inactive|
@@ -70,6 +77,7 @@ The SAW package currently contains the following implemented components:
 |[sawSocketStreamer](/jhu-saw/sawSocketStreamer)|Component to stream data from another component over a socket|Active|
 |[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|Active|
 |sawTrajectories|Various trajectory planners and generators (no hardware dependency)|Inactive|
+|sawUniversalRobot|Interface to Universal Robots via real-time scripting interface|Active|
 
 # cisst libraries description
 
