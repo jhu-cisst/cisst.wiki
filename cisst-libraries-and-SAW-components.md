@@ -104,9 +104,9 @@ Wrappers for Operating System services such as threads, mutual exclusion, time, 
 # SAW components description
 
 SAW components can be:
-* wrappers for existing devices (e.g. haptic device, 3D tracker, IMU, robot...)
-* wrappers for communication libraries (e.g. ROS, OpenIGTLink...)
-* logic components, e.g. low level controllers like PID
+* wrappers for existing devices (e.g., haptic device, 3D tracker, IMU, robot...)
+* wrappers for communication libraries (e.g., ROS, OpenIGTLink...)
+* logic components, e.g., low level controllers like PID
 
 A SAW component is derived from `mtsComponent` and is defined by its _interfaces_, both _provided_ and _required_.  See cisstMultiTask [tutorial](/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) and [concepts](/jhu-cisst/cisst/wiki/cisstMultiTask-concepts).  
 
@@ -141,7 +141,7 @@ Components can also be dynamically loaded and connected.  There are two main way
 
 ### C++ dynamic loading
 
-You can use the `mtsComponentManager` to load the component's shared library, dynamically create and configure an instance of the component's class and finally connect it to other components.  The can also be performed using a JSON configuration file.  The following example can be found in [`sawSensablePhantom`](https://github.com/jhu-saw/sawSensablePhantom)`/share/igtl`.  The file `manager-igtl-default.json` contains the name of the shared library to load, the class name and parameter to use when instantiating the class (i.e., constructor parameter):
+You can use the `mtsComponentManager` to load the component's shared library, dynamically create and configure an instance of the component's class and finally connect it to other components.  This can also be performed using a JSON configuration file.  The following example can be found in [`sawSensablePhantom`](https://github.com/jhu-saw/sawSensablePhantom)`/share/igtl`.  The file `manager-igtl-default.json` contains the name of the shared library to load, the class name and parameter to use when instantiating the class (i.e., constructor parameter):
 ```json
 {
     "components":
