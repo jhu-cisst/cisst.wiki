@@ -51,11 +51,11 @@ The SAW package currently contains the following implemented components:
 |sawConstraintController|Constraint based controller|Active|
 |sawConstraintOptimizer|Constraint optimizer|Active|
 |[sawControllers](/jhu-saw/sawControllers)|Various control components, including PD (with gravity comp.), PID, teleoperation|Active|
-|sawCopleyController|Interface to Copley Xenus motor controller|Active|
+|[sawCopleyController](/jhu-saw/sawCopleyController)|Interface to Copley Xenus motor controller|Active|
 |sawDataPlayer|Application to replay recorded multi-media data|Inactive|
 |sawDATAQSerial|DATAQ serial port|Active|
 |[sawForceDimensionSDK](/jhu-saw/sawForceDimensionSDK)|Interface to the ForceDimension SDK, supports haptic devices Omega, Sigma and Novint Falcons|Active|
-|sawGalilController|Interface to Galil motor controller|Active|
+|[sawGalilController](/jhu-saw/sawGalilController)|Interface to Galil motor controller|Active|
 |sawGLUTSimulator|GLUT-based simulator (simpler than sawOpenSceneGraph simulator)|Inactive|
 |[sawIntuitiveDaVinci](/jhu-saw/sawIntuitiveDaVinci)|Interface to da Vinci surgical robot via read-only research interface (requires license and library from Intuitive Surgical)|Active|
 |[sawIntuitiveResearchKit](/jhu-dvrk/sawIntuitiveResearchKit)|Components for the da Vinci Research Kit|Active|
@@ -77,7 +77,7 @@ The SAW package currently contains the following implemented components:
 |[sawSocketStreamer](/jhu-saw/sawSocketStreamer)|Component to stream data from another component over a socket|Active|
 |[sawTextToSpeech](/jhu-saw/sawTextToSpeech)|Component to convert text to speech output (Windows, Linux, Mac)|Active|
 |sawTrajectories|Various trajectory planners and generators (no hardware dependency)|Inactive|
-|sawUniversalRobot|Interface to Universal Robots via real-time scripting interface|Active|
+|[sawUniversalRobot](/jhu-saw/sawUniversalRobot)|Interface to Universal Robots via real-time scripting interface|Active|
 
 # cisst libraries description
 
