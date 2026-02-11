@@ -63,7 +63,7 @@ The SAW package currently contains the following implemented components:
 |sawJoystick|Interface to joysticks|Active|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|Inactive|
 |[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|Active|
-|[sawMaxonEPOS](/jhu-saw/sawMaxonEPOS|Interface to Maxon controllers using the EPOS Command Library over USB|Active|
+|[sawMaxonEPOS](/jhu-saw/sawMaxonEPOS)|Interface to Maxon controllers using the EPOS Command Library over USB|Active|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation)|Inactive|
 |sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|Inactive|
 |[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|Active|
