@@ -28,6 +28,7 @@
 |cisstInteractive|C++ classes and Python scripts for the Interactive Research Environment (IRE)|Stable|
 |cisstOSAbstraction|Operating system services (e.g., threads, mutual exclusion, etc.) for Windows, Linux, Mac OS X, RTAI/Linux, ...|Stable|
 |cisstMultiTask|Component-based framework for defining tasks and devices, provided and required interfaces, and command objects|Stable|
+|cisstMesh|Mesh and point cloud classes for 2D and 3D datasets|Stable|
 |cisstStereoVision|Mono and stereo video acquisition, processing, and display|Stable|
 |cisstParameterTypes|Standard data types used by command objects in component-based framework|Stable|
 |cisstRobot|Robot control elements, including cooperative control, trajectory control, etc.|Stable|
@@ -46,7 +47,7 @@ The SAW package currently contains the following implemented components:
 |[sawAtracsysFusionTrack](/jhu-saw/sawAtracsysFusionTrack)|Interface to Atracsys fusionTrack|Active|
 |sawBarrett|Interface to Barrett Technology Whole Arm Manipulator (WAM) robot and components|Inactive|
 |sawCANBus|Generic Controller Area Network (CAN) bus interfaces|Inactive|
-|sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|Active|
+|sawClaronMicronTracker|Interface to Claron Technology Micron optical tracking system|Inactive|
 |sawCMUSphinx4|Interface to Sphinx4 speech recognition package|Inactive|
 |sawConstraintController|Constraint based controller|Active|
 |sawConstraintOptimizer|Constraint optimizer|Active|
@@ -62,6 +63,7 @@ The SAW package currently contains the following implemented components:
 |sawJoystick|Interface to joysticks|Active|
 |sawJR3ForceSensor|Interface to JR3 force sensor using Comedi|Inactive|
 |[sawKeyboard](/jhu-saw/sawKeyboard)|Keyboard interface (generate commands or events from key presses)|Active|
+|[sawMaxonEPOS](/jhu-saw/sawMaxonEPOS|Interface to Maxon controllers using the EPOS Command Library over USB|Active|
 |sawMedtronicStealthlink|Interface to Medtronic Stealthstation via Stealthlink research interface (requires license and library from Medtronic Navigation)|Inactive|
 |sawMicroScribeDigitizer|Interface to [Revware](http://www.revware.net) MicroScribe digitizer device (requires Arm32Dll SDK from Revware)|Inactive|
 |[sawNDITracker](/jhu-saw/sawNDITracker)|Interface to Northern Digital Inc. (NDI) tracking systems that use a serial port; includes Polaris and Aurora|Active|
