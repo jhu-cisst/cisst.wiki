@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 # svlFilterImageWindow class
 
 The cisstStereoVision library has a built in filter called `svlFilterImageWindow` to display image data at any given stage of the stream. By default the filter displays one separate window for each input video channel and renders the images into the windows' client area. Optionally, the filter can be configured to hide the window borders. The underlying platform-dependent API that is used to manage windows automatically choses the best possible image display option from the list of supported methods.

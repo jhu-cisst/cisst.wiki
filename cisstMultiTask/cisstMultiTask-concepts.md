@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 <!--ts-->
    * [1 Introduction](#1-introduction)
       * [1.1 Component Model](#11-component-model)

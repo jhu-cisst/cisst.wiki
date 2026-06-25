@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 <!--ts-->
    * [1. Compiling cisst and SAW](#1-compiling-cisst-and-saw)
       * [1.1. External packages](#11-external-packages)

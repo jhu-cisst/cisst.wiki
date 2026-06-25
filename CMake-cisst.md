@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 **Important note**: this page is for cisst library developers.  For cisst users, see [Using CMake to build cisst and your programs](/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake).
 
 For the cisst libraries developers, we have a few important macros that should be used to maintain the consistency of the CMake configuration:

@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 # Thread Synchronization in SVL Filters
 
 Sample processing inside cisstStereoVision filters is multithreaded. During filter implementation, the developer needs to be aware of the fact that the `Process()` method of the filter may be executed in any number of thread simultaneously.

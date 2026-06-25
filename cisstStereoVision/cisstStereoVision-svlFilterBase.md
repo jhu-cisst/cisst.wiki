@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This wiki page is outdated and no longer maintained.**
+> The official documentation has moved to Read the Docs: **[https://cisst.readthedocs.io/](https://cisst.readthedocs.io/)**
+
+***
+
 # svlFilterBase class
 Every filter of the cisstStereoVision library is derived from the baseclass `svlFilterBase`.
 
